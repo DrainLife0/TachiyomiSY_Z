@@ -256,6 +256,7 @@ class LibraryViewModel(
             tracksMap = tracksMap,
             loggedInTrackerIds = trackingFilters.keys,
             // SY -->
+            isSearching = !searchQuery.isNullOrEmpty(),
             groupType = groupType,
             sortingMode = sortingMode,
             // SY <--
@@ -1369,6 +1370,7 @@ class LibraryViewModel(
         val tracksMap: Map</* Manga */ Long, List<Track>> = emptyMap(),
         val loggedInTrackerIds: Set<Long> = emptySet(),
         // SY -->
+        val isSearching: Boolean = false,
         val groupType: Int = LibraryGroup.BY_DEFAULT,
         val sortingMode: LibrarySort = LibrarySort.default,
         // SY <--
@@ -1396,7 +1398,14 @@ class LibraryViewModel(
         val groupType: Int = LibraryGroup.BY_DEFAULT,
         // SY <--
     ) {
-        val displayedCategories: List<Category> = groupedFavorites.keys.toList()
+        // SY -->
+        // All of them are kept when nothing matches, for the screen that offers a global search
+        private val displayedFavorites = groupedFavorites
+            .filterValues { !libraryData.isSearching || it.isNotEmpty() }
+            .ifEmpty { groupedFavorites }
+        // SY <--
+
+        val displayedCategories: List<Category> = /* SY --> */ displayedFavorites /* SY <-- */.keys.toList()
 
         val coercedActiveCategoryIndex = activeCategoryIndex.coerceIn(
             minimumValue = 0,
