@@ -33,7 +33,7 @@ Everything else comes from TachiyomiSY: see [its list of features](https://githu
 
 ## Download
 
-There is no download for this version. To get the original app, go to the [TachiyomiSY page](https://github.com/jobobby04/TachiyomiSY#download).
+A download will be available soon. Until then, to get the original app, go to the [TachiyomiSY page](https://github.com/jobobby04/TachiyomiSY#download).
 
 ## Issues, Feature Requests and Contributing
 

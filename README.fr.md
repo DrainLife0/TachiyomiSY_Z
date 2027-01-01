@@ -33,7 +33,7 @@ Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github
 
 ## Téléchargement
 
-Cette version n'est pas proposée au téléchargement. Pour obtenir l'application d'origine, voir la [page de TachiyomiSY](https://github.com/jobobby04/TachiyomiSY#download).
+Le téléchargement sera bientôt disponible. En attendant, pour obtenir l'application d'origine, voir la [page de TachiyomiSY](https://github.com/jobobby04/TachiyomiSY#download).
 
 ## Signalements et participation
 
