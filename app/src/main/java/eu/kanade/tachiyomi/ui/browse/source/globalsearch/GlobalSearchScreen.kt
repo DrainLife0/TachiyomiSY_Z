@@ -72,10 +72,7 @@ fun GlobalSearchScreen(
             onCategoryFilterChange = viewModel::setCategoryFilter,
             onLanguageFilterChange = viewModel::setLanguageFilter,
             onExcludedContentWarningsChange = viewModel::setExcludedContentWarnings,
-            onClickTestSources = {
-                viewModel.testSources()
-                navigator.push(SourceTestRoute)
-            },
+            onClickTestSources = { navigator.push(SourceTestRoute) },
             // SY <--
         )
     }

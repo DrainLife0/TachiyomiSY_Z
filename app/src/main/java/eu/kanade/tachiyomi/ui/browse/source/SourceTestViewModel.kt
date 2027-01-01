@@ -9,17 +9,21 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.domain.source.interactor.GetEnabledSources
-import eu.kanade.domain.source.service.SourcePreferences
-import eu.kanade.domain.source.service.SourceTestManager
-import kotlinx.coroutines.flow.SharingStarted
+import eu.kanade.domain.source.interactor.SourceTestResult
+import eu.kanade.domain.source.interactor.TestSource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.WhileSubscribed
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import tachiyomi.core.common.preference.getAndSet
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import tachiyomi.domain.source.model.Source
+import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.isLocal
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * SY-specific file
@@ -28,41 +32,61 @@ import kotlin.time.Duration.Companion.seconds
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
 class SourceTestViewModel(
-    getEnabledSources: GetEnabledSources,
-    private val sourcePreferences: SourcePreferences,
-    private val sourceTestManager: SourceTestManager,
+    private val getEnabledSources: GetEnabledSources,
+    private val sourceManager: SourceManager,
+    private val testSource: TestSource,
 ) : ViewModel() {
 
-    val state: StateFlow<State> = combine(
-        getEnabledSources.subscribe(),
-        sourcePreferences.suspendedSources.changes(),
-        sourceTestManager.state,
-    ) { sources, suspendedSources, test ->
-        State(
-            sources = sources
-                .filterNot { it.isUsedLast || it.isLocal() }
-                .sortedBy { "${it.id}" !in suspendedSources },
-            suspendedSources = suspendedSources,
-            test = test,
-        )
+    val state: StateFlow<State>
+        field = MutableStateFlow(State())
+
+    private var testJob: Job? = null
+
+    init {
+        startTest()
     }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), State())
 
-    fun startTest() = sourceTestManager.start()
+    fun startTest() {
+        if (testJob?.isActive == true) return
+        testJob = viewModelScope.launch(Dispatchers.IO) {
+            val sources = getEnabledSources.subscribe().first().filterNot { it.isUsedLast || it.isLocal() }
+            state.value = State(sources = sources, isRunning = true)
 
-    fun cancelTest() = sourceTestManager.cancel()
+            val semaphore = Semaphore(CONCURRENT_TESTS)
+            coroutineScope {
+                sources.forEach { source ->
+                    launch {
+                        val result = semaphore.withPermit { testSource.await(sourceManager.getOrStub(source.id)) }
+                        state.update { it.copy(results = it.results + (source.id to result)) }
+                    }
+                }
+            }
 
-    fun toggleSuspended(source: Source) {
-        sourcePreferences.suspendedSources.getAndSet { suspended ->
-            val id = "${source.id}"
-            if (id in suspended) suspended - id else suspended + id
+            state.update { state ->
+                state.copy(
+                    sources = sources.sortedBy { state.results[it.id] is SourceTestResult.Working },
+                    isRunning = false,
+                )
+            }
         }
+    }
+
+    fun cancelTest() {
+        testJob?.cancel()
+        state.update { it.copy(isRunning = false) }
     }
 
     @Immutable
     data class State(
         val sources: List<Source>? = null,
-        val suspendedSources: Set<String> = emptySet(),
-        val test: SourceTestManager.State = SourceTestManager.State(),
-    )
+        val results: Map<Long, SourceTestResult> = emptyMap(),
+        val isRunning: Boolean = false,
+    ) {
+        /** Every source failing at once points to the connection rather than to the sources. */
+        val isInconclusive = !isRunning && results.isNotEmpty() && results.values.none { it is SourceTestResult.Working }
+    }
+
+    companion object {
+        private const val CONCURRENT_TESTS = 5
+    }
 }

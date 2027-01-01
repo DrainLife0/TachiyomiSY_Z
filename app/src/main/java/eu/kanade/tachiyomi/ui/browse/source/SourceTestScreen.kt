@@ -21,6 +21,5 @@ fun SourceTestScreen() {
         navigateUp = navigator::pop,
         onStartTest = viewModel::startTest,
         onCancelTest = viewModel::cancelTest,
-        onClickSource = viewModel::toggleSuspended,
     )
 }

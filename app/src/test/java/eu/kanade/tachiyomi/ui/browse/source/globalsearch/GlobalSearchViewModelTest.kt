@@ -125,25 +125,6 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
-    fun `suspended sources are left out, on top of the other filters`() {
-        val viewModel = viewModel(suspended = setOf("1"))
-        viewModel.assertSearches(frenchNsfw, englishMixed, ehentai, local)
-
-        viewModel.setLanguageFilter(setOf("fr", "en"))
-        viewModel.assertSearches(frenchNsfw, englishMixed)
-
-        viewModel.setExcludedContentWarnings(setOf(ContentWarning.NSFW))
-        viewModel.assertSearches(englishMixed)
-    }
-
-    @Test
-    fun `a suspended source is still searched when its extension is picked`() {
-        val viewModel = viewModel(suspended = setOf("2"), extensionFilter = "nsfw")
-
-        viewModel.assertSearches(frenchNsfw)
-    }
-
-    @Test
     fun `a search is reported empty when no pinned source matches the filters`() {
         val viewModel = viewModel(pinned = setOf("3"))
         viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
@@ -197,14 +178,12 @@ class GlobalSearchViewModelTest {
         savedLanguages: Set<String> = emptySet(),
         savedExclusions: Set<ContentWarning> = emptySet(),
         extensionFilter: String? = null,
-        suspended: Set<String> = emptySet(),
     ): GlobalSearchViewModel {
         val preferences = SourcePreferences(
             InMemoryPreferenceStore(
                 sequenceOf<InMemoryPreference<*>>(
                     InMemoryPreference("source_languages", setOf("all", "en", "fr"), emptySet()),
                     InMemoryPreference("pinned_catalogues", pinned, emptySet()),
-                    InMemoryPreference("__APP_STATE_suspended_sources", suspended, emptySet()),
                     InMemoryPreference("__APP_STATE_global_search_languages", savedLanguages, emptySet()),
                     InMemoryPreference(
                         "__APP_STATE_global_search_excluded_content_warnings",
@@ -232,7 +211,6 @@ class GlobalSearchViewModelTest {
             getManga = mockk(),
             preferences = preferences,
             sourceCategoryRepository = mockk(relaxed = true),
-            sourceTestManager = mockk(relaxed = true),
         ).apply { setSourceFilter(SourceFilter.All) }
     }
 

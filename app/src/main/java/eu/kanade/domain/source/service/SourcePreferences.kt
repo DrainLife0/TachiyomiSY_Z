@@ -139,19 +139,6 @@ class SourcePreferences(
     )
 
     val recommendationSearchFlags: Preference<Int> = preferenceStore.getInt("rec_search_flags", Int.MAX_VALUE)
-
-    /**
-     * Sources left out of searches until they pass a test again. Kept apart from [disabledSources] so that a passing
-     * test never re-enables a source the user turned off.
-     */
-    val suspendedSources: Preference<Set<String>> = preferenceStore.getStringSet(
-        Preference.appStateKey("suspended_sources"),
-        emptySet(),
-    )
-
-    val lastSourceTest: Preference<Long> = preferenceStore.getLong(Preference.appStateKey("last_source_test"), 0L)
-
-    val lastSearchDay: Preference<Long> = preferenceStore.getLong(Preference.appStateKey("last_search_day"), 0L)
     // SY <--
 
     val migrationSources: Preference<List<Long>> = preferenceStore.getLongArray("migration_sources", emptyList())

@@ -33,7 +33,6 @@ import com.elvishew.xlog.printer.file.naming.DateFileNameGenerator
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.createGraphFactory
 import eu.kanade.domain.base.BasePreferences
-import eu.kanade.domain.source.service.SourceTestManager
 import eu.kanade.domain.sync.SyncPreferences
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.setAppCompatDelegateThemeMode
@@ -77,7 +76,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
 import logcat.LogPriority
 import logcat.LogcatLogger
 import mihon.app.di.AppGraph
@@ -145,8 +143,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     @Inject private lateinit var pendingTombstones: PendingTombstones
 
     @Inject private lateinit var storageManager: StorageManager
-
-    @Inject private lateinit var sourceTestManager: Lazy<SourceTestManager>
     // SY <--
 
     @Inject @AppCoroutineScope
@@ -332,7 +328,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     override fun onStart(owner: LifecycleOwner) {
         SecureActivityDelegate.onApplicationStart(this)
         // SY -->
-        scope.launch { sourceTestManager.value.onAppOpen() }
         val syncTriggerOpt = syncPreferences.getSyncTriggerOptions()
         if (syncPreferences.isSyncEnabled() && syncTriggerOpt.syncOnAppResume) {
             SyncDataJob.startNow(this@App)

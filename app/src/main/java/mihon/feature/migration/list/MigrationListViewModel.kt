@@ -133,13 +133,7 @@ class MigrationListViewModel(
         val prioritizeByChapters = preferences.migrationPrioritizeByChapters.get()
         val deepSearchMode = preferences.migrationDeepSearchMode.get()
 
-        // SY -->
-        val suspendedSources = preferences.suspendedSources.get()
-        // SY <--
         val sources = preferences.migrationSources.get()
-            // SY -->
-            .filter { "$it" !in suspendedSources }
-            // SY <--
             .mapNotNull { sourceManager.get(it) }
 
         for (manga in mangas) {

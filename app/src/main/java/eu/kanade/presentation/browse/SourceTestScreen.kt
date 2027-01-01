@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -16,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import eu.kanade.domain.source.interactor.SourceTestResult
-import eu.kanade.domain.source.service.SourceTestManager
 import eu.kanade.presentation.browse.components.BaseSourceItem
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.tachiyomi.ui.browse.source.SourceTestViewModel
@@ -41,7 +39,6 @@ fun SourceTestScreen(
     navigateUp: () -> Unit,
     onStartTest: () -> Unit,
     onCancelTest: () -> Unit,
-    onClickSource: (Source) -> Unit,
 ) {
     Scaffold(
         topBar = { scrollBehavior ->
@@ -68,7 +65,7 @@ fun SourceTestScreen(
         FastScrollLazyColumn(contentPadding = contentPadding) {
             item(key = "header", contentType = "header") {
                 SourceTestHeader(
-                    test = state.test,
+                    state = state,
                     onStartTest = onStartTest,
                     onCancelTest = onCancelTest,
                 )
@@ -80,10 +77,8 @@ fun SourceTestScreen(
             ) { source ->
                 SourceTestItem(
                     source = source,
-                    result = state.test.results[source.id],
-                    isRunning = state.test.isRunning,
-                    isSuspended = "${source.id}" in state.suspendedSources,
-                    onClick = { onClickSource(source) },
+                    result = state.results[source.id],
+                    isRunning = state.isRunning,
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -93,7 +88,7 @@ fun SourceTestScreen(
 
 @Composable
 private fun SourceTestHeader(
-    test: SourceTestManager.State,
+    state: SourceTestViewModel.State,
     onStartTest: () -> Unit,
     onCancelTest: () -> Unit,
 ) {
@@ -105,20 +100,21 @@ private fun SourceTestHeader(
             text = stringResource(SYMR.strings.source_test_info),
             style = MaterialTheme.typography.bodyMedium,
         )
-        if (test.isInconclusive) {
+        if (state.isInconclusive) {
             Text(
                 text = stringResource(SYMR.strings.source_test_inconclusive),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        if (test.isRunning) {
+        if (state.isRunning) {
+            val total = state.sources.orEmpty().size
             LinearProgressIndicator(
-                progress = { test.results.size / test.total.coerceAtLeast(1).toFloat() },
+                progress = { state.results.size / total.coerceAtLeast(1).toFloat() },
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedButton(onClick = onCancelTest, modifier = Modifier.fillMaxWidth()) {
-                Text(text = "${stringResource(MR.strings.action_cancel)} (${test.results.size}/${test.total})")
+                Text(text = "${stringResource(MR.strings.action_cancel)} (${state.results.size}/$total)")
             }
         } else {
             Button(onClick = onStartTest, modifier = Modifier.fillMaxWidth()) {
@@ -133,8 +129,6 @@ private fun SourceTestItem(
     source: Source,
     result: SourceTestResult?,
     isRunning: Boolean,
-    isSuspended: Boolean,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val status = when (result) {
@@ -146,7 +140,6 @@ private fun SourceTestItem(
         SourceTestResult.NoResults -> stringResource(SYMR.strings.source_test_no_results)
         SourceTestResult.TimedOut -> stringResource(SYMR.strings.source_test_timed_out)
         null if isRunning -> stringResource(SYMR.strings.source_test_waiting)
-        null if isSuspended -> stringResource(SYMR.strings.source_test_suspended)
         null -> null
     }
     val hasFailed = result != null && result !is SourceTestResult.Working
@@ -154,8 +147,6 @@ private fun SourceTestItem(
     BaseSourceItem(
         modifier = modifier,
         source = source,
-        onClickItem = onClick,
-        action = { Checkbox(checked = !isSuspended, onCheckedChange = null) },
         content = { _, _ ->
             Column(
                 modifier = Modifier

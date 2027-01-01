@@ -417,14 +417,13 @@ When this option is disabled, the gestures still work the same way, but those in
     <string name="invalid_category_name">Invalid category name</string>
     <string name="source_test">Test sources</string>
     <string name="source_test_start">Start test</string>
-    <string name="source_test_info">Sources that fail the test are left out of searches until they pass it again. The test runs when the app opens and on the first search of the day, unless one ran in the past hour. Untick a source to leave it out, tick it to put it back.</string>
-    <string name="source_test_inconclusive">No source answered, so none were suspended. Check your connection.</string>
+    <string name="source_test_info">Checks that each enabled source answers a search. Nothing gets turned off, and the sources with a problem end up at the top.</string>
+    <string name="source_test_inconclusive">No source answered. Check your connection.</string>
     <string name="source_test_waiting">Waiting…</string>
     <string name="source_test_working">Working, answered in %1$s s</string>
     <string name="source_test_no_results">No results</string>
     <string name="source_test_timed_out">No answer in time</string>
     <string name="source_test_failed">Error: %1$s</string>
-    <string name="source_test_suspended">Left out of searches</string>
     <string name="pref_source_category_counts">Show source counts in categories</string>
     <string name="pref_source_category_counts_summary">Show the number of sources in each category header</string>
     <string name="add_category_hint">New category name</string>
