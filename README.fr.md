@@ -38,7 +38,6 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🔧 Le clavier ne revient plus après une recherche
 > * 🔧 La flèche de retour du lecteur mène au manga quand une notification a ouvert le chapitre
 > * 🔧 Le thème d'une sauvegarde restaurée s'applique aussitôt
-> * 🔧 Tourner l'écran garde la page en cours en double page
 
 Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github.com/jobobby04/TachiyomiSY#features) (en anglais).
 
@@ -66,7 +65,7 @@ Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](
 * Les projets dont TachiyomiSY dit être issu ou reprendre des fonctions : TachiyomiAZ, J2K et Neko
 * Les personnes que TachiyomiSY remercie : Az, She11Shocked, Carlos et Goldbattle pour les recommandations de mangas, et She11Shocked pour le filtre de suivi et la recherche par état de suivi
 * AntsyLich et cuong-tran, pour des corrections reprises du code de Mihon en développement : [sources de même nom](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titres en migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [clavier](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [flèche du lecteur](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) et [thème](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
-* YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), et ripdog, pour la [page gardée en tournant l'écran](https://github.com/jobobby04/TachiyomiSY/pull/1742), proposées à TachiyomiSY
+* YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), proposées à TachiyomiSY
 * Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Test sources »
 
 ## Licence

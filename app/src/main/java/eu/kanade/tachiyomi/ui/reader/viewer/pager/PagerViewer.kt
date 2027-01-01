@@ -1,4 +1,3 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.tachiyomi.ui.reader.viewer.pager
 
 import android.content.Context
@@ -262,11 +261,6 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         val forceTransition =
             general.alwaysShowChapterTransition ||
                 adapter.items.getOrNull(pager.currentItem) is ChapterTransition
-
-        if (pager.isGone) {
-            val pages = chapters.currChapter.pages
-            pagerItems.startPairAt(pages?.get(min(chapters.currChapter.requestedPage, pages.lastIndex)))
-        }
         // SY <--
         adapter.setChapters(chapters, forceTransition)
 
@@ -373,15 +367,8 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         setChaptersInternal(chapters)
     }
 
-    private val firstCurrentPage: ReaderPage?
-        get() = pagerItems.joinedItems.getOrNull(pager.currentItem)?.first as? ReaderPage
-
-    fun updateShifting() {
-        pagerItems.shiftFrom(firstCurrentPage)
-    }
-
-    fun startPairAtCurrentPage() {
-        pagerItems.startPairAt(firstCurrentPage)
+    fun updateShifting(page: ReaderPage? = null) {
+        pagerItems.pageToShift = page ?: pagerItems.joinedItems.getOrNull(pager.currentItem)?.first as? ReaderPage
     }
 
     fun splitDoublePages(currentPage: ReaderPage) {
