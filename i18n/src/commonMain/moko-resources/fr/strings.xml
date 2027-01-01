@@ -893,8 +893,4 @@
     <string name="donationCampaign.paragraph3">Quoi qu\'il en soit, Mihon continuera d\'être maintenu par les contributeurs et moi-même, et restera open-source.</string>
     <string name="donationCampaign.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">Faire disparaitre</string>
-    <!-- SY -->
-    <string name="ext_content_warning_safe">Tout public</string>
-    <string name="ext_content_warning_mixed">Mixte</string>
-    <!-- SY -->
 </resources>
