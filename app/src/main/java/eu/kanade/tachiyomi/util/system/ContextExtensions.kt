@@ -163,7 +163,13 @@ fun Context.createReaderThemeContext(): Context {
 
         val wrappedContext = ContextThemeWrapper(this, R.style.Theme_Tachiyomi)
         wrappedContext.applyOverrideConfiguration(overrideConf)
-        ThemingDelegate.getThemeResIds(preferences.appTheme.get(), preferences.themeDarkAmoled.get())
+        ThemingDelegate.getThemeResIds(
+            preferences.appTheme.get(),
+            preferences.themeDarkAmoled.get(),
+            // SY -->
+            preferences.themeDarkTotalBlack.get(),
+            // SY <--
+        )
             .forEach { wrappedContext.theme.applyStyle(it, true) }
         return wrappedContext
     }

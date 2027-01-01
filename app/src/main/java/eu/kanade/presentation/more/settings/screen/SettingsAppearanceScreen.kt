@@ -90,6 +90,14 @@ data object SettingsAppearanceScreen : SearchableSettings {
                     title = stringResource(MR.strings.pref_dark_theme_pure_black),
                     visible = themeMode != ThemeMode.LIGHT,
                 ),
+                // SY -->
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.themeDarkTotalBlack,
+                    title = stringResource(SYMR.strings.pref_dark_theme_total_black),
+                    subtitle = stringResource(SYMR.strings.pref_dark_theme_total_black_summary),
+                    visible = themeMode != ThemeMode.LIGHT && amoled,
+                ),
+                // SY <--
             ),
         )
     }

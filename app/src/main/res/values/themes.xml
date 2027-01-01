@@ -566,6 +566,9 @@
 
     <!--== AMOLED Mode Overlay ==-->
     <style name="ThemeOverlay.Tachiyomi.Amoled" parent="" />
+    <!-- SY -->
+    <style name="ThemeOverlay.Tachiyomi.TotalBlack" parent="" />
+    <!-- SY <-->
 
     <!--===============-->
     <!-- Launch Screen -->

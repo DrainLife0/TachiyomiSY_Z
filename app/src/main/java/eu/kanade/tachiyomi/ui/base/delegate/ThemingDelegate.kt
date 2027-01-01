@@ -9,10 +9,19 @@ interface ThemingDelegate {
     fun applyAppTheme(activity: Activity)
 
     companion object {
-        fun getThemeResIds(appTheme: AppTheme, isAmoled: Boolean): List<Int> {
-            return buildList(2) {
+        fun getThemeResIds(
+            appTheme: AppTheme,
+            isAmoled: Boolean,
+            // SY -->
+            isTotalBlack: Boolean,
+            // SY <--
+        ): List<Int> {
+            return buildList(/* SY --> */ 3 /* SY <-- */) {
                 add(themeResources.getOrDefault(appTheme, R.style.Theme_Tachiyomi))
                 if (isAmoled) add(R.style.ThemeOverlay_Tachiyomi_Amoled)
+                // SY -->
+                if (isAmoled && isTotalBlack) add(R.style.ThemeOverlay_Tachiyomi_TotalBlack)
+                // SY <--
             }
         }
     }
@@ -21,7 +30,13 @@ interface ThemingDelegate {
 class ThemingDelegateImpl : ThemingDelegate {
     override fun applyAppTheme(activity: Activity) {
         val uiPreferences = activity.appGraph.uiPreferences
-        ThemingDelegate.getThemeResIds(uiPreferences.appTheme.get(), uiPreferences.themeDarkAmoled.get())
+        ThemingDelegate.getThemeResIds(
+            uiPreferences.appTheme.get(),
+            uiPreferences.themeDarkAmoled.get(),
+            // SY -->
+            uiPreferences.themeDarkTotalBlack.get(),
+            // SY <--
+        )
             .forEach(activity::setTheme)
     }
 }

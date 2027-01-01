@@ -13,4 +13,12 @@
         <item name="colorSurfaceContainerHighest">@color/amoled_surfaceContainerHighest</item>
     </style>
 
+    <!-- SY -->
+    <style name="ThemeOverlay.Tachiyomi.TotalBlack" parent="">
+        <item name="colorSurfaceContainer">@color/amoled_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/amoled_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/amoled_surface</item>
+    </style>
+    <!-- SY <-->
+
 </resources>

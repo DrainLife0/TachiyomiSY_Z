@@ -71,6 +71,8 @@ class UiPreferences(
 
     val showNavHistory: Preference<Boolean> = preferenceStore.getBoolean("pref_show_history_button", true)
 
+    val themeDarkTotalBlack: Preference<Boolean> = preferenceStore.getBoolean("pref_theme_dark_total_black_key", false)
+
     // SY <--
 
     companion object {

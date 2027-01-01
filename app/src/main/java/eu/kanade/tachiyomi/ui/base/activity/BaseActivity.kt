@@ -37,7 +37,14 @@ open class BaseActivity :
         uiPreferences.themeMode.changes()
             .onEach(::setAppCompatDelegateThemeMode)
             .launchIn(lifecycleScope)
-        combine(uiPreferences.appTheme.changes(), uiPreferences.themeDarkAmoled.changes(), ::Pair)
+        combine(
+            uiPreferences.appTheme.changes(),
+            uiPreferences.themeDarkAmoled.changes(),
+            // SY -->
+            uiPreferences.themeDarkTotalBlack.changes(),
+            ::Triple,
+            // SY <--
+        )
             .distinctUntilChanged()
             .drop(1)
             .onEach { ActivityCompat.recreate(this) }
