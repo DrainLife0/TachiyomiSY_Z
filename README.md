@@ -14,23 +14,23 @@ The code of this version is written with the help of [Claude](https://claude.com
 
 ## What's new
 
-What this version adds (✨) or fixes (🐛) compared with TachiyomiSY.
+What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 
-<!-- One short line per feature (✨) or fix (🐛), under its date, newest date first. Keep README.fr.md in step. -->
+<!-- One short line per feature (🆕) or fix (🔧), under its date, newest date first. Keep README.fr.md in step. -->
 
 > **1 January 2027**
 >
-> * ✨ Language and 18+ filters in global search
-> * ✨ Search, feed and migration give up on a source after 10 seconds; search and feed let you try it again
-> * ✨ "Test sources" screen, to see which sources answer
-> * ✨ The feed loads five sources at a time instead of one
-> * ✨ Bulk migration prefers a source that has reached your current chapter, and shows which sources failed
-> * ✨ The app is named TachiyomiSY_Z, to tell it apart from the original
-> * 🐛 Migration no longer picks a source without chapters
-> * 🐛 Sources that don't answer no longer hold up the others
-> * 🐛 The feed shows the real error instead of "No results found"
-> * 🐛 An outdated extension shows a message instead of risking a crash
-> * 🐛 Changing a filter right after starting a search no longer mixes up the results
+> * 🆕 Language and 18+ filters in global search
+> * 🆕 Search, feed and migration give up on a source after 10 seconds; search and feed let you try it again
+> * 🆕 "Test sources" screen, to see which sources answer
+> * 🆕 The feed loads five sources at a time instead of one
+> * 🆕 Bulk migration prefers a source that has reached your current chapter, and shows which sources failed
+> * 🆕 The app is named TachiyomiSY_Z, to tell it apart from the original
+> * 🔧 Migration no longer picks a source without chapters
+> * 🔧 Sources that don't answer no longer hold up the others
+> * 🔧 The feed shows the real error instead of "No results found"
+> * 🔧 An outdated extension shows a message instead of risking a crash
+> * 🔧 Changing a filter right after starting a search no longer mixes up the results
 
 Everything else comes from TachiyomiSY: see [its list of features](https://github.com/jobobby04/TachiyomiSY#features).
 

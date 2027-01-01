@@ -13,23 +13,23 @@ Le code de cette version est écrit avec l'aide de [Claude](https://claude.com),
 
 ## Nouveautés
 
-Ce que cette version ajoute (✨) ou corrige (🐛) par rapport à TachiyomiSY.
+Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 
-<!-- Une ligne courte par fonction (✨) ou correction (🐛), sous sa date, la plus récente en haut. Garder README.md identique. -->
+<!-- Une ligne courte par fonction (🆕) ou correction (🔧), sous sa date, la plus récente en haut. Garder README.md identique. -->
 
 > **1er janvier 2027**
 >
-> * ✨ Filtres par langue et 18+ dans la recherche globale
-> * ✨ La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
-> * ✨ Écran « Test sources », pour voir quelles sources répondent
-> * ✨ Le flux charge cinq sources à la fois au lieu d'une
-> * ✨ La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
-> * ✨ L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
-> * 🐛 La migration ne choisit plus une source sans chapitre
-> * 🐛 Les sources qui ne répondent pas ne bloquent plus les autres
-> * 🐛 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
-> * 🐛 Une extension périmée affiche un message au lieu de risquer un plantage
-> * 🐛 Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats
+> * 🆕 Filtres par langue et 18+ dans la recherche globale
+> * 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
+> * 🆕 Écran « Test sources », pour voir quelles sources répondent
+> * 🆕 Le flux charge cinq sources à la fois au lieu d'une
+> * 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
+> * 🆕 L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
+> * 🔧 La migration ne choisit plus une source sans chapitre
+> * 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
+> * 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
+> * 🔧 Une extension périmée affiche un message au lieu de risquer un plantage
+> * 🔧 Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats
 
 Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github.com/jobobby04/TachiyomiSY#features) (en anglais).
 
