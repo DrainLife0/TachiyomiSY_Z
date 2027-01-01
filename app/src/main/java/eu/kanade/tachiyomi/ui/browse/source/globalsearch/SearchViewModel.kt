@@ -12,12 +12,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mihon.domain.extension.model.ContentWarning
@@ -248,8 +250,15 @@ abstract class SearchViewModel(
         }
     }
 
-    private fun updateItems(items: Map<Source, SearchItemResult>) {
+    private /* SY --> */suspend /* SY <-- */ fun updateItems(items: Map<Source, SearchItemResult>) {
+        // SY -->
+        val job = currentCoroutineContext().job
+        // SY <--
         state.update {
+            // SY -->
+            // A cancelled search runs on until it suspends, and must not overwrite the one that replaced it
+            if (!job.isActive) return
+            // SY <--
             it.copy(
                 items = items
                     .toSortedMap(sortComparator(items)),
@@ -260,8 +269,14 @@ abstract class SearchViewModel(
         }
     }
 
-    private fun updateItem(source: Source, result: SearchItemResult) {
+    private /* SY --> */suspend /* SY <-- */ fun updateItem(source: Source, result: SearchItemResult) {
+        // SY -->
+        val job = currentCoroutineContext().job
+        // SY <--
         state.update { currentState ->
+            // SY -->
+            if (!job.isActive) return
+            // SY <--
             val key = currentState.items.keys.find { it.id == source.id } ?: return@update currentState
             val newItems = currentState.items + (key to result)
             currentState.copy(

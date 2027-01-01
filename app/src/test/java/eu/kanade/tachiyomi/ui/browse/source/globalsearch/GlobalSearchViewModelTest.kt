@@ -29,6 +29,7 @@ import tachiyomi.core.common.preference.InMemoryPreferenceStore.InMemoryPreferen
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
+import java.util.concurrent.CountDownLatch
 
 /**
  * SY-specific file
@@ -125,6 +126,28 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `a replaced search does not overwrite the new one`() {
+        val searchStarted = CountDownLatch(1)
+        val extensionsLoaded = CountDownLatch(1)
+        val viewModel = viewModel(
+            savedExclusions = setOf(ContentWarning.NSFW),
+            loadExtensions = {
+                searchStarted.countDown()
+                extensionsLoaded.await()
+                extensions
+            },
+        )
+        searchStarted.await()
+
+        viewModel.setExcludedContentWarnings(emptySet())
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+
+        extensionsLoaded.countDown()
+        Thread.sleep(200)
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+    }
+
+    @Test
     fun `a search is reported empty when no pinned source matches the filters`() {
         val viewModel = viewModel(pinned = setOf("3"))
         viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
@@ -178,6 +201,7 @@ class GlobalSearchViewModelTest {
         savedLanguages: Set<String> = emptySet(),
         savedExclusions: Set<ContentWarning> = emptySet(),
         extensionFilter: String? = null,
+        loadExtensions: () -> List<Extension.Loaded> = { extensions },
     ): GlobalSearchViewModel {
         val preferences = SourcePreferences(
             InMemoryPreferenceStore(
@@ -198,7 +222,7 @@ class GlobalSearchViewModelTest {
                 listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local)
         }
         val extensionManager = mockk<ExtensionManager> {
-            coEvery { getLoadedExtensions() } returns extensions
+            coEvery { getLoadedExtensions() } answers { loadExtensions() }
         }
         return GlobalSearchViewModel(
             initialQuery = "query",
