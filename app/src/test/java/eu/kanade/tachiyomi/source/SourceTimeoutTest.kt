@@ -28,7 +28,7 @@ class SourceTimeoutTest {
     @Test
     fun `an answer within the limit is returned`() = runTest {
         val answer = withSourceTimeout(StandardTestDispatcher(testScheduler)) {
-            delay(29.seconds)
+            delay(14.seconds)
             "answer"
         }
 
@@ -36,7 +36,7 @@ class SourceTimeoutTest {
     }
 
     @Test
-    fun `a source that doesn't answer is given up on after 30 seconds`() = runTest {
+    fun `a source that doesn't answer is given up on after 15 seconds`() = runTest {
         var isCancelled = false
         val result = runCatching {
             withSourceTimeout(StandardTestDispatcher(testScheduler)) {
@@ -50,7 +50,7 @@ class SourceTimeoutTest {
         runCurrent()
 
         assertInstanceOf(SourceTimeoutException::class.java, result.exceptionOrNull())
-        assertEquals(30.seconds.inWholeMilliseconds, currentTime)
+        assertEquals(15.seconds.inWholeMilliseconds, currentTime)
         assertTrue(isCancelled)
     }
 

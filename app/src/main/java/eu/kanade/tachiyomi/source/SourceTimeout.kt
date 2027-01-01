@@ -11,7 +11,7 @@ import kotlin.time.Duration.Companion.seconds
  * SY-specific file
  * How long a source gets to answer a request before it's given up on.
  */
-val SOURCE_TIMEOUT = 30.seconds
+val SOURCE_TIMEOUT = 15.seconds
 
 class SourceTimeoutException : Exception("No answer after $SOURCE_TIMEOUT")
 
