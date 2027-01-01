@@ -253,6 +253,9 @@ abstract class SearchViewModel(
             it.copy(
                 items = items
                     .toSortedMap(sortComparator(items)),
+                // SY -->
+                hasSearched = true,
+                // SY <--
             )
         }
     }
@@ -293,11 +296,17 @@ abstract class SearchViewModel(
         /** Languages to search in, empty for all of them. */
         val languageFilter: Set<String> = emptySet(),
         val excludedContentWarnings: Set<ContentWarning> = emptySet(),
+        /** Tells a search that matched no source apart from one that hasn't started. */
+        val hasSearched: Boolean = false,
         // SY <--
     ) {
         val progress: Int = items.count { it.value !is SearchItemResult.Loading }
         val total: Int = items.size
         val filteredItems = items.filter { (_, result) -> result.isVisible(onlyShowHasResults) }
+
+        // SY -->
+        val isEmptySearch = hasSearched && progress == total && filteredItems.isEmpty()
+        // SY <--
     }
 
     sealed interface Dialog {

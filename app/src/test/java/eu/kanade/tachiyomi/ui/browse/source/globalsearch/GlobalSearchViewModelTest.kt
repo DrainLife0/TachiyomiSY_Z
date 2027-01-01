@@ -20,6 +20,8 @@ import kotlinx.coroutines.withTimeout
 import mihon.domain.extension.model.ContentWarning
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import tachiyomi.core.common.preference.InMemoryPreferenceStore
@@ -120,6 +122,42 @@ class GlobalSearchViewModelTest {
         )
 
         viewModel.assertSearches(frenchNsfw)
+    }
+
+    @Test
+    fun `a search is reported empty when no pinned source matches the filters`() {
+        val viewModel = viewModel(pinned = setOf("3"))
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+        assertFalse(viewModel.state.value.isEmptySearch)
+
+        viewModel.setSourceFilter(SourceFilter.PinnedOnly)
+        viewModel.setLanguageFilter(setOf("fr"))
+
+        viewModel.assertSearches()
+        assertTrue(viewModel.state.value.isEmptySearch)
+    }
+
+    @Test
+    fun `a search is not reported empty before it starts or while it loads`() {
+        assertFalse(SearchViewModel.State().isEmptySearch)
+        assertFalse(
+            SearchViewModel.State(
+                onlyShowHasResults = true,
+                items = mapOf(frenchSafe to SearchItemResult.Loading),
+                hasSearched = true,
+            ).isEmptySearch,
+        )
+    }
+
+    @Test
+    fun `a search whose sources found nothing is empty only when showing those with results`() {
+        val state = SearchViewModel.State(
+            items = mapOf(frenchSafe to SearchItemResult.Success(emptyList())),
+            hasSearched = true,
+        )
+
+        assertFalse(state.isEmptySearch)
+        assertTrue(state.copy(onlyShowHasResults = true).isEmptySearch)
     }
 
     private fun GlobalSearchViewModel.assertSearches(vararg expected: Source) {
