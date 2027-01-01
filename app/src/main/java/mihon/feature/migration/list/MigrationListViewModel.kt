@@ -112,7 +112,10 @@ class MigrationListViewModel(
 
     private suspend fun getChapterInfo(id: Long) = getChapterSummaryByMangaId.await(id).let { summary ->
         ChapterInfo(
-            latestChapter = summary.latestChapterNumber,
+            // SY -->
+            // Chapters without a recognized number have a negative one
+            latestChapter = summary.latestChapterNumber?.takeIf { it >= 0 },
+            // SY <--
             chapterCount = summary.chapterCount.toInt(),
         )
     }
@@ -163,11 +166,22 @@ class MigrationListViewModel(
                             .mapNotNull { it.await() }
                             .maxByOrNull { it.second.latestChapter ?: 0.0 }
                     } else {
+                        // SY -->
+                        val resultsBehind = mutableListOf<Pair<Manga, ChapterInfo>>()
+                        // SY <--
                         sources.forEach { source ->
                             val result = searchSource(manga.manga, source, deepSearchMode/* SY --> */, failedSourceIds::add/* SY <-- */)
+                            // SY -->
+                            if (result != null && manga.isAheadOf(result.second.latestChapter)) {
+                                resultsBehind += result
+                                return@forEach
+                            }
+                            // SY <--
                             if (result != null) return@async result
                         }
-                        null
+                        // SY -->
+                        resultsBehind.maxByOrNull { it.second.latestChapter ?: -1.0 }
+                        // SY <--
                     }
                 }
                     .await()

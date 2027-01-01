@@ -148,13 +148,58 @@ class MigrationListViewModelTest {
         assertInstanceOf(IOException::class.java, failure)
     }
 
+    @Test
+    fun `a source behind the current one is passed over for one that isn't`() {
+        val result = migrateFrom150(1L to 100.0, 2L to 150.0, 3L to 200.0)
+
+        assertEquals(2, result.manga.source)
+    }
+
+    @Test
+    fun `the source furthest ahead is kept when all are behind`() {
+        assertEquals(2, migrateFrom150(1L to 100.0, 2L to 120.0, 3L to 110.0).manga.source)
+        assertEquals(1, migrateFrom150(1L to 100.0, 2L to 100.0).manga.source)
+    }
+
+    @Test
+    fun `a source with unknown chapter numbers is the last resort`() {
+        assertEquals(2, migrateFrom150(1L to UNKNOWN, 2L to 100.0).manga.source)
+
+        val onlyMatch = migrateFrom150(1L to UNKNOWN)
+        assertEquals(1, onlyMatch.manga.source)
+        assertNull(onlyMatch.latestChapter)
+    }
+
+    @Test
+    fun `the first source is kept when the current chapter numbers are unknown`() {
+        val result = migrate(
+            source(1, TITLE),
+            source(2, TITLE),
+            latestChapters = mapOf(CURRENT_ID to UNKNOWN, 1L to 100.0, 2L to 200.0),
+        ) as SearchResult.Success
+
+        assertEquals(1, result.manga.source)
+    }
+
+    private fun migrateFrom150(vararg latestChapters: Pair<Long, Double>) = migrate(
+        *latestChapters.map { (sourceId, _) -> source(sourceId, TITLE) }.toTypedArray(),
+        latestChapters = mapOf(CURRENT_ID to 150.0, *latestChapters),
+    ) as SearchResult.Success
+
     private fun migrate(
         vararg sources: Source,
         prioritizeByChapters: Boolean = false,
         withoutChapters: Set<Long> = emptySet(),
         updateFailures: Map<Long, Exception> = emptyMap(),
+        latestChapters: Map<Long, Double> = emptyMap(),
     ): SearchResult {
-        val viewModel = viewModel(sources.toList(), prioritizeByChapters, withoutChapters, updateFailures)
+        val viewModel = viewModel(
+            sources.toList(),
+            prioritizeByChapters,
+            withoutChapters,
+            updateFailures,
+            latestChapters,
+        )
         return runBlocking {
             withTimeout(5_000) { viewModel.awaitManga().awaitResult() }
         }
@@ -191,6 +236,7 @@ class MigrationListViewModelTest {
         prioritizeByChapters: Boolean,
         withoutChapters: Set<Long>,
         updateFailures: Map<Long, Exception>,
+        latestChapters: Map<Long, Double> = emptyMap(),
     ): MigrationListViewModel {
         return MigrationListViewModel(
             mangaIds = listOf(CURRENT_ID),
@@ -215,7 +261,8 @@ class MigrationListViewModelTest {
             },
             getChapterSummaryByMangaId = mockk {
                 coEvery { await(any()) } answers {
-                    if (firstArg<Long>() in withoutChapters) ChapterSummary(0, null) else ChapterSummary(3, 3.0)
+                    val id = firstArg<Long>()
+                    if (id in withoutChapters) ChapterSummary(0, null) else ChapterSummary(3, latestChapters[id] ?: 3.0)
                 }
             },
             migrateManga = mockk(),
@@ -265,5 +312,6 @@ class MigrationListViewModelTest {
     companion object {
         private const val TITLE = "One Piece"
         private const val CURRENT_ID = 100L
+        private const val UNKNOWN = -1.0
     }
 }

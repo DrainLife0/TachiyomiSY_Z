@@ -417,6 +417,8 @@ When this option is disabled, the gestures still work the same way, but those in
     <string name="invalid_category_name">Invalid category name</string>
     <string name="source_timed_out">No answer after %1$d seconds, so the search on this source stopped.</string>
     <string name="migration_failed_sources">Couldn't search %1$s</string>
+    <!-- Chapter numbers: the latest of the match, then the latest of the entry being migrated -->
+    <string name="migration_match_behind">%1$s instead of %2$s</string>
     <string name="migration_target_failed">Couldn't migrate to this entry: %1$s</string>
     <string name="source_test">Test sources</string>
     <string name="source_test_start">Start test</string>

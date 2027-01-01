@@ -161,6 +161,9 @@ fun MigrationListScreenContent(
                             .fillMaxHeight(),
                         result = result,
                         onItemClick = onItemClick,
+                        // SY -->
+                        current = item,
+                        // SY <--
                     )
 
                     MigrationListItemAction(
@@ -187,6 +190,8 @@ fun MigrationListItem(
     onClick: () -> Unit,
     // SY -->
     failedSources: List<String> = emptyList(),
+    /** The latest chapter of the entry being migrated, if this one doesn't reach it. */
+    missedLatestChapter: Double? = null,
     // SY <--
 ) {
     Column(
@@ -257,6 +262,17 @@ fun MigrationListItem(
                 style = MaterialTheme.typography.bodyMedium,
             )
             // SY -->
+            if (missedLatestChapter != null) {
+                Text(
+                    text = stringResource(
+                        SYMR.strings.migration_match_behind,
+                        formattedLatestChapters ?: stringResource(MR.strings.migrationListScreen_unknownLatestChapter),
+                        formatChapterNumber(missedLatestChapter),
+                    ),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             if (failedSources.isNotEmpty()) {
                 Text(
                     text = stringResource(SYMR.strings.migration_failed_sources, failedSources.joinToString()),
@@ -276,6 +292,9 @@ fun MigrationListItemResult(
     modifier: Modifier,
     result: MigratingManga.SearchResult,
     onItemClick: (Manga) -> Unit,
+    // SY -->
+    current: MigratingManga,
+    // SY <--
 ) {
     Box(modifier.height(IntrinsicSize.Min)) {
         when (result) {
@@ -323,6 +342,7 @@ fun MigrationListItemResult(
                     onClick = { onItemClick(result.manga) },
                     // SY -->
                     failedSources = result.failedSources,
+                    missedLatestChapter = current.latestChapter.takeIf { current.isAheadOf(result.latestChapter) },
                     // SY <--
                 )
             }

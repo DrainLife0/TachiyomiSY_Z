@@ -18,6 +18,14 @@ class MigratingManga(
 
     val searchResult = MutableStateFlow<SearchResult>(SearchResult.Searching)
 
+    // SY -->
+
+    /** Whether a match ending at [matchLatestChapter] lacks chapters. Never the case if our own latest is unknown. */
+    fun isAheadOf(matchLatestChapter: Double?): Boolean {
+        return latestChapter != null && (matchLatestChapter == null || matchLatestChapter < latestChapter)
+    }
+    // SY <--
+
     sealed interface SearchResult {
         data object Searching : SearchResult
         data object NotFound : SearchResult
