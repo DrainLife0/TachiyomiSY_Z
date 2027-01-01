@@ -580,4 +580,18 @@
     <string name="file_extension">Extension du fichier</string>
     <string name="base_url">URL de base</string>
     <string name="final_chapter">Chapitre final</string>
+    <string name="source_timed_out">Pas de réponse après %1$d secondes, la recherche sur cette source s\'est donc arrêtée.</string>
+    <string name="source_incompatible">Cette extension n\'est pas compatible avec cette version de l\'application</string>
+    <string name="migration_failed_sources">Recherche impossible sur %1$s</string>
+    <string name="migration_match_behind">%1$s au lieu de %2$s</string>
+    <string name="migration_target_failed">Impossible de migrer vers cette série : %1$s</string>
+    <string name="source_test">Tester les sources</string>
+    <string name="source_test_start">Lancer le test</string>
+    <string name="source_test_info">Vérifie que chaque source activée répond à une recherche. Rien n\'est désactivé, et les sources qui ont un problème sont placées en haut.</string>
+    <string name="source_test_inconclusive">Aucune source n\'a répondu. Vérifiez votre connexion.</string>
+    <string name="source_test_waiting">En attente…</string>
+    <string name="source_test_working">Fonctionne, réponse en %1$s s</string>
+    <string name="source_test_no_results">Aucun résultat</string>
+    <string name="source_test_timed_out">Pas de réponse à temps</string>
+    <string name="source_test_failed">Erreur : %1$s</string>
 </resources>
