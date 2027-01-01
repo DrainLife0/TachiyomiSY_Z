@@ -57,7 +57,7 @@ abstract class SearchViewModel(
     }
 
     // SY -->
-    private val sourceQueue = SourceQueue()
+    private val sourceQueue = SourceQueue(PARALLEL_SEARCHES)
     // SY <--
 
     private var searchJob: Job? = null
@@ -355,6 +355,10 @@ abstract class SearchViewModel(
         data class Migrate(val target: Manga, val current: Manga) : Dialog
     }
 }
+
+// SY -->
+private const val PARALLEL_SEARCHES = 10
+// SY <--
 
 enum class SourceFilter {
     All,

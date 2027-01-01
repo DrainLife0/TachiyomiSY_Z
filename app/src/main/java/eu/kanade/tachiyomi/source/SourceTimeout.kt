@@ -55,8 +55,8 @@ suspend fun <T : Any> withSourceTimeout(
 /**
  * Asks a few sources at a time. One that is given up on makes room for the next, even while it still blocks its thread.
  */
-class SourceQueue {
-    private val places = Semaphore(PARALLEL_SOURCES)
+class SourceQueue(parallelSources: Int = PARALLEL_SOURCES) {
+    private val places = Semaphore(parallelSources)
 
     suspend fun <T : Any> ask(request: suspend () -> T): T = places.withPermit { withSourceTimeout(request = request) }
 

@@ -13,9 +13,13 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -72,6 +76,30 @@ class GlobalSearchViewModelTest {
         val twins = listOf(source(5, "en", "Twin"), source(6, "en", "Twin"))
 
         viewModel(sources = twins).assertSearches(*twins.toTypedArray())
+    }
+
+    @Test
+    fun `ten sources are searched at a time`() {
+        val searching = MutableStateFlow(0)
+        val answer = CompletableDeferred<MangasPage>()
+        val waiting = List(12) { index ->
+            source(10L + index, "en").also { source ->
+                coEvery { source.getSearchManga(any(), any(), any()) } coAnswers {
+                    searching.update { it + 1 }
+                    answer.await()
+                }
+            }
+        }
+        val viewModel = viewModel(sources = waiting)
+
+        runBlocking {
+            withTimeout(5_000) { searching.first { it == 10 } }
+            delay(200)
+        }
+        assertEquals(10, searching.value)
+
+        answer.complete(MangasPage(emptyList(), false))
+        viewModel.assertSearches(*waiting.toTypedArray())
     }
 
     @Test
