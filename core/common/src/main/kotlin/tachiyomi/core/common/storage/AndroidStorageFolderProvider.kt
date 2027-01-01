@@ -7,8 +7,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import tachiyomi.core.common.i18n.stringResource
-import tachiyomi.i18n.MR
 import java.io.File
 
 @Inject
@@ -21,7 +19,10 @@ class AndroidStorageFolderProvider(
     override fun directory(): File {
         return File(
             Environment.getExternalStorageDirectory().absolutePath + File.separator +
-                context.stringResource(MR.strings.app_name),
+                // SY -->
+                // Not app_name: renaming the app must not move the default folder away from existing downloads
+                "TachiyomiSY",
+            // SY <--
         )
     }
 

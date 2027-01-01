@@ -55,9 +55,8 @@ class GoogleDriveSyncService(context: Context, json: Json, syncPreferences: Sync
         ERROR,
     }
 
-    private val appName = context.stringResource(MR.strings.app_name)
-
-    private val remoteFileName = "${appName}_sync.proto.gz"
+    // Not app_name: renaming the app must not lose sight of sync data already on Drive
+    private val remoteFileName = "TachiyomiSY_sync.proto.gz"
 
     private val googleDriveService = GoogleDriveService(context, syncPreferences)
 
