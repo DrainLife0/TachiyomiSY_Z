@@ -56,16 +56,23 @@ android {
             isProfileable = true
             setProguardFiles(listOf(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"))
 
-            buildConfigField("boolean", "INCLUDE_UPDATER", "true")
+            // SY -->
+            // Only the foss build is published, under an ID of its own
+            buildConfigField("boolean", "INCLUDE_UPDATER", "false")
+            // SY <--
         }
         create("foss") {
             initWith(getByName("release"))
 
-            applicationIdSuffix = ".foss"
+            // SY -->
+            applicationIdSuffix = ".z"
+            // SY <--
 
             matchingFallbacks.add("release")
 
-            buildConfigField("boolean", "INCLUDE_UPDATER", "false")
+            // SY -->
+            buildConfigField("boolean", "INCLUDE_UPDATER", "true")
+            // SY <--
         }
         create("benchmark") {
             initWith(getByName("release"))
@@ -407,6 +414,11 @@ val latestCommitSha = getLatestCommitSha()
 val latestCommitTime = getLatestCommitTime()
 val currentTime = getCurrentTime()
 
+// SY -->
+// Raise for every published APK: the updater compares it once the original version is the same
+val forkRevision = 1
+// SY <--
+
 fun ApplicationVariant.buildConfigField(type: String, name: String, value: Provider<String>) {
     buildConfigFields?.put(name, value.map { BuildConfigField(type, it, null) })
 }
@@ -426,6 +438,15 @@ androidComponents {
                 output.versionName.set(latestCommitCount.map { "$versionName-$it" })
             }
         }
+
+        // SY -->
+        if (variant.buildType == "foss") {
+            variant.outputs.forEach { output ->
+                val versionName = output.versionName.get()
+                output.versionName.set("$versionName.$forkRevision")
+            }
+        }
+        // SY <--
     }
 
     onVariants { variant ->
