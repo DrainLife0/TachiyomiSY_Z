@@ -1158,8 +1158,9 @@ class LibraryViewModel(
         activeCategoryIndex.update { index }
         // Coerce here rather than reading it back off [state], which is derived asynchronously
         // and would still hold the previous index at this point.
-        val lastIndex = state.value.displayedCategories.lastIndex.coerceAtLeast(0)
-        libraryPreferences.lastUsedCategory.set(index.coerceIn(0, lastIndex))
+        // SY -->
+        libraryPreferences.lastUsedCategory.set(state.value.getIndexAmongAllCategories(index))
+        // SY <--
     }
 
     fun openChangeCategoryDialog() {
@@ -1442,6 +1443,16 @@ class LibraryViewModel(
                     manga.genre != manga.ogGenre ||
                     manga.status != manga.ogStatus
             }
+        }
+        // SY <--
+
+        // SY -->
+
+        /** Index without a search of the category at [displayedIndex] of [displayedCategories]. */
+        fun getIndexAmongAllCategories(displayedIndex: Int): Int {
+            val lastIndex = displayedCategories.lastIndex.coerceAtLeast(0)
+            val category = displayedCategories.getOrNull(displayedIndex.coerceIn(0, lastIndex))
+            return groupedFavorites.keys.indexOf(category).coerceAtLeast(0)
         }
         // SY <--
 

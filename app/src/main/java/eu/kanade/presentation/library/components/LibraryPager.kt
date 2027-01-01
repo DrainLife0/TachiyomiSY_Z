@@ -47,6 +47,10 @@ fun LibraryPager(
         modifier = Modifier.fillMaxSize(),
         state = state,
         verticalAlignment = Alignment.Top,
+        // SY -->
+        // Stays on the category when a search hides others or shows them again
+        key = { page -> getCategoryForPage(page).id },
+        // SY <--
     ) { page ->
         if (page !in ((state.currentPage - 1)..(state.currentPage + 1))) {
             // To make sure only one offscreen page is being composed
