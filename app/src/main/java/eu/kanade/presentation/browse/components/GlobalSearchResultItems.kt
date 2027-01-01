@@ -16,15 +16,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import eu.kanade.tachiyomi.source.SOURCE_TIMEOUT
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.ArrowForward
 import mihon.icons.materialsymbols.roundedfilled.Error
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -116,3 +119,20 @@ fun GlobalSearchErrorResultItem(message: String?) {
         )
     }
 }
+
+// SY -->
+@Composable
+fun GlobalSearchTimeoutResultItem(onRetry: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        GlobalSearchErrorResultItem(
+            message = stringResource(SYMR.strings.source_timed_out, SOURCE_TIMEOUT.inWholeSeconds),
+        )
+        TextButton(onClick = onRetry) {
+            Text(text = stringResource(MR.strings.action_retry))
+        }
+    }
+}
+// SY <--

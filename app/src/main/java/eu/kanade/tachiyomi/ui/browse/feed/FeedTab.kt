@@ -105,6 +105,7 @@ fun feedTab(viewModel: FeedViewModel): TabContent {
                             navigator.push(MangaRoute(manga.id, true))
                         },
                         onRefresh = viewModel::init,
+                        onRetry = viewModel::retry,
                         getMangaState = { manga -> viewModel.getManga(initialManga = manga) },
                     )
                 }

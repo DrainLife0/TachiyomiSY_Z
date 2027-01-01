@@ -19,6 +19,7 @@ import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.SmartSearchConfig
 import mihon.core.navigation.SmartSearchRoute
 import mihon.core.navigation.SourceFeedRoute
+import mihon.core.navigation.SourceTestRoute
 import mihon.core.navigation.SourcesFilterRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
@@ -62,6 +63,11 @@ fun sourcesTab(
                             title = stringResource(MR.strings.action_filter),
                             icon = MaterialSymbols.Rounded.FilterList,
                             onClick = { navigator.push(SourcesFilterRoute) },
+                        ),
+                    ).plus(
+                        AppBar.OverflowAction(
+                            title = stringResource(SYMR.strings.source_test),
+                            onClick = { navigator.push(SourceTestRoute) },
                         ),
                     )
                 }

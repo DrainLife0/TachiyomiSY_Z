@@ -415,6 +415,16 @@ When this option is disabled, the gestures still work the same way, but those in
     <string name="source_categories">Source categories</string>
     <string name="no_source_categories">No source categories available</string>
     <string name="invalid_category_name">Invalid category name</string>
+    <string name="source_timed_out">No answer after %1$d seconds, so the search on this source stopped.</string>
+    <string name="source_test">Test sources</string>
+    <string name="source_test_start">Start test</string>
+    <string name="source_test_info">Checks that each enabled source answers a search. Nothing gets turned off, and the sources with a problem end up at the top.</string>
+    <string name="source_test_inconclusive">No source answered. Check your connection.</string>
+    <string name="source_test_waiting">Waiting…</string>
+    <string name="source_test_working">Working, answered in %1$s s</string>
+    <string name="source_test_no_results">No results</string>
+    <string name="source_test_timed_out">No answer in time</string>
+    <string name="source_test_failed">Error: %1$s</string>
     <string name="pref_source_category_counts">Show source counts in categories</string>
     <string name="pref_source_category_counts_summary">Show the number of sources in each category header</string>
     <string name="add_category_hint">New category name</string>
