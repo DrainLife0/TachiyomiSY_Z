@@ -3,7 +3,10 @@ package eu.kanade.tachiyomi.source
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.seconds
 
@@ -15,11 +18,17 @@ val SOURCE_TIMEOUT = 10.seconds
 
 class SourceTimeoutException : Exception("No answer after $SOURCE_TIMEOUT")
 
+// Sources that were given up on can block their thread for minutes, so they don't get to use up Dispatchers.IO
+private val sourceDispatcher = Dispatchers.IO.limitedParallelism(64)
+
 /**
  * Runs [request] on [dispatcher], throwing [SourceTimeoutException] once it ran for [SOURCE_TIMEOUT]. Time spent waiting
  * for the dispatcher doesn't count.
  */
-suspend fun <T : Any> withSourceTimeout(dispatcher: CoroutineDispatcher, request: suspend () -> T): T {
+suspend fun <T : Any> withSourceTimeout(
+    dispatcher: CoroutineDispatcher = sourceDispatcher,
+    request: suspend () -> T,
+): T {
     val started = CompletableDeferred<Unit>()
     // Detached from the caller, which would otherwise have to wait for sources that block their thread
     val answer = CoroutineScope(dispatcher).async {
@@ -31,5 +40,18 @@ suspend fun <T : Any> withSourceTimeout(dispatcher: CoroutineDispatcher, request
         return withTimeoutOrNull(SOURCE_TIMEOUT) { answer.await() } ?: throw SourceTimeoutException()
     } finally {
         answer.cancel()
+    }
+}
+
+/**
+ * Asks a few sources at a time. One that is given up on makes room for the next, even while it still blocks its thread.
+ */
+class SourceQueue {
+    private val places = Semaphore(PARALLEL_SOURCES)
+
+    suspend fun <T : Any> ask(request: suspend () -> T): T = places.withPermit { withSourceTimeout(request = request) }
+
+    companion object {
+        const val PARALLEL_SOURCES = 5
     }
 }

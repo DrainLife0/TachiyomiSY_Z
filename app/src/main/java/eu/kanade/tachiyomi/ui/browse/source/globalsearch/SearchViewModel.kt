@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.withSourceTimeout
+import eu.kanade.tachiyomi.source.SourceQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -55,7 +55,10 @@ abstract class SearchViewModel(
         state.update(function)
     }
 
-    private val coroutineDispatcher = Dispatchers.IO.limitedParallelism(5)
+    // SY -->
+    private val sourceQueue = SourceQueue()
+    // SY <--
+
     private var searchJob: Job? = null
 
     private val enabledLanguages = sourcePreferences.enabledLanguages.get()
@@ -243,7 +246,7 @@ abstract class SearchViewModel(
     // SY -->
     private suspend fun searchSource(source: Source, query: String) {
         try {
-            val page = withSourceTimeout(coroutineDispatcher) {
+            val page = sourceQueue.ask {
                 source.getSearchManga(1, query, source.getFilterList())
             }
 

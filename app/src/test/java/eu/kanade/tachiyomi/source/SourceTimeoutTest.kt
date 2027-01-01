@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.source
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -106,6 +107,25 @@ class SourceTimeoutTest {
             release.countDown()
 
             assertEquals("answer", awaitAll(waiting).single())
+        }
+    }
+
+    @Test
+    fun `sources that block their thread leave their place to the next one`() = runTest {
+        val release = CountDownLatch(1)
+        val queue = SourceQueue()
+        val blocking = List(SourceQueue.PARALLEL_SOURCES) {
+            async { runCatching { queue.ask { release.await() } } }
+        }
+        runCurrent()
+        val nextStarted = CompletableDeferred<Unit>()
+        launch { runCatching { queue.ask { nextStarted.complete(Unit) } } }
+
+        nextStarted.await()
+        release.countDown()
+
+        blocking.awaitAll().forEach {
+            assertInstanceOf(SourceTimeoutException::class.java, it.exceptionOrNull())
         }
     }
 }

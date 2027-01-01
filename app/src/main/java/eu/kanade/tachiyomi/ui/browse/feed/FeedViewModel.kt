@@ -13,13 +13,12 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.browse.FeedItemUI
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.SourceQueue
 import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.model.FilterList
-import eu.kanade.tachiyomi.source.withSourceTimeout
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
@@ -53,7 +52,6 @@ import tachiyomi.domain.source.model.FeedSavedSearch
 import tachiyomi.domain.source.model.SavedSearch
 import tachiyomi.domain.source.service.SourceManager
 import xyz.nulldev.ts.api.http.serializer.FilterSerializer
-import java.util.concurrent.Executors
 import kotlin.time.Duration.Companion.seconds
 import androidx.compose.runtime.State as ComposeState
 import tachiyomi.domain.manga.model.Manga as DomainManga
@@ -92,10 +90,9 @@ open class FeedViewModel(
     private val _events = Channel<Event>(Int.MAX_VALUE)
     val events = _events.receiveAsFlow()
 
-    private val coroutineDispatcher = Executors.newFixedThreadPool(1).asCoroutineDispatcher()
+    private val sourceQueue = SourceQueue()
 
     init {
-        addCloseable(coroutineDispatcher)
         getFeedSavedSearchGlobal.subscribe()
             .distinctUntilChanged()
             .onEach {
@@ -259,7 +256,7 @@ open class FeedViewModel(
                     var hasTimedOut = false
                     val page = try {
                         if (itemUI.source != null) {
-                            withSourceTimeout(coroutineDispatcher) {
+                            sourceQueue.ask {
                                 if (itemUI.savedSearch == null) {
                                     itemUI.source.getLatestUpdates(1)
                                 } else {
