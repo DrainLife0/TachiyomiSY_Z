@@ -15,6 +15,7 @@ import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import eu.kanade.tachiyomi.util.system.LocaleHelper
+import mihon.domain.extension.model.ContentWarning
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.presentation.core.components.material.Scaffold
 
@@ -32,6 +33,8 @@ fun GlobalSearchScreen(
     onLongClickItem: (Manga) -> Unit,
     // SY -->
     onCategoryFilterChange: (Long?) -> Unit = {},
+    onLanguageFilterChange: (Set<String>) -> Unit = {},
+    onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit = {},
     // SY <--
 ) {
     Scaffold(
@@ -53,6 +56,11 @@ fun GlobalSearchScreen(
                 categoryFilter = state.categoryFilter,
                 onCategoryFilterChange = onCategoryFilterChange,
                 categories = state.categories,
+                availableLanguages = state.availableLanguages,
+                languageFilter = state.languageFilter,
+                onLanguageFilterChange = onLanguageFilterChange,
+                excludedContentWarnings = state.excludedContentWarnings,
+                onExcludedContentWarningsChange = onExcludedContentWarningsChange,
                 // SY <--
             )
         },

@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.ui.browse.source.globalsearch
 
+import androidx.lifecycle.viewModelScope
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -10,6 +11,9 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
+import exh.source.isEhBasedSource
+import kotlinx.coroutines.launch
+import mihon.domain.extension.model.ContentWarning
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.source.repository.SourceCategoryRepository
@@ -24,11 +28,13 @@ class GlobalSearchViewModel(
     // SY <--
     sourcePreferences: SourcePreferences,
     sourceManager: SourceManager,
-    extensionManager: ExtensionManager,
+    // SY -->
+    private val extensionManager: ExtensionManager,
+    // SY <--
     networkToLocalManga: NetworkToLocalManga,
     getManga: GetManga,
-    preferences: SourcePreferences,
     // SY -->
+    private val preferences: SourcePreferences,
     sourceCategoryRepository: SourceCategoryRepository,
     // SY <--
 ) : SearchViewModel(
@@ -58,6 +64,19 @@ class GlobalSearchViewModel(
     init {
         extensionFilter = initialExtensionFilter
         // SY -->
+        // A search aimed at one extension must not come up empty because of filters saved earlier
+        if (initialExtensionFilter.isNullOrEmpty()) {
+            updateState {
+                it.copy(
+                    languageFilter = preferences.globalSearchLanguages.get(),
+                    excludedContentWarnings = preferences.globalSearchExcludedContentWarnings.get(),
+                )
+            }
+        }
+        viewModelScope.launch {
+            val languages = super.getEnabledSources().mapTo(mutableSetOf()) { it.lang }
+            updateState { it.copy(availableLanguages = languages) }
+        }
         if (initialQuery.isNotBlank() || !initialExtensionFilter.isNullOrBlank() || initialCategoryId != null) {
             // SY <--
             if (extensionFilter != null) {
@@ -75,5 +94,46 @@ class GlobalSearchViewModel(
     override suspend fun getEnabledSources(): List<Source> {
         return super.getEnabledSources()
             .filter { state.value.sourceFilter != SourceFilter.PinnedOnly || "${it.id}" in pinnedSources }
+            // SY -->
+            .filterByLanguage()
+            .filterByContentWarning()
+        // SY <--
     }
+
+    // SY -->
+    private fun List<Source>.filterByLanguage(): List<Source> {
+        val languages = state.value.languageFilter
+        if (languages.isEmpty()) return this
+        return filter { it.lang in languages }
+    }
+
+    private suspend fun List<Source>.filterByContentWarning(): List<Source> {
+        val excludedContentWarnings = state.value.excludedContentWarnings
+        if (excludedContentWarnings.isEmpty()) return this
+
+        val extensionContentWarnings = extensionManager.getLoadedExtensions()
+            .flatMap { extension -> extension.sources.map { it.id to extension.contentWarning } }
+            .toMap()
+        return filterNot { source ->
+            val contentWarning = when {
+                // Built into the app, so no extension declares its content
+                source.isEhBasedSource() -> ContentWarning.NSFW
+                else -> extensionContentWarnings[source.id] ?: ContentWarning.SAFE
+            }
+            contentWarning in excludedContentWarnings
+        }
+    }
+
+    fun setLanguageFilter(languages: Set<String>) {
+        preferences.globalSearchLanguages.set(languages)
+        updateState { it.copy(languageFilter = languages) }
+        search()
+    }
+
+    fun setExcludedContentWarnings(contentWarnings: Set<ContentWarning>) {
+        preferences.globalSearchExcludedContentWarnings.set(contentWarnings)
+        updateState { it.copy(excludedContentWarnings = contentWarnings) }
+        search()
+    }
+    // SY <--
 }

@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import eu.kanade.presentation.components.SearchToolbar
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
+import mihon.domain.extension.model.ContentWarning
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.FilterList
@@ -59,6 +60,11 @@ fun GlobalSearchToolbar(
     categoryFilter: Long? = null,
     onCategoryFilterChange: (Long?) -> Unit = {},
     categories: List<SourceCategory> = emptyList(),
+    availableLanguages: Set<String> = emptySet(),
+    languageFilter: Set<String> = emptySet(),
+    onLanguageFilterChange: (Set<String>) -> Unit = {},
+    excludedContentWarnings: Set<ContentWarning> = emptySet(),
+    onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit = {},
     // SY <--
 ) {
     Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -141,6 +147,20 @@ fun GlobalSearchToolbar(
             )
 
             // SY -->
+            if (!hideSourceFilter) {
+                VerticalDivider(modifier = Modifier.height(FilterChipDefaults.Height))
+
+                GlobalSearchLanguageChip(
+                    availableLanguages = availableLanguages,
+                    languageFilter = languageFilter,
+                    onLanguageFilterChange = onLanguageFilterChange,
+                )
+                GlobalSearchContentWarningChip(
+                    excludedContentWarnings = excludedContentWarnings,
+                    onExcludedContentWarningsChange = onExcludedContentWarningsChange,
+                )
+            }
+
             if (categories.isNotEmpty()) {
                 VerticalDivider(modifier = Modifier.height(FilterChipDefaults.Height))
 

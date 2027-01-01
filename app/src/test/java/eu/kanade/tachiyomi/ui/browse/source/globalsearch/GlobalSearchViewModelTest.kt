@@ -1,0 +1,193 @@
+package eu.kanade.tachiyomi.ui.browse.source.globalsearch
+
+import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.tachiyomi.extension.ExtensionManager
+import eu.kanade.tachiyomi.extension.model.Extension
+import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.model.FilterList
+import eu.kanade.tachiyomi.source.model.MangasPage
+import exh.source.EH_SOURCE_ID
+import io.mockk.coEvery
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import mihon.domain.extension.model.ContentWarning
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import tachiyomi.core.common.preference.InMemoryPreferenceStore
+import tachiyomi.core.common.preference.InMemoryPreferenceStore.InMemoryPreference
+import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.source.service.SourceManager
+import tachiyomi.source.local.LocalSource
+
+/**
+ * SY-specific file
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class GlobalSearchViewModelTest {
+
+    private val frenchSafe = source(1, "fr")
+    private val frenchNsfw = source(2, "fr")
+    private val englishMixed = source(3, "en")
+    private val disabledLanguage = source(4, "de")
+    private val ehentai = source(EH_SOURCE_ID, "all")
+    private val local = source(LocalSource.ID, "other")
+
+    private val extensions = listOf(
+        extension("safe", ContentWarning.SAFE, frenchSafe, disabledLanguage),
+        extension("nsfw", ContentWarning.NSFW, frenchNsfw),
+        extension("mixed", ContentWarning.MIXED, englishMixed),
+    )
+
+    @BeforeEach
+    fun setUp() = Dispatchers.setMain(Dispatchers.Unconfined)
+
+    @AfterEach
+    fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun `every enabled source is searched without filters`() {
+        val viewModel = viewModel()
+
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+        assertEquals(setOf("fr", "en", "all", "other"), viewModel.state.value.availableLanguages)
+    }
+
+    @Test
+    fun `a language filter keeps the sources of the picked languages`() {
+        val viewModel = viewModel()
+
+        viewModel.setLanguageFilter(setOf("fr"))
+        viewModel.assertSearches(frenchSafe, frenchNsfw)
+
+        viewModel.setLanguageFilter(setOf("fr", "en"))
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed)
+
+        viewModel.setLanguageFilter(emptySet())
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+    }
+
+    @Test
+    fun `excluding 18+ drops its extensions and the built-in E-Hentai`() {
+        val viewModel = viewModel()
+
+        viewModel.setExcludedContentWarnings(setOf(ContentWarning.NSFW))
+
+        viewModel.assertSearches(frenchSafe, englishMixed, local)
+    }
+
+    @Test
+    fun `excluding safe and mixed leaves only 18+`() {
+        val viewModel = viewModel()
+
+        viewModel.setExcludedContentWarnings(setOf(ContentWarning.SAFE, ContentWarning.MIXED))
+
+        viewModel.assertSearches(frenchNsfw, ehentai)
+    }
+
+    @Test
+    fun `both filters narrow the pinned sources`() {
+        val viewModel = viewModel(pinned = setOf("1", "2", "3"))
+
+        viewModel.setSourceFilter(SourceFilter.PinnedOnly)
+        viewModel.setLanguageFilter(setOf("fr"))
+        viewModel.setExcludedContentWarnings(setOf(ContentWarning.NSFW))
+
+        viewModel.assertSearches(frenchSafe)
+    }
+
+    @Test
+    fun `saved filters apply to a new search`() {
+        val viewModel = viewModel(savedLanguages = setOf("fr"), savedExclusions = setOf(ContentWarning.NSFW))
+
+        viewModel.assertSearches(frenchSafe)
+    }
+
+    @Test
+    fun `saved filters are ignored when searching a single extension`() {
+        val viewModel = viewModel(
+            savedLanguages = setOf("en"),
+            savedExclusions = setOf(ContentWarning.NSFW),
+            extensionFilter = "nsfw",
+        )
+
+        viewModel.assertSearches(frenchNsfw)
+    }
+
+    private fun GlobalSearchViewModel.assertSearches(vararg expected: Source) {
+        val expectedIds = expected.map { it.id }.toSet()
+        val searchedIds = runBlocking {
+            runCatching {
+                withTimeout(5_000) { state.first { it.searchedIds() == expectedIds && it.progress == it.total } }
+            }
+            state.value.searchedIds()
+        }
+        assertEquals(expectedIds, searchedIds)
+    }
+
+    private fun SearchViewModel.State.searchedIds() = items.keys.map { it.id }.toSet()
+
+    private fun viewModel(
+        pinned: Set<String> = emptySet(),
+        savedLanguages: Set<String> = emptySet(),
+        savedExclusions: Set<ContentWarning> = emptySet(),
+        extensionFilter: String? = null,
+    ): GlobalSearchViewModel {
+        val preferences = SourcePreferences(
+            InMemoryPreferenceStore(
+                sequenceOf<InMemoryPreference<*>>(
+                    InMemoryPreference("source_languages", setOf("all", "en", "fr"), emptySet()),
+                    InMemoryPreference("pinned_catalogues", pinned, emptySet()),
+                    InMemoryPreference("__APP_STATE_global_search_languages", savedLanguages, emptySet()),
+                    InMemoryPreference(
+                        "__APP_STATE_global_search_excluded_content_warnings",
+                        savedExclusions,
+                        emptySet(),
+                    ),
+                ),
+            ),
+        )
+        val sourceManager = mockk<SourceManager> {
+            coEvery { getVisibleSources() } returns
+                listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local)
+        }
+        val extensionManager = mockk<ExtensionManager> {
+            coEvery { getLoadedExtensions() } returns extensions
+        }
+        return GlobalSearchViewModel(
+            initialQuery = "query",
+            initialExtensionFilter = extensionFilter,
+            initialCategoryId = null,
+            sourcePreferences = preferences,
+            sourceManager = sourceManager,
+            extensionManager = extensionManager,
+            networkToLocalManga = mockk { coEvery { this@mockk.invoke(any<List<Manga>>()) } returns emptyList() },
+            getManga = mockk(),
+            preferences = preferences,
+            sourceCategoryRepository = mockk(relaxed = true),
+        ).apply { setSourceFilter(SourceFilter.All) }
+    }
+
+    private fun source(sourceId: Long, language: String) = mockk<Source> {
+        every { id } returns sourceId
+        every { name } returns "Source $sourceId"
+        every { lang } returns language
+        every { getFilterList() } returns FilterList()
+        coEvery { getSearchManga(any(), any(), any()) } returns MangasPage(emptyList(), false)
+    }
+
+    private fun extension(packageName: String, warning: ContentWarning, vararg extensionSources: Source) =
+        mockk<Extension.Loaded> {
+            every { pkgName } returns packageName
+            every { contentWarning } returns warning
+            every { sources } returns extensionSources.toList()
+        }
+}

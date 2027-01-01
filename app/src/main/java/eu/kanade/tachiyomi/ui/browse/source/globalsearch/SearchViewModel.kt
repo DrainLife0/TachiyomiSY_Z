@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import mihon.domain.extension.model.ContentWarning
 import mihon.domain.manga.model.toDomainManga
 import tachiyomi.core.common.preference.toggle
 import tachiyomi.domain.manga.interactor.GetManga
@@ -64,6 +65,8 @@ abstract class SearchViewModel(
 
     // SY -->
     private var lastCategoryFilter: Long? = null
+    private var lastLanguageFilter: Set<String>? = null
+    private var lastExcludedContentWarnings: Set<ContentWarning>? = null
     // SY <--
 
     protected var extensionFilter: String? = null
@@ -173,19 +176,27 @@ abstract class SearchViewModel(
         val sourceFilter = state.value.sourceFilter
         // SY -->
         val categoryFilter = state.value.categoryFilter
+        val languageFilter = state.value.languageFilter
+        val excludedContentWarnings = state.value.excludedContentWarnings
         // SY <--
 
         if (query.isNullOrBlank()) return
 
         val sameQuery = this.lastQuery == query
         // SY -->
-        if (sameQuery && this.lastSourceFilter == sourceFilter && this.lastCategoryFilter == categoryFilter) return
+        val sameFilters = this.lastSourceFilter == sourceFilter &&
+            this.lastCategoryFilter == categoryFilter &&
+            this.lastLanguageFilter == languageFilter &&
+            this.lastExcludedContentWarnings == excludedContentWarnings
+        if (sameQuery && sameFilters) return
         // SY <--
 
         this.lastQuery = query
         this.lastSourceFilter = sourceFilter
         // SY -->
         this.lastCategoryFilter = categoryFilter
+        this.lastLanguageFilter = languageFilter
+        this.lastExcludedContentWarnings = excludedContentWarnings
         // SY <--
 
         searchJob?.cancel()
@@ -278,6 +289,10 @@ abstract class SearchViewModel(
         // SY -->
         val categoryFilter: Long? = null,
         val categories: List<SourceCategory> = emptyList(),
+        val availableLanguages: Set<String> = emptySet(),
+        /** Languages to search in, empty for all of them. */
+        val languageFilter: Set<String> = emptySet(),
+        val excludedContentWarnings: Set<ContentWarning> = emptySet(),
         // SY <--
     ) {
         val progress: Int = items.count { it.value !is SearchItemResult.Loading }

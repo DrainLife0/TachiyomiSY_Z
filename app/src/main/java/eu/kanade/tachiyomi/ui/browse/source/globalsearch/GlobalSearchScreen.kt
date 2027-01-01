@@ -69,6 +69,8 @@ fun GlobalSearchScreen(
             onLongClickItem = { navigator.push(MangaRoute(it.id, true)) },
             // SY -->
             onCategoryFilterChange = viewModel::setCategoryFilter,
+            onLanguageFilterChange = viewModel::setLanguageFilter,
+            onExcludedContentWarningsChange = viewModel::setExcludedContentWarnings,
             // SY <--
         )
     }
