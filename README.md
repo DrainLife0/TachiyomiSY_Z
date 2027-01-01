@@ -28,11 +28,18 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 > * 🆕 The app is named TachiyomiSY_Z, to tell it apart from the original
 > * 🆕 A green plus on the app icon, and an ID of its own to install it next to the original
 > * 🆕 The app looks for updates of this version, never of the original
+> * 🆕 Searching the library hides the categories without results, and closing the search stays on the one you were looking at
 > * 🔧 Migration no longer picks a source without chapters
 > * 🔧 Sources that don't answer no longer hold up the others
 > * 🔧 The feed shows the real error instead of "No results found"
 > * 🔧 An outdated extension shows a message instead of risking a crash
 > * 🔧 Changing a filter right after starting a search no longer mixes up the results
+> * 🔧 Two sources with the same name and language no longer hide each other in global search
+> * 🔧 Migration ignores capital letters when comparing titles
+> * 🔧 The keyboard no longer comes back after a search
+> * 🔧 The reader's back arrow leads to the manga when a notification opened the chapter
+> * 🔧 The theme of a restored backup applies at once
+> * 🔧 Turning the screen keeps the current page in double page mode
 
 Everything else comes from TachiyomiSY: see [its list of features](https://github.com/jobobby04/TachiyomiSY#features).
 
@@ -59,6 +66,8 @@ See also the [contributing guide](CONTRIBUTING.md) and the [code of conduct](COD
 * [Mihon](https://github.com/mihonapp/mihon) and [its contributors](https://github.com/mihonapp/mihon/graphs/contributors)
 * The projects TachiyomiSY says it builds on or takes features from: TachiyomiAZ, J2K and Neko
 * The people TachiyomiSY thanks: Az, She11Shocked, Carlos and Goldbattle for manga recommendations, and She11Shocked for the tracking filter and the search by tracking status
+* AntsyLich and cuong-tran, for fixes taken from Mihon's code in development: [sources of the same name](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titles in migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [keyboard](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [reader arrow](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) and [theme](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
+* YozenPixel, for the [categories hidden while searching](https://github.com/jobobby04/TachiyomiSY/pull/1700), and ripdog, for the [page kept when turning the screen](https://github.com/jobobby04/TachiyomiSY/pull/1742), both proposed to TachiyomiSY
 * Google, for the [Material Symbols](https://github.com/google/material-design-icons) icon used by the "Test sources" button
 
 ## License

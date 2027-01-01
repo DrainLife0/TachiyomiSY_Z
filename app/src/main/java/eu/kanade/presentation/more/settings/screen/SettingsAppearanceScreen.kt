@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.presentation.more.settings.screen
 
 import androidx.compose.foundation.layout.Column

@@ -27,11 +27,18 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🆕 L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
 > * 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
 > * 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
+> * 🆕 Une recherche dans la bibliothèque masque les catégories sans résultat, et la fermer laisse sur celle que vous regardiez
 > * 🔧 La migration ne choisit plus une source sans chapitre
 > * 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
 > * 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
 > * 🔧 Une extension périmée affiche un message au lieu de risquer un plantage
 > * 🔧 Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats
+> * 🔧 Deux sources de même nom et de même langue ne se cachent plus l'une l'autre dans la recherche globale
+> * 🔧 La migration ignore les majuscules en comparant les titres
+> * 🔧 Le clavier ne revient plus après une recherche
+> * 🔧 La flèche de retour du lecteur mène au manga quand une notification a ouvert le chapitre
+> * 🔧 Le thème d'une sauvegarde restaurée s'applique aussitôt
+> * 🔧 Tourner l'écran garde la page en cours en double page
 
 Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github.com/jobobby04/TachiyomiSY#features) (en anglais).
 
@@ -58,6 +65,8 @@ Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](
 * [Mihon](https://github.com/mihonapp/mihon) et [ses contributeurs](https://github.com/mihonapp/mihon/graphs/contributors)
 * Les projets dont TachiyomiSY dit être issu ou reprendre des fonctions : TachiyomiAZ, J2K et Neko
 * Les personnes que TachiyomiSY remercie : Az, She11Shocked, Carlos et Goldbattle pour les recommandations de mangas, et She11Shocked pour le filtre de suivi et la recherche par état de suivi
+* AntsyLich et cuong-tran, pour des corrections reprises du code de Mihon en développement : [sources de même nom](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titres en migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [clavier](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [flèche du lecteur](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) et [thème](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
+* YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), et ripdog, pour la [page gardée en tournant l'écran](https://github.com/jobobby04/TachiyomiSY/pull/1742), proposées à TachiyomiSY
 * Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Test sources »
 
 ## Licence
