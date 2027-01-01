@@ -4,10 +4,13 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.extension.model.Extension
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
 import exh.source.EH_SOURCE_ID
+import io.mockk.clearMocks
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -148,6 +151,23 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `retrying a source searches it alone`() {
+        coEvery { frenchNsfw.getSearchManga(any(), any(), any()) } throws SourceTimeoutException()
+        val viewModel = viewModel()
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+        assertTrue(viewModel.resultOf(frenchNsfw) is SearchItemResult.Error)
+        clearMocks(frenchSafe, answers = false)
+
+        coEvery { frenchNsfw.getSearchManga(any(), any(), any()) } returns MangasPage(emptyList(), false)
+        viewModel.retry(frenchNsfw)
+
+        runBlocking {
+            withTimeout(5_000) { viewModel.state.first { viewModel.resultOf(frenchNsfw) is SearchItemResult.Success } }
+        }
+        coVerify(exactly = 0) { frenchSafe.getSearchManga(any(), any(), any()) }
+    }
+
+    @Test
     fun `a search is reported empty when no pinned source matches the filters`() {
         val viewModel = viewModel(pinned = setOf("3"))
         viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
@@ -193,6 +213,9 @@ class GlobalSearchViewModelTest {
         }
         assertEquals(expectedIds, searchedIds)
     }
+
+    private fun GlobalSearchViewModel.resultOf(source: Source) =
+        state.value.items.entries.single { it.key.id == source.id }.value
 
     private fun SearchViewModel.State.searchedIds() = items.keys.map { it.id }.toSet()
 

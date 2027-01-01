@@ -8,8 +8,10 @@ import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.withSourceTimeout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.currentCoroutineContext
@@ -18,10 +20,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mihon.domain.extension.model.ContentWarning
 import mihon.domain.manga.model.toDomainManga
 import tachiyomi.core.common.preference.toggle
@@ -203,7 +203,12 @@ abstract class SearchViewModel(
 
         searchJob?.cancel()
 
-        searchJob = viewModelScope.launch(Dispatchers.IO) {
+        // SY -->
+        // Outlives the search itself, so that replacing it also stops the retries
+        val currentSearch = SupervisorJob(viewModelScope.coroutineContext.job)
+        searchJob = currentSearch
+        // SY <--
+        viewModelScope.launch(Dispatchers.IO /* SY --> */ + currentSearch /* SY <-- */) {
             val sources = getSelectedSources()
 
             // Reuse previous results if possible
@@ -226,29 +231,42 @@ abstract class SearchViewModel(
                         return@async
                     }
 
-                    try {
-                        val page = withContext(coroutineDispatcher) {
-                            source.getSearchManga(1, query, source.getFilterList())
-                        }
-
-                        val titles = page.mangas
-                            .map { it.toDomainManga(source.id) }
-                            .distinctBy { it.url }
-                            .let { networkToLocalManga(it) }
-
-                        if (isActive) {
-                            updateItem(source, SearchItemResult.Success(titles))
-                        }
-                    } catch (e: Exception) {
-                        if (isActive) {
-                            updateItem(source, SearchItemResult.Error(e))
-                        }
-                    }
+                    // SY -->
+                    searchSource(source, query)
+                    // SY <--
                 }
             }
                 .awaitAll()
         }
     }
+
+    // SY -->
+    private suspend fun searchSource(source: Source, query: String) {
+        try {
+            val page = withSourceTimeout(coroutineDispatcher) {
+                source.getSearchManga(1, query, source.getFilterList())
+            }
+
+            val titles = page.mangas
+                .map { it.toDomainManga(source.id) }
+                .distinctBy { it.url }
+                .let { networkToLocalManga(it) }
+
+            updateItem(source, SearchItemResult.Success(titles))
+        } catch (e: Exception) {
+            updateItem(source, SearchItemResult.Error(e))
+        }
+    }
+
+    fun retry(source: Source) {
+        val currentSearch = searchJob ?: return
+        val query = lastQuery ?: return
+        viewModelScope.launch(Dispatchers.IO + currentSearch) {
+            updateItem(source, SearchItemResult.Loading)
+            searchSource(source, query)
+        }
+    }
+    // SY <--
 
     private /* SY --> */suspend /* SY <-- */ fun updateItems(items: Map<Source, SearchItemResult>) {
         // SY -->

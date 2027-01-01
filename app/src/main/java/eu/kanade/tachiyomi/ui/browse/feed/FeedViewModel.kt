@@ -13,7 +13,9 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.browse.FeedItemUI
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.model.FilterList
+import eu.kanade.tachiyomi.source.withSourceTimeout
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -118,7 +120,7 @@ open class FeedViewModel(
 
     fun init() {
         viewModelScope.launch(Dispatchers.IO) {
-            val newItems = mutableState.value.items?.map { it.copy(results = null) } ?: return@launch
+            val newItems = mutableState.value.items?.map { it.copy(results = null, hasTimedOut = false) } ?: return@launch
             mutableState.update { state ->
                 state.copy(
                     items = newItems,
@@ -254,9 +256,10 @@ open class FeedViewModel(
         viewModelScope.launch {
             feedSavedSearch.map { itemUI ->
                 async {
+                    var hasTimedOut = false
                     val page = try {
                         if (itemUI.source != null) {
-                            withContext(coroutineDispatcher) {
+                            withSourceTimeout(coroutineDispatcher) {
                                 if (itemUI.savedSearch == null) {
                                     itemUI.source.getLatestUpdates(1)
                                 } else {
@@ -271,12 +274,14 @@ open class FeedViewModel(
                             emptyList()
                         }
                     } catch (e: Exception) {
+                        hasTimedOut = e is SourceTimeoutException
                         emptyList()
                     }
 
                     val result = withContext(Dispatchers.IO) {
                         itemUI.copy(
                             results = networkToLocalManga(page.map { it.toDomainManga(itemUI.source!!.id) }),
+                            hasTimedOut = hasTimedOut,
                         )
                     }
 
@@ -288,6 +293,14 @@ open class FeedViewModel(
                 }
             }.awaitAll()
         }
+    }
+
+    fun retry(item: FeedItemUI) {
+        val loadingItem = item.copy(results = null, hasTimedOut = false)
+        mutableState.update { state ->
+            state.copy(items = state.items?.map { if (it.feed.id == item.feed.id) loadingItem else it })
+        }
+        getFeed(listOf(loadingItem))
     }
 
     private val filterSerializer = FilterSerializer()

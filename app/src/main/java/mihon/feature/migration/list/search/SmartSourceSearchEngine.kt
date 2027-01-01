@@ -2,8 +2,8 @@ package mihon.feature.migration.list.search
 
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.withSourceTimeout
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import mihon.domain.manga.model.toDomainManga
 import tachiyomi.domain.manga.model.Manga
 
@@ -25,6 +25,6 @@ class SmartSourceSearchEngine(extraSearchParams: String?) : BaseSmartSearchEngin
 
     // Sources aren't main-safe: their default implementations block on the network
     private fun makeSearchAction(source: Source): SearchAction<SManga> = { query ->
-        withContext(Dispatchers.IO) { source.getSearchManga(1, query, source.getFilterList()).mangas }
+        /* SY --> */ withSourceTimeout /* SY <-- */(Dispatchers.IO) { source.getSearchManga(1, query, source.getFilterList()).mangas }
     }
 }

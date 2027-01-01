@@ -32,6 +32,7 @@ import eu.kanade.presentation.browse.components.GlobalSearchCardRow
 import eu.kanade.presentation.browse.components.GlobalSearchErrorResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchLoadingResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchResultItem
+import eu.kanade.presentation.browse.components.GlobalSearchTimeoutResultItem
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.ui.browse.feed.FeedViewModel
 import kotlinx.coroutines.delay
@@ -60,6 +61,7 @@ data class FeedItemUI(
     val title: String,
     val subtitle: String,
     val results: List<Manga>?,
+    val hasTimedOut: Boolean = false,
 )
 
 @Composable
@@ -71,6 +73,7 @@ fun FeedScreen(
     onClickDelete: (FeedSavedSearch) -> Unit,
     onClickManga: (Manga) -> Unit,
     onRefresh: () -> Unit,
+    onRetry: (FeedItemUI) -> Unit,
     getMangaState: @Composable (Manga) -> State<Manga>,
 ) {
     when {
@@ -122,6 +125,7 @@ fun FeedScreen(
                                 item = item,
                                 getMangaState = { getMangaState(it) },
                                 onClickManga = onClickManga,
+                                onRetry = { onRetry(item) },
                             )
                         }
                     }
@@ -136,10 +140,14 @@ fun FeedItem(
     item: FeedItemUI,
     getMangaState: @Composable ((Manga) -> State<Manga>),
     onClickManga: (Manga) -> Unit,
+    onRetry: () -> Unit,
 ) {
     when {
         item.results == null -> {
             GlobalSearchLoadingResultItem()
+        }
+        item.hasTimedOut -> {
+            GlobalSearchTimeoutResultItem(onRetry = onRetry)
         }
         item.results.isEmpty() -> {
             GlobalSearchErrorResultItem(message = stringResource(MR.strings.no_results_found))

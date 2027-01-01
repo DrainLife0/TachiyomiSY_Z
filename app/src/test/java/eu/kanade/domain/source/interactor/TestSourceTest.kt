@@ -9,6 +9,8 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -23,6 +25,8 @@ class TestSourceTest {
     private val source: Source = mockk {
         every { getFilterList() } returns FilterList()
     }
+
+    private suspend fun TestScope.testSource() = TestSource().await(source, StandardTestDispatcher(testScheduler))
 
     private fun page(vararg titles: String) = MangasPage(
         titles.map { title ->
@@ -39,7 +43,7 @@ class TestSourceTest {
         coEvery { source.getPopularManga(1) } returns page("Blue Period")
         coEvery { source.getSearchManga(1, "Blue Period", any()) } returns page("Blue Period")
 
-        assertInstanceOf(SourceTestResult.Working::class.java, TestSource().await(source))
+        assertInstanceOf(SourceTestResult.Working::class.java, testSource())
     }
 
     @Test
@@ -48,7 +52,7 @@ class TestSourceTest {
         coEvery { source.getSearchManga(1, "Blue Period!", any()) } returns page()
         coEvery { source.getSearchManga(1, "Period", any()) } returns page("Blue Period!")
 
-        assertInstanceOf(SourceTestResult.Working::class.java, TestSource().await(source))
+        assertInstanceOf(SourceTestResult.Working::class.java, testSource())
     }
 
     @Test
@@ -56,7 +60,7 @@ class TestSourceTest {
         coEvery { source.getPopularManga(1) } throws IOException("HTTP error 500")
         coEvery { source.getSearchManga(1, any(), any()) } returns page("One")
 
-        assertInstanceOf(SourceTestResult.Working::class.java, TestSource().await(source))
+        assertInstanceOf(SourceTestResult.Working::class.java, testSource())
     }
 
     @Test
@@ -64,7 +68,7 @@ class TestSourceTest {
         coEvery { source.getPopularManga(1) } returns page()
         coEvery { source.getSearchManga(1, any(), any()) } returns page()
 
-        assertEquals(SourceTestResult.NoResults, TestSource().await(source))
+        assertEquals(SourceTestResult.NoResults, testSource())
         coVerify(exactly = 1) { source.getSearchManga(1, any(), any()) }
     }
 
@@ -73,7 +77,7 @@ class TestSourceTest {
         coEvery { source.getPopularManga(1) } coAnswers { awaitCancellation() }
         coEvery { source.getSearchManga(1, any(), any()) } coAnswers { awaitCancellation() }
 
-        assertEquals(SourceTestResult.TimedOut, TestSource().await(source))
+        assertEquals(SourceTestResult.TimedOut, testSource())
     }
 
     @Test
@@ -81,9 +85,9 @@ class TestSourceTest {
         coEvery { source.getPopularManga(1) } returns page("Title")
 
         coEvery { source.getSearchManga(1, any(), any()) } throws IOException("HTTP error 403")
-        assertEquals(SourceTestResult.Failed("HTTP error 403"), TestSource().await(source))
+        assertEquals(SourceTestResult.Failed("HTTP error 403"), testSource())
 
         coEvery { source.getSearchManga(1, any(), any()) } throws NoSuchMethodError("removed")
-        assertEquals(SourceTestResult.Failed("removed"), TestSource().await(source))
+        assertEquals(SourceTestResult.Failed("removed"), testSource())
     }
 }

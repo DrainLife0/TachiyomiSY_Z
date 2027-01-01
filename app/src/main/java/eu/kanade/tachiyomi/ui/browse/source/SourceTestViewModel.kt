@@ -56,7 +56,9 @@ class SourceTestViewModel(
             coroutineScope {
                 sources.forEach { source ->
                     launch {
-                        val result = semaphore.withPermit { testSource.await(sourceManager.getOrStub(source.id)) }
+                        val result = semaphore.withPermit {
+                            testSource.await(sourceManager.getOrStub(source.id), Dispatchers.IO)
+                        }
                         state.update { it.copy(results = it.results + (source.id to result)) }
                     }
                 }

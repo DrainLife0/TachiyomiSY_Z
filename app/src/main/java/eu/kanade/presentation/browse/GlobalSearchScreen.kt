@@ -10,8 +10,10 @@ import eu.kanade.presentation.browse.components.GlobalSearchCardRow
 import eu.kanade.presentation.browse.components.GlobalSearchErrorResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchLoadingResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchResultItem
+import eu.kanade.presentation.browse.components.GlobalSearchTimeoutResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchToolbar
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
@@ -38,6 +40,7 @@ fun GlobalSearchScreen(
     onClickItem: (Manga) -> Unit,
     onLongClickItem: (Manga) -> Unit,
     // SY -->
+    onRetry: (Source) -> Unit,
     onCategoryFilterChange: (Long?) -> Unit = {},
     onLanguageFilterChange: (Set<String>) -> Unit = {},
     onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit = {},
@@ -104,6 +107,9 @@ fun GlobalSearchScreen(
             onClickSource = onClickSource,
             onClickItem = onClickItem,
             onLongClickItem = onLongClickItem,
+            // SY -->
+            onRetry = onRetry,
+            // SY <--
         )
     }
 }
@@ -116,6 +122,9 @@ internal fun GlobalSearchContent(
     onClickSource: (Source) -> Unit,
     onClickItem: (Manga) -> Unit,
     onLongClickItem: (Manga) -> Unit,
+    // SY -->
+    onRetry: (Source) -> Unit,
+    // SY <--
     fromSourceId: Long? = null,
 ) {
     LazyColumn(
@@ -144,6 +153,12 @@ internal fun GlobalSearchContent(
                             )
                         }
                         is SearchItemResult.Error -> {
+                            // SY -->
+                            if (result.throwable is SourceTimeoutException) {
+                                GlobalSearchTimeoutResultItem(onRetry = { onRetry(source) })
+                                return@GlobalSearchResultItem
+                            }
+                            // SY <--
                             GlobalSearchErrorResultItem(message = result.throwable.message)
                         }
                     }
