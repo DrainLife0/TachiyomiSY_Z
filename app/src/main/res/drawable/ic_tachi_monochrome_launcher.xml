@@ -21,4 +21,9 @@
   <path
       android:pathData="M54.1,76l4.2,-3.4L58.4,58c0,0 -0.3,-0.8 -5.8,-1.7c-1.2,-0.2 -2,-0.5 -2,-0.5l-0.8,-0.2l0.1,17L54.1,76z"
       android:fillColor="#000000"/>
+  <!-- SY -->
+  <path
+      android:pathData="M69.2,64.5h4.6v4.7h4.7v4.6h-4.7v4.7h-4.6v-4.7h-4.7v-4.6h4.7z"
+      android:fillColor="#000000"/>
+  <!-- SY <-->
 </vector>
