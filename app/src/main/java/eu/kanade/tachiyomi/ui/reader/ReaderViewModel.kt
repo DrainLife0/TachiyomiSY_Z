@@ -1,4 +1,3 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.tachiyomi.ui.reader
 
 import android.content.Context
@@ -1145,6 +1144,14 @@ class ReaderViewModel(
         mutableState.update { it.copy(ehUtilsVisible = visible) }
     }
 
+    fun setIndexChapterToShift(index: Long?) {
+        mutableState.update { it.copy(indexChapterToShift = index) }
+    }
+
+    fun setIndexPageToShift(index: Int?) {
+        mutableState.update { it.copy(indexPageToShift = index) }
+    }
+
     fun openChapterListDialog() {
         mutableState.update { it.copy(dialog = Dialog.ChapterList) }
     }
@@ -1494,6 +1501,9 @@ class ReaderViewModel(
         val meta: RaisedSearchMetadata? = null,
         val mergedManga: Map<Long, Manga>? = null,
         val ehUtilsVisible: Boolean = false,
+        val lastShiftDoubleState: Boolean? = null,
+        val indexPageToShift: Int? = null,
+        val indexChapterToShift: Long? = null,
         val doublePages: Boolean = false,
         val dateRelativeTime: Boolean = true,
         // SY <--
