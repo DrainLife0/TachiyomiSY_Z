@@ -177,6 +177,8 @@ data object SettingsAppearanceScreen : SearchableSettings {
     // SY -->
     @Composable
     fun getForkGroup(uiPreferences: UiPreferences): Preference.PreferenceGroup {
+        val moreVisibleBackdrop by uiPreferences.moreVisibleBackdrop.collectAsState()
+
         return Preference.PreferenceGroup(
             stringResource(SYMR.strings.pref_category_fork),
             preferenceItems = listOf(
@@ -205,6 +207,18 @@ data object SettingsAppearanceScreen : SearchableSettings {
                         }
                     },
                     valueRange = 0..10,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.moreVisibleBackdrop,
+                    title = stringResource(SYMR.strings.pref_more_visible_backdrop),
+                    subtitle = stringResource(SYMR.strings.pref_more_visible_backdrop_summary),
+                ),
+                Preference.PreferenceItem.SliderPreference(
+                    preference = uiPreferences.backdropOpacity,
+                    title = stringResource(SYMR.strings.pref_backdrop_opacity),
+                    valueText = { "$it%" },
+                    valueRange = 25..75 step 5,
+                    visible = moreVisibleBackdrop,
                 ),
             ),
         )

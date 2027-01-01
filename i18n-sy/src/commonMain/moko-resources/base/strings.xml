@@ -178,6 +178,9 @@
     <string name="pref_show_bottom_bar_labels">Always show nav labels</string>
     <string name="pref_dark_theme_total_black">Total black</string>
     <string name="pref_dark_theme_total_black_summary">Also use pure black for the navigation bar, panels and dialogs</string>
+    <string name="pref_more_visible_backdrop">More visible cover background</string>
+    <string name="pref_more_visible_backdrop_summary">Show the cover more clearly behind the title, which can make the text harder to read</string>
+    <string name="pref_backdrop_opacity">Cover background visibility</string>
 
     <!-- Tracker settings -->
     <string name="pref_tracker_resolve_using_source_metadata">Select entries using source metadata</string>

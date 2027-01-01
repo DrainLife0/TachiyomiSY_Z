@@ -73,6 +73,10 @@ class UiPreferences(
 
     val themeDarkTotalBlack: Preference<Boolean> = preferenceStore.getBoolean("pref_theme_dark_total_black_key", false)
 
+    val moreVisibleBackdrop: Preference<Boolean> = preferenceStore.getBoolean("pref_more_visible_backdrop", false)
+
+    val backdropOpacity: Preference<Int> = preferenceStore.getInt("pref_backdrop_opacity", 50)
+
     // SY <--
 
     companion object {

@@ -106,6 +106,7 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clickableNoIndication
+import tachiyomi.presentation.core.util.collectAsState
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 import kotlin.math.roundToInt
 import kotlin.time.Clock
@@ -129,6 +130,12 @@ fun MangaInfoBox(
             Color.Transparent,
             MaterialTheme.colorScheme.background,
         )
+        // SY -->
+        val context = LocalContext.current
+        val uiPreferences = remember { context.appGraph.uiPreferences }
+        val moreVisibleBackdrop by uiPreferences.moreVisibleBackdrop.collectAsState()
+        val backdropOpacity by uiPreferences.backdropOpacity.collectAsState()
+        // SY <--
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(manga)
@@ -144,8 +151,8 @@ fun MangaInfoBox(
                         brush = Brush.verticalGradient(colors = backdropGradientColors),
                     )
                 }
-                .blur(4.dp)
-                .alpha(0.2f),
+                .blur(/* SY --> */ if (moreVisibleBackdrop) 8.dp else /* SY <-- */ 4.dp)
+                .alpha(/* SY --> */ if (moreVisibleBackdrop) backdropOpacity / 100f else /* SY <-- */ 0.2f),
         )
 
         // Manga & source info
