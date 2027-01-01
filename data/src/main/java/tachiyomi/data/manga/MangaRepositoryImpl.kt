@@ -3,6 +3,7 @@ package tachiyomi.data.manga
 import app.cash.sqldelight.async.coroutines.awaitAsList
 import app.cash.sqldelight.async.coroutines.awaitAsOne
 import app.cash.sqldelight.async.coroutines.awaitAsOneOrNull
+import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.db.SqlDriver
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -17,10 +18,12 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
+import tachiyomi.core.common.util.lang.pausedWhileUnsubscribed
 import tachiyomi.core.common.util.lang.toLong
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.data.Database
 import tachiyomi.data.getLibraryQuery
+import tachiyomi.data.getReadNotInLibraryQuery
 import tachiyomi.data.subscribeToList
 import tachiyomi.data.subscribeToOne
 import tachiyomi.data.subscribeToOneOrNull
@@ -95,8 +98,10 @@ class MangaRepositoryImpl(
     override fun getLibraryMangaAsFlow(): Flow<List<LibraryManga>> {
         return database.libraryViewQueries
             .library(MangaMapper::mapLibraryManga)
-            .subscribeToList()
             // SY -->
+            // Only tells when the library changes: its rows would be read to be thrown away
+            .asFlow()
+            .pausedWhileUnsubscribed()
             .map { getLibraryManga() }
         // SY <--
     }
@@ -327,7 +332,7 @@ class MangaRepositoryImpl(
     }
 
     override suspend fun getReadMangaNotInLibraryView(): List<LibraryManga> {
-        return getLibraryQuery(driver, "M.user_favorite_at IS NULL AND C.readCount != 0")
+        return getReadNotInLibraryQuery(driver)
             .awaitAsList()
             .map(MangaMapper::mapLibraryView)
     }

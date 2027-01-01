@@ -54,17 +54,24 @@ private val mapper = { cursor: SqlCursor ->
     )
 }
 
-fun getLibraryQuery(driver: SqlDriver, condition: String = "M.user_favorite_at IS NOT NULL"): LibraryQuery {
-    return LibraryQuery(
-        driver,
-        condition,
-    )
+fun getLibraryQuery(driver: SqlDriver): LibraryQuery {
+    return LibraryQuery(driver, inLibrary = true)
+}
+
+/**
+ * The entries outside the library that have read chapters, with the same counts as the library's.
+ */
+fun getReadNotInLibraryQuery(driver: SqlDriver): LibraryQuery {
+    return LibraryQuery(driver, inLibrary = false)
 }
 
 class LibraryQuery(
     val driver: SqlDriver,
-    val condition: String = "M.user_favorite_at IS NOT NULL",
+    inLibrary: Boolean,
 ) : ExecutableQuery<LibraryView>(mapper) {
+
+    private val favorite = if (inLibrary) "user_favorite_at IS NOT NULL" else "user_favorite_at IS NULL"
+    private val condition = if (inLibrary) "M.$favorite" else "M.$favorite AND C.readCount != 0"
 
     override fun <R> execute(mapper: (SqlCursor) -> QueryResult<R>): QueryResult<R> {
         return driver.executeQuery(
@@ -131,6 +138,8 @@ class LibraryQuery(
                 ON chapter.manga_id = excluded_scanlator.manga_id
                 AND chapter.remote_scanlator = excluded_scanlator.scanlator
                 WHERE excluded_scanlator.scanlator IS NULL
+                -- Entries that were only opened keep their chapters, which don't need to be counted for the library
+                AND chapter.manga_id IN (SELECT manga.id FROM manga WHERE manga.$favorite)
                 GROUP BY chapter.manga_id
             ) AS C
             ON M.id = C.manga_id
@@ -141,7 +150,7 @@ class LibraryQuery(
             ) AS MC
             ON MC.manga_id = M.id
             WHERE $condition AND M.source_id <> $MERGED_SOURCE_ID
-            UNION
+            UNION ALL
             SELECT
                 M.*,
                 coalesce(C.total, 0) AS totalCount,
@@ -211,7 +220,8 @@ class LibraryQuery(
                 GROUP BY manga_id
             ) AS MC
             ON MC.manga_id = M.id
-            WHERE $condition AND M.source_id = $MERGED_SOURCE_ID;
+            WHERE $condition AND M.source_id = $MERGED_SOURCE_ID
+            ORDER BY 1;
             """.trimIndent(),
             mapper,
             parameters = 0,
