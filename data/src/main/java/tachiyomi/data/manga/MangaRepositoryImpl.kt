@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package tachiyomi.data.manga
 
 import app.cash.sqldelight.async.coroutines.awaitAsList

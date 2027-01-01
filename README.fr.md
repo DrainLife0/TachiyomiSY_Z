@@ -28,6 +28,8 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
 > * 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
 > * 🆕 Une recherche dans la bibliothèque masque les catégories sans résultat, et la fermer laisse sur celle que vous regardiez
+> * 🆕 L'application s'ouvre plus vite, surtout avec une grande bibliothèque
+> * 🆕 La recherche globale interroge dix sources à la fois au lieu de cinq
 > * 🔧 La migration ne choisit plus une source sans chapitre
 > * 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
 > * 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »

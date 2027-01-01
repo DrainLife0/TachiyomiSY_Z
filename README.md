@@ -29,6 +29,8 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 > * 🆕 A green plus on the app icon, and an ID of its own to install it next to the original
 > * 🆕 The app looks for updates of this version, never of the original
 > * 🆕 Searching the library hides the categories without results, and closing the search stays on the one you were looking at
+> * 🆕 The app opens faster, above all with a large library
+> * 🆕 Global search asks ten sources at a time instead of five
 > * 🔧 Migration no longer picks a source without chapters
 > * 🔧 Sources that don't answer no longer hold up the others
 > * 🔧 The feed shows the real error instead of "No results found"
