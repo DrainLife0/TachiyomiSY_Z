@@ -57,6 +57,7 @@ import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.MoreVert
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.Badge
 import tachiyomi.presentation.core.components.BadgeGroup
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
@@ -184,6 +185,9 @@ fun MigrationListItem(
     chapterCount: Int,
     latestChapter: Double?,
     onClick: () -> Unit,
+    // SY -->
+    failedSources: List<String> = emptyList(),
+    // SY <--
 ) {
     Column(
         modifier = modifier
@@ -252,6 +256,17 @@ fun MigrationListItem(
                 maxLines = 1,
                 style = MaterialTheme.typography.bodyMedium,
             )
+            // SY -->
+            if (failedSources.isNotEmpty()) {
+                Text(
+                    text = stringResource(SYMR.strings.migration_failed_sources, failedSources.joinToString()),
+                    color = MaterialTheme.colorScheme.error,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 3,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            // SY <--
         }
     }
 }
@@ -306,6 +321,9 @@ fun MigrationListItemResult(
                     chapterCount = result.chapterCount,
                     latestChapter = result.latestChapter,
                     onClick = { onItemClick(result.manga) },
+                    // SY -->
+                    failedSources = result.failedSources,
+                    // SY <--
                 )
             }
         }

@@ -416,6 +416,7 @@ When this option is disabled, the gestures still work the same way, but those in
     <string name="no_source_categories">No source categories available</string>
     <string name="invalid_category_name">Invalid category name</string>
     <string name="source_timed_out">No answer after %1$d seconds, so the search on this source stopped.</string>
+    <string name="migration_failed_sources">Couldn't search %1$s</string>
     <string name="source_test">Test sources</string>
     <string name="source_test_start">Start test</string>
     <string name="source_test_info">Checks that each enabled source answers a search. Nothing gets turned off, and the sources with a problem end up at the top.</string>

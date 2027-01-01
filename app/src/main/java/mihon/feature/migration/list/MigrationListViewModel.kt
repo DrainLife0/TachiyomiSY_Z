@@ -44,6 +44,7 @@ import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
+import java.util.concurrent.ConcurrentHashMap
 
 @AssistedInject
 class MigrationListViewModel(
@@ -142,6 +143,9 @@ class MigrationListViewModel(
             if (manga.searchResult.value != SearchResult.Searching) continue
             if (!manga.migrationScope.isActive) continue
 
+            // SY -->
+            val failedSourceIds = ConcurrentHashMap.newKeySet<Long>()
+            // SY <--
             val result = try {
                 manga.migrationScope.async {
                     if (prioritizeByChapters) {
@@ -149,7 +153,7 @@ class MigrationListViewModel(
                         sources.map { source ->
                             async innerAsync@{
                                 sourceSemaphore.withPermit {
-                                    val result = searchSource(manga.manga, source, deepSearchMode)
+                                    val result = searchSource(manga.manga, source, deepSearchMode/* SY --> */, failedSourceIds::add/* SY <-- */)
                                     if (result == null || result.second.chapterCount == 0) return@innerAsync null
                                     result
                                 }
@@ -159,7 +163,7 @@ class MigrationListViewModel(
                             .maxByOrNull { it.second.latestChapter ?: 0.0 }
                     } else {
                         sources.forEach { source ->
-                            val result = searchSource(manga.manga, source, deepSearchMode)
+                            val result = searchSource(manga.manga, source, deepSearchMode/* SY --> */, failedSourceIds::add/* SY <-- */)
                             if (result != null) return@async result
                         }
                         null
@@ -179,7 +183,15 @@ class MigrationListViewModel(
                 }
             }
 
-            manga.searchResult.value = result?.first?.toSuccessSearchResult() ?: SearchResult.NotFound
+            manga.searchResult.value = result?.first?.toSuccessSearchResult()
+                // SY -->
+                ?.copy(
+                    failedSources = sources
+                        .filter { it.id in failedSourceIds }
+                        .map { it.getNameForMangaInfo(preferences) },
+                )
+                // SY <--
+                ?: SearchResult.NotFound
 
             if (result == null && hideUnmatched) {
                 removeManga(manga)
@@ -199,6 +211,9 @@ class MigrationListViewModel(
         manga: Manga,
         source: Source,
         deepSearchMode: Boolean,
+        // SY -->
+        onFailure: (sourceId: Long) -> Unit,
+        // SY <--
     ): Pair<Manga, ChapterInfo>? {
         return try {
             val searchResult = if (deepSearchMode) {
@@ -225,6 +240,9 @@ class MigrationListViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
+            // SY -->
+            onFailure(source.id)
+            // SY <--
             null
         }
     }

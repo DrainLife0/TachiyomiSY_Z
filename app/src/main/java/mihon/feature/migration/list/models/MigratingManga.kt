@@ -26,6 +26,10 @@ class MigratingManga(
             val chapterCount: Int,
             val latestChapter: Double?,
             val source: String,
+            // SY -->
+            /** Sources that could have been picked instead, had they answered the search. */
+            val failedSources: List<String> = emptyList(),
+            // SY <--
         ) : SearchResult
     }
 }
