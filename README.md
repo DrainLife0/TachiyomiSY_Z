@@ -11,24 +11,23 @@ I'm just an amateur: I add the few features I wanted for myself, with no pretens
 
 ## What's new
 
-What this version adds to TachiyomiSY, newest first.
+What this version adds (✨) or fixes (🐛) compared with TachiyomiSY.
 
-<!-- One short line per feature or fix, added at the top. Keep README.fr.md in step. -->
+<!-- One short line per feature (✨) or fix (🐛), under its date, newest date first. Keep README.fr.md in step. -->
 
-| Date | | Change |
-| --- | --- | --- |
-| 2027-01-01 | 🐛 Fix | Migration no longer picks a source without chapters |
-| 2027-01-01 | ✨ New | Bulk migration prefers a source that has caught up with your current chapter, and says so in red when none has |
-| 2027-01-01 | ✨ New | Bulk migration names the sources that failed before the one it picked |
-| 2027-01-01 | 🐛 Fix | The feed shows the real error instead of "No results found" |
-| 2027-01-01 | 🐛 Fix | An outdated extension shows a message instead of risking a crash |
-| 2027-01-01 | 🐛 Fix | Sources that don't answer no longer hold up the others |
-| 2027-01-01 | ✨ New | The feed loads five sources at a time instead of one |
-| 2027-01-01 | ✨ New | Search, feed and migration stop waiting for a source after 10 seconds. Search and feed offer a button to try it again |
-| 2027-01-01 | 🐛 Fix | Changing a filter right after starting a search no longer mixes up the results |
-| 2027-01-01 | ✨ New | A "Test sources" screen shows which sources answer a search |
-| 2027-01-01 | ✨ New | Language and 18+ filters in global search |
-| 2027-01-01 | ✨ New | The app is named TachiyomiSY_Z, to tell it apart from the original |
+> **1 January 2027**
+>
+> * ✨ Language and 18+ filters in global search
+> * ✨ Search, feed and migration give up on a source after 10 seconds; search and feed let you try it again
+> * ✨ "Test sources" screen, to see which sources answer
+> * ✨ The feed loads five sources at a time instead of one
+> * ✨ Bulk migration prefers a source that has reached your current chapter, and shows which sources failed
+> * ✨ The app is named TachiyomiSY_Z, to tell it apart from the original
+> * 🐛 Migration no longer picks a source without chapters
+> * 🐛 Sources that don't answer no longer hold up the others
+> * 🐛 The feed shows the real error instead of "No results found"
+> * 🐛 An outdated extension shows a message instead of risking a crash
+> * 🐛 Changing a filter right after starting a search no longer mixes up the results
 
 Everything else comes from TachiyomiSY: see [its list of features](https://github.com/jobobby04/TachiyomiSY#features).
 

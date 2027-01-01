@@ -11,24 +11,23 @@ Je suis un simple amateur : j'y ajoute les quelques fonctions que je souhaitais,
 
 ## Nouveautés
 
-Ce que cette version ajoute à TachiyomiSY, du plus récent au plus ancien.
+Ce que cette version ajoute (✨) ou corrige (🐛) par rapport à TachiyomiSY.
 
-<!-- Une ligne courte par fonction ou correction, ajoutée en haut. Garder README.md identique. -->
+<!-- Une ligne courte par fonction (✨) ou correction (🐛), sous sa date, la plus récente en haut. Garder README.md identique. -->
 
-| Date | | Changement |
-| --- | --- | --- |
-| 01/01/2027 | 🐛 Correction | La migration ne choisit plus une source sans chapitre |
-| 01/01/2027 | ✨ Nouveau | La migration en lot préfère une source qui a atteint votre chapitre actuel, et le signale en rouge si aucune ne l'a atteint |
-| 01/01/2027 | ✨ Nouveau | La migration en lot nomme les sources en échec avant celle qu'elle a choisie |
-| 01/01/2027 | 🐛 Correction | Le flux affiche la vraie erreur au lieu de « Aucun résultat » |
-| 01/01/2027 | 🐛 Correction | Une extension périmée affiche un message au lieu de risquer un plantage |
-| 01/01/2027 | 🐛 Correction | Les sources qui ne répondent pas ne bloquent plus les autres |
-| 01/01/2027 | ✨ Nouveau | Le flux charge cinq sources à la fois au lieu d'une |
-| 01/01/2027 | ✨ Nouveau | La recherche, le flux et la migration n'attendent plus une source au-delà de 10 secondes. La recherche et le flux proposent un bouton pour réessayer |
-| 01/01/2027 | 🐛 Correction | Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats |
-| 01/01/2027 | ✨ Nouveau | Un écran « Test sources » montre quelles sources répondent à une recherche |
-| 01/01/2027 | ✨ Nouveau | Filtres par langue et 18+ dans la recherche globale |
-| 01/01/2027 | ✨ Nouveau | L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale |
+> **1er janvier 2027**
+>
+> * ✨ Filtres par langue et 18+ dans la recherche globale
+> * ✨ La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
+> * ✨ Écran « Test sources », pour voir quelles sources répondent
+> * ✨ Le flux charge cinq sources à la fois au lieu d'une
+> * ✨ La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
+> * ✨ L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
+> * 🐛 La migration ne choisit plus une source sans chapitre
+> * 🐛 Les sources qui ne répondent pas ne bloquent plus les autres
+> * 🐛 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
+> * 🐛 Une extension périmée affiche un message au lieu de risquer un plantage
+> * 🐛 Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats
 
 Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github.com/jobobby04/TachiyomiSY#features) (en anglais).
 
