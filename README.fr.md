@@ -37,7 +37,14 @@ Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github
 
 ## Téléchargement
 
-Le téléchargement sera bientôt disponible. En attendant, pour obtenir l'application d'origine, voir la [page de TachiyomiSY](https://github.com/jobobby04/TachiyomiSY#download).
+**[Télécharger la dernière version](https://github.com/DrainLife0/TachiyomiSY_Z/releases/latest)**, pour Android 8.0 ou plus récent.
+
+* La plupart des téléphones récents : `TachiyomiSY_Z-arm64-v8a.apk`
+* En cas de doute : `TachiyomiSY_Z.apk`, plus gros mais prévu pour tous les appareils
+
+Elle s'installe à côté de l'application d'origine, puis propose ses propres mises à jour. Pour récupérer votre bibliothèque, créez une sauvegarde dans l'application que vous utilisez et restaurez-la dans celle-ci.
+
+Pour obtenir l'application d'origine, voir la [page de TachiyomiSY](https://github.com/jobobby04/TachiyomiSY#download).
 
 ## Signalements et participation
 
