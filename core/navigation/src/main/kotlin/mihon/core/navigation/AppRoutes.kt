@@ -91,6 +91,11 @@ data class MigrationListRoute(
 @Serializable
 data object SourcesFilterRoute : NavKey
 
+// SY -->
+@Serializable
+data object SourceTestRoute : NavKey
+// SY <--
+
 @Serializable
 data class SourcePreferencesRoute(val sourceId: Long) : NavKey
 

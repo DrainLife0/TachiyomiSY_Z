@@ -32,6 +32,7 @@ fun GlobalSearchScreen(
     onLongClickItem: (Manga) -> Unit,
     // SY -->
     onCategoryFilterChange: (Long?) -> Unit = {},
+    onClickTestSources: () -> Unit = {},
     // SY <--
 ) {
     Scaffold(
@@ -53,6 +54,7 @@ fun GlobalSearchScreen(
                 categoryFilter = state.categoryFilter,
                 onCategoryFilterChange = onCategoryFilterChange,
                 categories = state.categories,
+                onClickTestSources = onClickTestSources,
                 // SY <--
             )
         },

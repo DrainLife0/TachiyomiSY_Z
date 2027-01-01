@@ -6,6 +6,7 @@ import androidx.compose.runtime.produceState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.domain.source.service.SourceTestManager
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +41,7 @@ abstract class SearchViewModel(
     private val preferences: SourcePreferences,
     // SY -->
     private val sourceCategoryRepository: SourceCategoryRepository,
+    private val sourceTestManager: SourceTestManager,
     // SY <--
 ) : ViewModel() {
 
@@ -119,13 +121,15 @@ abstract class SearchViewModel(
         val filter = extensionFilter
         if (filter.isNullOrEmpty()) {
             // SY -->
+            val suspendedSources = preferences.suspendedSources.get()
+            val searchableSources = enabledSources.filter { "${it.id}" !in suspendedSources }
             val categoryId = state.value.categoryFilter
-            if (categoryId == null) return enabledSources
+            if (categoryId == null) return searchableSources
             val assignedSourceIds = sourceCategoryRepository.getAssignments()
                 .entries
                 .filter { categoryId in it.value }
                 .mapTo(mutableSetOf()) { it.key }
-            return enabledSources.filter { it.id in assignedSourceIds }
+            return searchableSources.filter { it.id in assignedSourceIds }
             // SY <--
         }
 
@@ -186,6 +190,10 @@ abstract class SearchViewModel(
         this.lastSourceFilter = sourceFilter
         // SY -->
         this.lastCategoryFilter = categoryFilter
+        // SY <--
+
+        // SY -->
+        sourceTestManager.onSearch()
         // SY <--
 
         searchJob?.cancel()

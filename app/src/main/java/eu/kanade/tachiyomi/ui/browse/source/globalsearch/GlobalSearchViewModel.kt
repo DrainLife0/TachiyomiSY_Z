@@ -8,6 +8,7 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.domain.source.service.SourcePreferences
+import eu.kanade.domain.source.service.SourceTestManager
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
 import tachiyomi.domain.manga.interactor.GetManga
@@ -30,6 +31,7 @@ class GlobalSearchViewModel(
     preferences: SourcePreferences,
     // SY -->
     sourceCategoryRepository: SourceCategoryRepository,
+    private val sourceTestManager: SourceTestManager,
     // SY <--
 ) : SearchViewModel(
     // SY -->
@@ -43,6 +45,7 @@ class GlobalSearchViewModel(
     preferences = preferences,
     // SY -->
     sourceCategoryRepository = sourceCategoryRepository,
+    sourceTestManager = sourceTestManager,
     // SY <--
 ) {
 
@@ -71,6 +74,10 @@ class GlobalSearchViewModel(
             search()
         }
     }
+
+    // SY -->
+    fun testSources() = sourceTestManager.start()
+    // SY <--
 
     override suspend fun getEnabledSources(): List<Source> {
         return super.getEnabledSources()

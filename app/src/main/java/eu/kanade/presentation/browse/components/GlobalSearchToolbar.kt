@@ -29,12 +29,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.SearchToolbar
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.icons.materialsymbols.rounded.Keep
+import mihon.icons.sy.materialsymbols.SYMaterialSymbols
+import mihon.icons.sy.materialsymbols.rounded.Troubleshoot
 import tachiyomi.domain.source.model.SourceCategory
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
@@ -59,6 +63,7 @@ fun GlobalSearchToolbar(
     categoryFilter: Long? = null,
     onCategoryFilterChange: (Long?) -> Unit = {},
     categories: List<SourceCategory> = emptyList(),
+    onClickTestSources: (() -> Unit)? = null,
     // SY <--
 ) {
     Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -69,6 +74,21 @@ fun GlobalSearchToolbar(
                 onSearch = onSearch,
                 onClickCloseSearch = navigateUp,
                 navigateUp = navigateUp,
+                // SY -->
+                actions = {
+                    if (onClickTestSources != null) {
+                        AppBarActions(
+                            listOf(
+                                AppBar.Action(
+                                    title = stringResource(SYMR.strings.source_test),
+                                    icon = SYMaterialSymbols.Rounded.Troubleshoot,
+                                    onClick = onClickTestSources,
+                                ),
+                            ),
+                        )
+                    }
+                },
+                // SY <--
                 scrollBehavior = scrollBehavior,
             )
             if (progress in 1..<total) {

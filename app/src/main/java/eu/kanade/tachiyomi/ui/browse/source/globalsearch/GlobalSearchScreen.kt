@@ -12,6 +12,7 @@ import eu.kanade.presentation.browse.GlobalSearchScreen
 import mihon.core.navigation.BrowseSourceRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.MangaRoute
+import mihon.core.navigation.SourceTestRoute
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable
@@ -69,6 +70,10 @@ fun GlobalSearchScreen(
             onLongClickItem = { navigator.push(MangaRoute(it.id, true)) },
             // SY -->
             onCategoryFilterChange = viewModel::setCategoryFilter,
+            onClickTestSources = {
+                viewModel.testSources()
+                navigator.push(SourceTestRoute)
+            },
             // SY <--
         )
     }
