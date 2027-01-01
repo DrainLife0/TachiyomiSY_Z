@@ -14,7 +14,6 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.browse.FeedItemUI
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceQueue
-import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.CoroutineScope
@@ -117,7 +116,7 @@ open class FeedViewModel(
 
     fun init() {
         viewModelScope.launch(Dispatchers.IO) {
-            val newItems = mutableState.value.items?.map { it.copy(results = null, hasTimedOut = false) } ?: return@launch
+            val newItems = mutableState.value.items?.map { it.copy(results = null, error = null) } ?: return@launch
             mutableState.update { state ->
                 state.copy(
                     items = newItems,
@@ -253,7 +252,7 @@ open class FeedViewModel(
         viewModelScope.launch {
             feedSavedSearch.map { itemUI ->
                 async {
-                    var hasTimedOut = false
+                    var error: Throwable? = null
                     val page = try {
                         if (itemUI.source != null) {
                             sourceQueue.ask {
@@ -271,14 +270,14 @@ open class FeedViewModel(
                             emptyList()
                         }
                     } catch (e: Exception) {
-                        hasTimedOut = e is SourceTimeoutException
+                        error = e
                         emptyList()
                     }
 
                     val result = withContext(Dispatchers.IO) {
                         itemUI.copy(
                             results = networkToLocalManga(page.map { it.toDomainManga(itemUI.source!!.id) }),
-                            hasTimedOut = hasTimedOut,
+                            error = error,
                         )
                     }
 
@@ -293,7 +292,7 @@ open class FeedViewModel(
     }
 
     fun retry(item: FeedItemUI) {
-        val loadingItem = item.copy(results = null, hasTimedOut = false)
+        val loadingItem = item.copy(results = null, error = null)
         mutableState.update { state ->
             state.copy(items = state.items?.map { if (it.feed.id == item.feed.id) loadingItem else it })
         }
