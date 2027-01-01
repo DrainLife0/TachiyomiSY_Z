@@ -26,6 +26,8 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 > * 🆕 The feed loads five sources at a time instead of one
 > * 🆕 Bulk migration prefers a source that has reached your current chapter, and shows which sources failed
 > * 🆕 The app is named TachiyomiSY_Z, to tell it apart from the original
+> * 🆕 A green plus on the app icon, and an ID of its own to install it next to the original
+> * 🆕 The app looks for updates of this version, never of the original
 > * 🔧 Migration no longer picks a source without chapters
 > * 🔧 Sources that don't answer no longer hold up the others
 > * 🔧 The feed shows the real error instead of "No results found"

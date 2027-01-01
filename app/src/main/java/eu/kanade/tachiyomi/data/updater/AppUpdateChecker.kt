@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.tachiyomi.data.updater
 
 import dev.zacsweers.metro.Inject

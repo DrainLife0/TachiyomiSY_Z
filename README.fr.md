@@ -25,6 +25,8 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🆕 Le flux charge cinq sources à la fois au lieu d'une
 > * 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
 > * 🆕 L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
+> * 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
+> * 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
 > * 🔧 La migration ne choisit plus une source sans chapitre
 > * 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
 > * 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
