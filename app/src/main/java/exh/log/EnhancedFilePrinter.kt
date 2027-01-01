@@ -19,7 +19,7 @@ import com.elvishew.xlog.flattener.Flattener2 as Flattener
  *
  * Use the [Builder] to construct a [EnhancedFilePrinter] object.
  *
- * @param folder The folder path of log file.
+ * @param openFolder Gives the folder of the log files. Runs on the writing thread, as finding it can read the disk.
  * @param fileNameGenerator the file name generator for log file.
  * @param backupStrategy the backup strategy for log file.
  * @param cleanStrategy The clean strategy for log file.
@@ -28,11 +28,13 @@ import com.elvishew.xlog.flattener.Flattener2 as Flattener
  */
 @Suppress("unused")
 class EnhancedFilePrinter internal constructor(
-    private val folder: UniFile,
+    openFolder: () -> UniFile?,
     private val fileNameGenerator: FileNameGenerator,
     private val backupStrategy: BackupStrategy,
     private val flattener: Flattener,
 ) : Printer {
+    private val folder by lazy(openFolder)
+
     /**
      * Log writer.
      */
@@ -58,6 +60,7 @@ class EnhancedFilePrinter internal constructor(
      * Do the real job of writing log to file.
      */
     private fun doPrintln(timeMillis: Long, logLevel: Int, tag: String, msg: String) {
+        val folder = folder ?: return
         val lastFileName = writer.lastFileName
         if (fileNameGenerator.isFileNameChangeable) {
             val newFileName = fileNameGenerator.generateFileName(logLevel, System.currentTimeMillis())
@@ -73,7 +76,7 @@ class EnhancedFilePrinter internal constructor(
                 if (writer.isOpened) {
                     writer.close()
                 }
-                cleanLogFilesIfNecessary()
+                cleanLogFilesIfNecessary(folder)
                 val file = folder.createFile(newFileName)
                 if (file == null || writer.open(file).not()) {
                     return
@@ -94,7 +97,7 @@ class EnhancedFilePrinter internal constructor(
     /**
      * Clean log files if should clean follow strategy
      */
-    private fun cleanLogFilesIfNecessary() {
+    private fun cleanLogFilesIfNecessary(folder: UniFile) {
         folder.listFiles().orEmpty()
             .asSequence()
             .filter { shouldClean(it) }
@@ -103,9 +106,9 @@ class EnhancedFilePrinter internal constructor(
 
     /**
      * Builder for [EnhancedFilePrinter].
-     * @param folderPath the folder path of log file
+     * @param openFolder gives the folder of the log files, on the writing thread
      */
-    class Builder(private val folder: UniFile) {
+    class Builder(private val openFolder: () -> UniFile?) {
         /**
          * The file name generator for log file.
          */
@@ -161,7 +164,7 @@ class EnhancedFilePrinter internal constructor(
          */
         fun build(): EnhancedFilePrinter {
             return EnhancedFilePrinter(
-                folder,
+                openFolder,
                 fileNameGenerator ?: DefaultsFactory.createFileNameGenerator(),
                 backupStrategy ?: DefaultsFactory.createBackupStrategy(),
                 flattener ?: DefaultsFactory.createFlattener2(),
@@ -169,8 +172,8 @@ class EnhancedFilePrinter internal constructor(
         }
 
         companion object {
-            operator fun invoke(folder: UniFile, block: Builder.() -> Unit): EnhancedFilePrinter {
-                return Builder(folder).apply(block).build()
+            operator fun invoke(openFolder: () -> UniFile?, block: Builder.() -> Unit): EnhancedFilePrinter {
+                return Builder(openFolder).apply(block).build()
             }
         }
     }
