@@ -2,6 +2,7 @@ package eu.kanade.domain.source.interactor
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.SourceIncompatibleException
 import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.withSourceTimeout
 import kotlinx.coroutines.CoroutineDispatcher
@@ -42,6 +43,8 @@ class TestSource {
         if (page.mangas.isEmpty()) SourceTestResult.NoResults else SourceTestResult.Working(responseTime)
     } catch (_: SourceTimeoutException) {
         SourceTestResult.TimedOut
+    } catch (_: SourceIncompatibleException) {
+        SourceTestResult.Incompatible
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()
         SourceTestResult.Failed(e.message ?: e.javaClass.simpleName)
@@ -57,5 +60,6 @@ sealed interface SourceTestResult {
     data class Working(val responseTime: Duration) : SourceTestResult
     data object NoResults : SourceTestResult
     data object TimedOut : SourceTestResult
+    data object Incompatible : SourceTestResult
     data class Failed(val message: String) : SourceTestResult
 }

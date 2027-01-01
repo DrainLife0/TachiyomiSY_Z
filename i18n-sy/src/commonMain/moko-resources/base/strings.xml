@@ -416,6 +416,7 @@ When this option is disabled, the gestures still work the same way, but those in
     <string name="no_source_categories">No source categories available</string>
     <string name="invalid_category_name">Invalid category name</string>
     <string name="source_timed_out">No answer after %1$d seconds, so the search on this source stopped.</string>
+    <string name="source_incompatible">This extension isn't compatible with this version of the app</string>
     <string name="migration_failed_sources">Couldn't search %1$s</string>
     <!-- Chapter numbers: the latest of the match, then the latest of the entry being migrated -->
     <string name="migration_match_behind">%1$s instead of %2$s</string>

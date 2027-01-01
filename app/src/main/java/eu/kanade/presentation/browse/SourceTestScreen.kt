@@ -137,6 +137,7 @@ private fun SourceTestItem(
             result.responseTime.toString(DurationUnit.SECONDS, 1).removeSuffix("s"),
         )
         is SourceTestResult.Failed -> stringResource(SYMR.strings.source_test_failed, result.message)
+        SourceTestResult.Incompatible -> stringResource(SYMR.strings.source_incompatible)
         SourceTestResult.NoResults -> stringResource(SYMR.strings.source_test_no_results)
         SourceTestResult.TimedOut -> stringResource(SYMR.strings.source_test_timed_out)
         null if isRunning -> stringResource(SYMR.strings.source_test_waiting)

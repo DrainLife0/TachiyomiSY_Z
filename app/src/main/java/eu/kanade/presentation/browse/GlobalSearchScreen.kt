@@ -12,6 +12,7 @@ import eu.kanade.presentation.browse.components.GlobalSearchLoadingResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchTimeoutResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchToolbar
+import eu.kanade.presentation.browse.components.sourceFailureMessage
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
@@ -159,7 +160,9 @@ internal fun GlobalSearchContent(
                                 return@GlobalSearchResultItem
                             }
                             // SY <--
-                            GlobalSearchErrorResultItem(message = result.throwable.message)
+                            GlobalSearchErrorResultItem(
+                                message = /* SY --> */ sourceFailureMessage(result.throwable), /* SY <-- */
+                            )
                         }
                     }
                 }

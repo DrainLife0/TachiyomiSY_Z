@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.source.SOURCE_TIMEOUT
+import eu.kanade.tachiyomi.source.SourceIncompatibleException
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.ArrowForward
 import mihon.icons.materialsymbols.roundedfilled.Error
@@ -121,6 +122,12 @@ fun GlobalSearchErrorResultItem(message: String?) {
 }
 
 // SY -->
+@Composable
+fun sourceFailureMessage(failure: Throwable): String? {
+    if (failure is SourceIncompatibleException) return stringResource(SYMR.strings.source_incompatible)
+    return failure.message
+}
+
 @Composable
 fun GlobalSearchTimeoutResultItem(onRetry: () -> Unit) {
     Column(

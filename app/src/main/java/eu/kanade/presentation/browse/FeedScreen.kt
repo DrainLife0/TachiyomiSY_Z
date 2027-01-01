@@ -33,6 +33,7 @@ import eu.kanade.presentation.browse.components.GlobalSearchErrorResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchLoadingResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchTimeoutResultItem
+import eu.kanade.presentation.browse.components.sourceFailureMessage
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.ui.browse.feed.FeedViewModel
@@ -151,7 +152,7 @@ fun FeedItem(
             GlobalSearchTimeoutResultItem(onRetry = onRetry)
         }
         item.error != null -> {
-            GlobalSearchErrorResultItem(message = item.error.message)
+            GlobalSearchErrorResultItem(message = sourceFailureMessage(item.error))
         }
         item.results.isEmpty() -> {
             GlobalSearchErrorResultItem(message = stringResource(MR.strings.no_results_found))
