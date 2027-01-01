@@ -21,9 +21,14 @@ class SourceTimeoutException : Exception("No answer after $SOURCE_TIMEOUT")
 // Sources that were given up on can block their thread for minutes, so they don't get to use up Dispatchers.IO
 private val sourceDispatcher = Dispatchers.IO.limitedParallelism(64)
 
+/** An extension built for another version of the app, calling code that is no longer there. */
+class SourceIncompatibleException(cause: LinkageError) :
+    Exception("This extension isn't compatible with this version of the app", cause)
+
 /**
  * Runs [request] on [dispatcher], throwing [SourceTimeoutException] once it ran for [SOURCE_TIMEOUT]. Time spent waiting
- * for the dispatcher doesn't count.
+ * for the dispatcher doesn't count. A [LinkageError], which would get past callers and crash the app, is thrown as
+ * [SourceIncompatibleException].
  */
 suspend fun <T : Any> withSourceTimeout(
     dispatcher: CoroutineDispatcher = sourceDispatcher,
@@ -33,7 +38,11 @@ suspend fun <T : Any> withSourceTimeout(
     // Detached from the caller, which would otherwise have to wait for sources that block their thread
     val answer = CoroutineScope(dispatcher).async {
         started.complete(Unit)
-        request()
+        try {
+            request()
+        } catch (e: LinkageError) {
+            throw SourceIncompatibleException(e)
+        }
     }
     try {
         started.await()

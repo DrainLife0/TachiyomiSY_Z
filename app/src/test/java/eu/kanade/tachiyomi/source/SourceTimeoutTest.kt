@@ -76,6 +76,15 @@ class SourceTimeoutTest {
     }
 
     @Test
+    fun `an outdated extension fails like any other source`() = runTest {
+        val result = runCatching {
+            withSourceTimeout<String>(StandardTestDispatcher(testScheduler)) { throw NoSuchMethodError("getMainThread") }
+        }
+
+        assertInstanceOf(SourceIncompatibleException::class.java, result.exceptionOrNull())
+    }
+
+    @Test
     fun `cancelling the caller cancels the request`() = runTest {
         var isCancelled = false
         val caller = launch {

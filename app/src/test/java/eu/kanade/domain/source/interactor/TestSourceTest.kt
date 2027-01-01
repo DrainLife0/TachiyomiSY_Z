@@ -88,6 +88,6 @@ class TestSourceTest {
         assertEquals(SourceTestResult.Failed("HTTP error 403"), testSource())
 
         coEvery { source.getSearchManga(1, any(), any()) } throws NoSuchMethodError("removed")
-        assertEquals(SourceTestResult.Failed("removed"), testSource())
+        assertInstanceOf(SourceTestResult.Failed::class.java, testSource())
     }
 }
