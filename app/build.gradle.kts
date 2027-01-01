@@ -417,7 +417,7 @@ val currentTime = getCurrentTime()
 
 // SY -->
 // Raise for every published APK: the updater compares it once the original version is the same
-val forkRevision = 2
+val forkRevision = 3
 // SY <--
 
 fun ApplicationVariant.buildConfigField(type: String, name: String, value: Provider<String>) {
