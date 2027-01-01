@@ -28,6 +28,8 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
 > * 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
 > * 🆕 Une recherche dans la bibliothèque masque les catégories sans résultat, et la fermer laisse sur celle que vous regardiez
+> * 🆕 En option : un thème noir total, barre du bas, panneaux et fenêtres compris
+> * 🆕 En option : une couverture plus visible derrière le titre d'un manga, de 25 à 75 %
 > * 🔧 La migration ne choisit plus une source sans chapitre
 > * 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
 > * 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
@@ -67,6 +69,7 @@ Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](
 * Les personnes que TachiyomiSY remercie : Az, She11Shocked, Carlos et Goldbattle pour les recommandations de mangas, et She11Shocked pour le filtre de suivi et la recherche par état de suivi
 * AntsyLich et cuong-tran, pour des corrections reprises du code de Mihon en développement : [sources de même nom](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titres en migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [clavier](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [flèche du lecteur](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) et [thème](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
 * YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), et ripdog, pour la [page gardée en tournant l'écran](https://github.com/jobobby04/TachiyomiSY/pull/1742), proposées à TachiyomiSY
+* Smol Ame, pour les idées du [thème noir total](https://github.com/Smol-Ame/Chai/commit/6925e623078b0bfef3d442beb65166008853fba5) et de la [couverture plus visible](https://github.com/Smol-Ame/Chai/commit/87608ff9e4e4bb0657fb566630df8a04381bcf1c), venues de Chai
 * Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Test sources »
 
 ## Licence

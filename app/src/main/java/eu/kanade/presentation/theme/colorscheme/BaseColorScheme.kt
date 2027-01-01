@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.presentation.theme.colorscheme
 
 import androidx.compose.material3.ColorScheme
