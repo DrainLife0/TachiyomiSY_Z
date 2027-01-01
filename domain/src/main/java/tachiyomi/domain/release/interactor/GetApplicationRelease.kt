@@ -37,20 +37,15 @@ class GetApplicationRelease(
             val currentInt = syDebugVersion.toIntOrNull()
             currentInt != null && newVersion.toInt() > currentInt
         } else {
-            // Release builds: based on releases in "jobobby04/TachiyomiSY" repo
-            // tagged as something like "0.1.2"
+            // Release builds: based on releases in "DrainLife0/TachiyomiSY_Z" repo
+            // tagged as something like "0.1.2.3"
             val oldVersion = versionName.replace("[^\\d.]".toRegex(), "")
 
             val newSemVer = newVersion.split(".").map { it.toInt() }
             val oldSemVer = oldVersion.split(".").map { it.toInt() }
 
-            oldSemVer.mapIndexed { index, i ->
-                if (newSemVer[index] > i) {
-                    return true
-                }
-            }
-
-            false
+            val firstDifference = newSemVer.zip(oldSemVer).firstOrNull { (new, old) -> new != old }
+            firstDifference != null && firstDifference.first > firstDifference.second
         }
     }
     // SY <--

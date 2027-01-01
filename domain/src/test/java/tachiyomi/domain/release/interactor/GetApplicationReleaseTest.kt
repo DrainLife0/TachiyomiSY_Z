@@ -121,5 +121,30 @@ class GetApplicationReleaseTest {
 
         result shouldBe GetApplicationRelease.Result.NoNewUpdate
     }
+
+    @Test
+    fun `When only the fork revision is higher expect new update`() = runTest {
+        isUpdate(installed = "1.13.2.1", latest = "1.13.2.2") shouldBe true
+    }
+
+    @Test
+    fun `When installed version is ahead with a lower revision expect no new update`() = runTest {
+        isUpdate(installed = "1.14.0.1", latest = "1.13.2.5") shouldBe false
+    }
+
+    private suspend fun isUpdate(installed: String, latest: String): Boolean {
+        coEvery { releaseService.latest(any()) } returns Release(latest, "info", "link", listOf("asset"))
+
+        val result = getApplicationRelease.await(
+            GetApplicationRelease.Arguments(
+                isPreview = false,
+                commitCount = 0,
+                versionName = installed,
+                syDebugVersion = "0",
+                repository = "test",
+            ),
+        )
+        return result is GetApplicationRelease.Result.NewUpdate
+    }
     // SY <--
 }
