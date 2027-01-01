@@ -1,6 +1,7 @@
 package eu.kanade.presentation.browse
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -15,8 +16,14 @@ import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import eu.kanade.tachiyomi.util.system.LocaleHelper
+import mihon.domain.extension.model.ContentWarning
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.DoneAll
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.screens.EmptyScreen
+import tachiyomi.presentation.core.screens.EmptyScreenAction
 
 @Composable
 fun GlobalSearchScreen(
@@ -32,6 +39,8 @@ fun GlobalSearchScreen(
     onLongClickItem: (Manga) -> Unit,
     // SY -->
     onCategoryFilterChange: (Long?) -> Unit = {},
+    onLanguageFilterChange: (Set<String>) -> Unit = {},
+    onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit = {},
     onClickTestSources: () -> Unit = {},
     // SY <--
 ) {
@@ -54,11 +63,40 @@ fun GlobalSearchScreen(
                 categoryFilter = state.categoryFilter,
                 onCategoryFilterChange = onCategoryFilterChange,
                 categories = state.categories,
+                availableLanguages = state.availableLanguages,
+                languageFilter = state.languageFilter,
+                onLanguageFilterChange = onLanguageFilterChange,
+                excludedContentWarnings = state.excludedContentWarnings,
+                onExcludedContentWarningsChange = onExcludedContentWarningsChange,
                 onClickTestSources = onClickTestSources,
                 // SY <--
             )
         },
     ) { paddingValues ->
+        // SY -->
+        if (state.isEmptySearch) {
+            EmptyScreen(
+                stringRes = if (state.items.isEmpty()) {
+                    MR.strings.source_empty_screen
+                } else {
+                    MR.strings.no_results_found
+                },
+                modifier = Modifier.padding(paddingValues),
+                actions = if (state.sourceFilter == SourceFilter.PinnedOnly) {
+                    listOf(
+                        EmptyScreenAction(
+                            stringRes = MR.strings.all,
+                            icon = MaterialSymbols.Rounded.DoneAll,
+                            onClick = { onChangeSearchFilter(SourceFilter.All) },
+                        ),
+                    )
+                } else {
+                    null
+                },
+            )
+            return@Scaffold
+        }
+        // SY <--
         GlobalSearchContent(
             items = state.filteredItems,
             contentPadding = paddingValues,

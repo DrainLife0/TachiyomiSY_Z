@@ -80,6 +80,18 @@ class SourcePreferences(
     )
 
     // SY -->
+
+    /** Languages the global search is limited to, empty for all of them. */
+    val globalSearchLanguages: Preference<Set<String>> = preferenceStore.getStringSet(
+        Preference.appStateKey("global_search_languages"),
+        emptySet(),
+    )
+
+    val globalSearchExcludedContentWarnings: Preference<Set<ContentWarning>> = preferenceStore.getEnumSet(
+        Preference.appStateKey("global_search_excluded_content_warnings"),
+        emptySet(),
+    )
+
     val enableSourceBlacklist: Preference<Boolean> = preferenceStore.getBoolean("eh_enable_source_blacklist", true)
 
     val sourcesTabCategories: Preference<Set<String>> = preferenceStore.getStringSet("sources_tab_categories", mutableSetOf())
