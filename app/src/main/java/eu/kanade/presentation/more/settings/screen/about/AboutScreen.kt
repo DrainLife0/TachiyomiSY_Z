@@ -26,6 +26,7 @@ import eu.kanade.presentation.more.LogoHeader
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.BuildConfig
+import eu.kanade.tachiyomi.data.updater.GITHUB_REPO
 import eu.kanade.tachiyomi.util.lang.toDateTimestampString
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.isPreviewBuildType
@@ -221,7 +222,7 @@ fun AboutScreen() {
                         label = "GitHub",
                         icon = SimpleIcons.Github,
                         // SY -->
-                        url = "https://github.com/jobobby04/tachiyomisy",
+                        url = "https://github.com/$GITHUB_REPO",
                         // SY <--
                     )
                 }
