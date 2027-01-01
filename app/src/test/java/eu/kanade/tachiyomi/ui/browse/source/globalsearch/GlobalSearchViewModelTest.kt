@@ -68,6 +68,13 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `sources sharing a name and language are all searched`() {
+        val twins = listOf(source(5, "en", "Twin"), source(6, "en", "Twin"))
+
+        viewModel(sources = twins).assertSearches(*twins.toTypedArray())
+    }
+
+    @Test
     fun `a language filter keeps the sources of the picked languages`() {
         val viewModel = viewModel()
 
@@ -224,6 +231,7 @@ class GlobalSearchViewModelTest {
         savedLanguages: Set<String> = emptySet(),
         savedExclusions: Set<ContentWarning> = emptySet(),
         extensionFilter: String? = null,
+        sources: List<Source> = listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local),
         loadExtensions: () -> List<Extension.Loaded> = { extensions },
     ): GlobalSearchViewModel {
         val preferences = SourcePreferences(
@@ -241,8 +249,7 @@ class GlobalSearchViewModelTest {
             ),
         )
         val sourceManager = mockk<SourceManager> {
-            coEvery { getVisibleSources() } returns
-                listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local)
+            coEvery { getVisibleSources() } returns sources
         }
         val extensionManager = mockk<ExtensionManager> {
             coEvery { getLoadedExtensions() } answers { loadExtensions() }
@@ -261,9 +268,9 @@ class GlobalSearchViewModelTest {
         ).apply { setSourceFilter(SourceFilter.All) }
     }
 
-    private fun source(sourceId: Long, language: String) = mockk<Source> {
+    private fun source(sourceId: Long, language: String, sourceName: String = "Source $sourceId") = mockk<Source> {
         every { id } returns sourceId
-        every { name } returns "Source $sourceId"
+        every { name } returns sourceName
         every { lang } returns language
         every { getFilterList() } returns FilterList()
         coEvery { getSearchManga(any(), any(), any()) } returns MangasPage(emptyList(), false)
