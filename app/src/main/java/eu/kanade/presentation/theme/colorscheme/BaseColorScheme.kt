@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.presentation.theme.colorscheme
 
 import androidx.compose.material3.ColorScheme
@@ -18,6 +19,9 @@ internal abstract class BaseColorScheme {
         isDark: Boolean,
         isAmoled: Boolean,
         overrideDarkSurfaceContainers: Boolean,
+        // SY -->
+        isTotalBlack: Boolean = false,
+        // SY <--
     ): ColorScheme {
         if (!isDark) return lightScheme
 
@@ -29,6 +33,19 @@ internal abstract class BaseColorScheme {
             surface = Color.Black,
             onSurface = Color.White,
         )
+
+        // SY -->
+        if (isTotalBlack) {
+            return amoledScheme.copy(
+                surfaceVariant = Color.Black,
+                surfaceContainerLowest = Color.Black,
+                surfaceContainerLow = Color.Black,
+                surfaceContainer = Color.Black,
+                surfaceContainerHigh = Color.Black,
+                surfaceContainerHighest = Color.Black,
+            )
+        }
+        // SY <--
 
         if (!overrideDarkSurfaceContainers) return amoledScheme
 

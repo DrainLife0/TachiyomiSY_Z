@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.presentation.theme
 
 import android.content.Context
@@ -37,6 +38,9 @@ fun TachiyomiTheme(
     BaseTachiyomiTheme(
         appTheme = appTheme ?: uiPreferences.appTheme.get(),
         isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get(),
+        // SY -->
+        isTotalBlack = uiPreferences.themeDarkTotalBlack.get(),
+        // SY <--
         content = content,
     )
 }
@@ -46,23 +50,29 @@ fun TachiyomiPreviewTheme(
     appTheme: AppTheme = AppTheme.DEFAULT,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
-) = BaseTachiyomiTheme(appTheme, isAmoled, content)
+) = BaseTachiyomiTheme(appTheme, isAmoled, /* SY --> */ isTotalBlack = false, /* SY <-- */ content)
 
 @Composable
 private fun BaseTachiyomiTheme(
     appTheme: AppTheme,
     isAmoled: Boolean,
+    // SY -->
+    isTotalBlack: Boolean,
+    // SY <--
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val isDark = isSystemInDarkTheme()
     MaterialExpressiveTheme(
-        colorScheme = remember(appTheme, isDark, isAmoled) {
+        colorScheme = remember(appTheme, isDark, isAmoled, /* SY --> */ isTotalBlack /* SY <-- */) {
             getThemeColorScheme(
                 context = context,
                 appTheme = appTheme,
                 isDark = isDark,
                 isAmoled = isAmoled,
+                // SY -->
+                isTotalBlack = isTotalBlack,
+                // SY <--
             )
         },
         content = content,
@@ -74,6 +84,9 @@ private fun getThemeColorScheme(
     appTheme: AppTheme,
     isDark: Boolean,
     isAmoled: Boolean,
+    // SY -->
+    isTotalBlack: Boolean,
+    // SY <--
 ): ColorScheme {
     val colorScheme = if (appTheme == AppTheme.MONET) {
         MonetColorScheme(context)
@@ -84,6 +97,9 @@ private fun getThemeColorScheme(
         isDark = isDark,
         isAmoled = isAmoled,
         overrideDarkSurfaceContainers = appTheme != AppTheme.MONET,
+        // SY -->
+        isTotalBlack = isTotalBlack,
+        // SY <--
     )
 }
 

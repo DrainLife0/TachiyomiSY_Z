@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.domain.ui
 
 import android.text.format.DateFormat
@@ -70,6 +71,12 @@ class UiPreferences(
     val showNavUpdates: Preference<Boolean> = preferenceStore.getBoolean("pref_show_updates_button", true)
 
     val showNavHistory: Preference<Boolean> = preferenceStore.getBoolean("pref_show_history_button", true)
+
+    val themeDarkTotalBlack: Preference<Boolean> = preferenceStore.getBoolean("pref_theme_dark_total_black_key", false)
+
+    val moreVisibleBackdrop: Preference<Boolean> = preferenceStore.getBoolean("pref_more_visible_backdrop", false)
+
+    val backdropOpacity: Preference<Int> = preferenceStore.getInt("pref_backdrop_opacity", 50)
 
     // SY <--
 
