@@ -13,10 +13,10 @@ import eu.kanade.tachiyomi.util.system.toast
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrateSearchRoute
+import mihon.feature.migration.dialog.migrationFailureMessage
 import mihon.feature.migration.list.components.MigrationExitDialog
 import mihon.feature.migration.list.components.MigrationMangaDialog
 import mihon.feature.migration.list.components.MigrationProgressDialog
-import tachiyomi.i18n.MR
 
 @Composable
 fun MigrationListScreen(
@@ -35,9 +35,9 @@ fun MigrationListScreen(
         viewModel.useMangaForMigration(
             current = it.current,
             target = it.target,
-            onMissingChapters = {
-                context.toast(MR.strings.migrationListScreen_matchWithoutChapterToast, Toast.LENGTH_LONG)
-            },
+            // SY -->
+            onFailure = { e -> context.toast(context.migrationFailureMessage(e), Toast.LENGTH_LONG) },
+            // SY <--
         )
     }
 

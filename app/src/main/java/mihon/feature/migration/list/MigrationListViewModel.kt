@@ -40,6 +40,7 @@ import mihon.feature.migration.list.models.MigratingManga.SearchResult
 import mihon.feature.migration.list.search.SmartSourceSearchEngine
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.chapter.interactor.GetChapterSummaryByMangaId
+import tachiyomi.domain.chapter.model.NoChaptersException
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.manga.model.Manga
@@ -225,6 +226,9 @@ class MigrationListViewModel(
             if (searchResult == null || (searchResult.url == manga.url && source.id == manga.source)) return null
 
             val localManga = networkToLocalManga(searchResult)
+            // SY -->
+            var chaptersFailed = false
+            // SY <--
             try {
                 updateMangaFromRemote(
                     localManga,
@@ -233,10 +237,24 @@ class MigrationListViewModel(
                     throttleFunc = throttleManager::throttle,
                     // SY <--
                 ).getOrThrow()
+                // SY -->
+            } catch (_: NoChaptersException) {
+                return null
+                // SY <--
             } catch (e: Exception) {
                 logcat(LogPriority.ERROR, e)
+                // SY -->
+                chaptersFailed = true
+                // SY <--
             }
-            localManga to getChapterInfo(localManga.id)
+            // SY -->
+            val chapterInfo = getChapterInfo(localManga.id)
+            if (chapterInfo.chapterCount == 0) {
+                if (chaptersFailed) onFailure(source.id)
+                return null
+            }
+            // SY <--
+            localManga to /* SY --> */ chapterInfo /* SY <-- */
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -262,10 +280,13 @@ class MigrationListViewModel(
     private fun migrationComplete() = items.all { it.searchResult.value != SearchResult.Searching } &&
         items.any { it.searchResult.value is SearchResult.Success }
 
-    fun useMangaForMigration(current: Long, target: Long, onMissingChapters: () -> Unit) {
+    fun useMangaForMigration(current: Long, target: Long, /* SY --> */ onFailure: (Exception) -> Unit /* SY <-- */) {
         val migratingManga = items.find { it.manga.id == current } ?: return
         migratingManga.searchResult.value = SearchResult.Searching
         viewModelScope.launch(Dispatchers.IO) {
+            // SY -->
+            var failure: Exception = NoChaptersException()
+            // SY <--
             val result = migratingManga.migrationScope.async {
                 val manga = getManga.await(target) ?: return@async null
                 try {
@@ -278,7 +299,13 @@ class MigrationListViewModel(
                         throttleFunc = throttleManager::throttle,
                         // SY <--
                     ).getOrThrow().manga
-                } catch (_: Exception) {
+                        // SY -->
+                        .takeIf { getChapterInfo(it.id).chapterCount > 0 }
+                    // SY <--
+                } catch (/* SY --> */ e /* SY <-- */: Exception) {
+                    // SY -->
+                    failure = e
+                    // SY <--
                     null
                 }
             }
@@ -286,7 +313,9 @@ class MigrationListViewModel(
 
             if (result == null) {
                 migratingManga.searchResult.value = SearchResult.NotFound
-                withContext(Dispatchers.Main) { onMissingChapters() }
+                withContext(Dispatchers.Main) {
+                    /* SY --> */ onFailure(failure) /* SY <-- */
+                }
                 return@launch
             }
 

@@ -20,6 +20,7 @@ import tachiyomi.domain.category.interactor.SetMangaCategories
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.interactor.UpdateChapter
 import tachiyomi.domain.chapter.model.ChapterUpdate
+import tachiyomi.domain.chapter.model.NoChaptersException
 import tachiyomi.domain.history.interactor.GetHistory
 import tachiyomi.domain.history.interactor.UpsertHistory
 import tachiyomi.domain.history.model.HistoryUpdate
@@ -27,9 +28,11 @@ import tachiyomi.domain.history.model.toHistoryUpdate
 import tachiyomi.domain.manga.interactor.SetMangaUserInfo
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaUpdate
+import tachiyomi.domain.source.model.SourceNotInstalledException
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.domain.track.interactor.GetTracks
 import tachiyomi.domain.track.interactor.UpsertTrack
+import tachiyomi.source.local.isLocal
 import kotlin.time.Clock
 
 @Inject
@@ -67,8 +70,9 @@ class MigrateMangaUseCase(
         // SY -->
         throttleFunc: suspend () -> Unit = {},
         // SY <--
-    ) {
-        val targetSource = sourceManager.get(target.source) ?: return
+    )/* SY --> */: Result<Unit>/* SY <-- */ {
+        val targetSource = sourceManager.get(target.source)
+            ?: return /* SY --> */ Result.failure(SourceNotInstalledException()) /* SY <-- */
         val currentSource = sourceManager.get(current.source)
         val flags = sourcePreferences.migrationFlags.get()
 
@@ -80,6 +84,11 @@ class MigrateMangaUseCase(
                 throttleFunc = throttleFunc,
                 // SY <--
             ).getOrThrow()
+
+            // SY -->
+            // The update accepts an empty chapter list from the local source
+            if (targetSource.isLocal() && getChaptersByMangaId.await(target.id).isEmpty()) throw NoChaptersException()
+            // SY <--
 
             // Update chapters read state, history, bookmark and dateFetch
             if (MigrationFlag.CHAPTER in flags) {
@@ -200,10 +209,16 @@ class MigrateMangaUseCase(
             }
 
             updateManga.awaitAll(listOfNotNull(currentMangaUpdate, targetMangaUpdate))
+            // SY -->
+            return Result.success(Unit)
+            // SY <--
         } catch (e: Throwable) {
             if (e is CancellationException) {
                 throw e
             }
+            // SY -->
+            return Result.failure(e)
+            // SY <--
         }
     }
 }

@@ -8,6 +8,7 @@ import eu.kanade.tachiyomi.source.model.SManga
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -15,14 +16,19 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import mihon.domain.source.models.RemoteMangaUpdate
+import mihon.feature.migration.list.models.MigratingManga
 import mihon.feature.migration.list.models.MigratingManga.SearchResult
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import tachiyomi.core.common.preference.InMemoryPreferenceStore
 import tachiyomi.core.common.preference.InMemoryPreferenceStore.InMemoryPreference
 import tachiyomi.domain.chapter.model.ChapterSummary
+import tachiyomi.domain.chapter.model.NoChaptersException
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
 import java.io.IOException
@@ -72,9 +78,122 @@ class MigrationListViewModelTest {
         assertEquals(SearchResult.NotFound, migrate(failingSource(1), source(2)))
     }
 
-    private fun migrate(vararg sources: Source, prioritizeByChapters: Boolean = false): SearchResult {
-        val viewModel = MigrationListViewModel(
-            mangaIds = listOf(1),
+    @Test
+    fun `a source listing no chapter is passed over for the next one`() {
+        val result = migrate(source(1, TITLE), source(2, TITLE), updateFailures = mapOf(1L to NoChaptersException()))
+
+        result as SearchResult.Success
+        assertEquals(2, result.manga.source)
+        assertEquals(emptyList<String>(), result.failedSources)
+    }
+
+    @Test
+    fun `chapters stored earlier don't save a source that no longer lists any`() {
+        val result = migrate(source(1, TITLE), updateFailures = mapOf(1L to NoChaptersException()))
+
+        assertEquals(SearchResult.NotFound, result)
+    }
+
+    @Test
+    fun `an empty local entry is passed over`() {
+        val result = migrate(source(1, TITLE), source(2, TITLE), withoutChapters = setOf(1)) as SearchResult.Success
+
+        assertEquals(2, result.manga.source)
+        assertEquals(emptyList<String>(), result.failedSources)
+    }
+
+    @Test
+    fun `a source whose chapters can't be loaded is passed over and named`() {
+        val result = migrate(
+            source(1, TITLE),
+            source(2, TITLE),
+            withoutChapters = setOf(1),
+            updateFailures = mapOf(1L to IOException("HTTP error 503")),
+        ) as SearchResult.Success
+
+        assertEquals(2, result.manga.source)
+        assertEquals(listOf("Source 1"), result.failedSources)
+    }
+
+    @Test
+    fun `chapters stored earlier keep a match when they can't be refreshed`() {
+        val result = migrate(source(1, TITLE), updateFailures = mapOf(1L to IOException("HTTP error 503")))
+
+        assertEquals(1, (result as SearchResult.Success).manga.source)
+    }
+
+    @Test
+    fun `a manga is not found when no source lists chapters`() {
+        val sources = arrayOf(source(1, TITLE), source(2, TITLE))
+        val noChapters = mapOf(1L to NoChaptersException(), 2L to NoChaptersException())
+
+        assertEquals(SearchResult.NotFound, migrate(*sources, updateFailures = noChapters))
+        assertEquals(
+            SearchResult.NotFound,
+            migrate(*sources, updateFailures = noChapters, prioritizeByChapters = true),
+        )
+    }
+
+    @Test
+    fun `an entry picked by hand needs chapters`() {
+        assertInstanceOf(NoChaptersException::class.java, pickByHand(withoutChapters = setOf(2)))
+        assertInstanceOf(NoChaptersException::class.java, pickByHand(updateFailures = mapOf(2L to NoChaptersException())))
+        assertNull(pickByHand())
+    }
+
+    @Test
+    fun `an entry picked by hand whose source fails isn't said to have no chapters`() {
+        val failure = pickByHand(updateFailures = mapOf(2L to IOException("HTTP error 503")))
+
+        assertInstanceOf(IOException::class.java, failure)
+    }
+
+    private fun migrate(
+        vararg sources: Source,
+        prioritizeByChapters: Boolean = false,
+        withoutChapters: Set<Long> = emptySet(),
+        updateFailures: Map<Long, Exception> = emptyMap(),
+    ): SearchResult {
+        val viewModel = viewModel(sources.toList(), prioritizeByChapters, withoutChapters, updateFailures)
+        return runBlocking {
+            withTimeout(5_000) { viewModel.awaitManga().awaitResult() }
+        }
+    }
+
+    /** Picks the entry of source 2 and returns why it was refused, or null if it was accepted. */
+    private fun pickByHand(
+        withoutChapters: Set<Long> = emptySet(),
+        updateFailures: Map<Long, Exception> = emptyMap(),
+    ): Exception? {
+        val viewModel = viewModel(listOf(source(1), source(2)), false, withoutChapters, updateFailures)
+        return runBlocking {
+            withTimeout(5_000) {
+                val manga = viewModel.awaitManga()
+                manga.awaitResult()
+
+                val failure = CompletableDeferred<Exception>()
+                viewModel.useMangaForMigration(current = CURRENT_ID, target = 2, onFailure = failure::complete)
+                when (manga.awaitResult()) {
+                    is SearchResult.Success -> null
+                    else -> failure.await()
+                }
+            }
+        }
+    }
+
+    private suspend fun MigrationListViewModel.awaitManga() = state.first { it.items.isNotEmpty() }.items.single()
+
+    private suspend fun MigratingManga.awaitResult() = searchResult.first { it != SearchResult.Searching }
+
+    /** The entry a source has for the manga gets the id of that source. */
+    private fun viewModel(
+        sources: List<Source>,
+        prioritizeByChapters: Boolean,
+        withoutChapters: Set<Long>,
+        updateFailures: Map<Long, Exception>,
+    ): MigrationListViewModel {
+        return MigrationListViewModel(
+            mangaIds = listOf(CURRENT_ID),
             extraSearchQuery = null,
             preferences = SourcePreferences(
                 InMemoryPreferenceStore(
@@ -89,22 +208,38 @@ class MigrationListViewModelTest {
                 coEvery { getOrStub(any()) } answers { sources.find { it.id == firstArg<Long>() } ?: source(0) }
             },
             getManga = mockk {
-                coEvery { await(any<Long>()) } returns Manga.create().copy(id = 1, source = 0, ogTitle = TITLE)
+                coEvery { await(any<Long>()) } answers { entry(firstArg()) }
             },
-            networkToLocalManga = mockk { coEvery { this@mockk.invoke(any<Manga>()) } answers { firstArg() } },
-            getChapterSummaryByMangaId = mockk { coEvery { await(any()) } returns ChapterSummary(3, 3.0) },
+            networkToLocalManga = mockk {
+                coEvery { this@mockk.invoke(any<Manga>()) } answers { entry(firstArg<Manga>().source) }
+            },
+            getChapterSummaryByMangaId = mockk {
+                coEvery { await(any()) } answers {
+                    if (firstArg<Long>() in withoutChapters) ChapterSummary(0, null) else ChapterSummary(3, 3.0)
+                }
+            },
             migrateManga = mockk(),
             updateMangaFromRemote = mockk {
-                coEvery { this@mockk.invoke(any<Manga>(), any(), any(), any(), any(), any()) } throws IOException()
+                val update = { manga: Manga ->
+                    updateFailures[manga.source]?.let { Result.failure(it) }
+                        ?: Result.success(RemoteMangaUpdate(manga, emptyList()))
+                }
+                coEvery { this@mockk.invoke(any<Manga>(), any(), any(), any(), any(), any()) } answers {
+                    update(firstArg())
+                }
+                coEvery { this@mockk.invoke(any(), any<Manga>(), any(), any(), any(), any(), any()) } answers {
+                    update(secondArg())
+                }
             },
         )
-        return runBlocking {
-            withTimeout(5_000) {
-                val manga = viewModel.state.first { it.items.isNotEmpty() }.items.single()
-                manga.searchResult.first { it != SearchResult.Searching }
-            }
-        }
     }
+
+    private fun entry(id: Long) = Manga.create().copy(
+        id = id,
+        source = if (id == CURRENT_ID) 0 else id,
+        ogTitle = TITLE,
+        ogThumbnailUrl = "cover",
+    )
 
     private fun source(sourceId: Long, vararg titles: String) = mockk<Source> {
         every { id } returns sourceId
@@ -129,5 +264,6 @@ class MigrationListViewModelTest {
 
     companion object {
         private const val TITLE = "One Piece"
+        private const val CURRENT_ID = 100L
     }
 }
