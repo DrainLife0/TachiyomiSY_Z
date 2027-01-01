@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package mihon.feature.migration.list
 
 import androidx.annotation.FloatRange

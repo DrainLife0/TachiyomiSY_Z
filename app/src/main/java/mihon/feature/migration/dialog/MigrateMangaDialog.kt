@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package mihon.feature.migration.dialog
 
 import android.widget.Toast

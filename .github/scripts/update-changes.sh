@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SY-specific file
 #
-# Rewrites CHANGES.md, the list of files that differ from TachiyomiSY. Stage your changes first.
+# Rewrites CHANGES.md, the list of files that differ from TachiyomiSY, and marks the files it modifies as the
+# Apache License 2.0 asks in section 4(b). Stage your changes first.
 #
 #   .github/scripts/update-changes.sh           keep comparing with the same TachiyomiSY commit
 #   .github/scripts/update-changes.sh <commit>  after an update: compare with the TachiyomiSY commit just merged
@@ -16,6 +17,23 @@ if ! base=$(git rev-parse --verify --quiet "$base^{commit}"); then
     echo "TachiyomiSY commit not found, run: git fetch --unshallow origin" >&2
     exit 1
 fi
+
+notice="Modified by DrainLife for TachiyomiSY_Z, see $list"
+git diff --cached --name-only --no-renames --diff-filter=MT "$base" | while read -r file; do
+    case $file in
+        *.kt | *.kts) comment="// $notice" ;;
+        *.yml | *.toml | *.sh) comment="# $notice" ;;
+        *.xml | *.md) comment="<!-- $notice -->" ;;
+        *) continue ;;
+    esac
+    grep -qF "$notice" "$file" && continue
+    # An XML declaration or a shebang only works on the first line
+    case $(head -c 2 "$file") in
+        '<?' | '#!') sed -i "1a $comment" "$file" ;;
+        *) sed -i "1i $comment" "$file" ;;
+    esac
+    git add "$file"
+done
 
 section() {
     local title=$1 filter=$2 files

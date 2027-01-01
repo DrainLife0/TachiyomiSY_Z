@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package tachiyomi.core.common.storage
 
 import android.content.Context

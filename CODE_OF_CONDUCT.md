@@ -1,3 +1,4 @@
+<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge

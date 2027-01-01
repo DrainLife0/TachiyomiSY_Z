@@ -1,3 +1,4 @@
+<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
 Looking to report an issue/bug or make a feature request? Please refer to the [README file](/README.md#issues-feature-requests-and-contributing).
 
 ---
