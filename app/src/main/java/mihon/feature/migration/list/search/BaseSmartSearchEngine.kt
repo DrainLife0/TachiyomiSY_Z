@@ -18,7 +18,7 @@ abstract class BaseSmartSearchEngine<T>(
 
     protected suspend fun regularSearch(searchAction: SearchAction<T>, title: String): T? {
         return baseSearch(searchAction, listOf(title)) {
-            normalizedLevenshtein.similarity(title, getTitle(it))
+            normalizedLevenshtein.similarity(title/* SY --> */.lowercase()/* SY <-- */, getTitle(it)/* SY --> */.lowercase()/* SY <-- */)
         }
     }
 
