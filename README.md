@@ -6,6 +6,8 @@ A personal, unofficial version of [TachiyomiSY](https://github.com/jobobby04/Tac
 
 I'm just an amateur: I add the few features I wanted for myself, with no pretension and no warranty. All the credit goes to the original authors, and I thank them for their work.
 
+The code of this version is written with the help of [Claude](https://claude.com), the AI made by Anthropic.
+
 > [!IMPORTANT]
 > This version is neither made nor supported by the TachiyomiSY and Mihon teams. Please don't report its problems to them.
 
@@ -37,9 +39,9 @@ A download will be available soon. Until then, to get the original app, go to th
 
 ## Issues, Feature Requests and Contributing
 
-This is a personal project, and issues are not open here. To take part in the original apps, go to [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY) or [Mihon](https://github.com/mihonapp/mihon).
+To report a problem or suggest an idea for TachiyomiSY_Z, [open an issue here](https://github.com/DrainLife0/TachiyomiSY_Z/issues), in English or French. It's a personal project: I can't promise an answer or a fix. Extensions are not made here, so their problems can't be fixed here.
 
-The [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) in this repository are the ones from TachiyomiSY.
+See also the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Thanks
 

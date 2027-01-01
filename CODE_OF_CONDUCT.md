@@ -59,8 +59,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community moderators responsible for enforcement at
-the [Mihon Discord server](https://discord.gg/mihon).
+reported to DrainLife, who maintains TachiyomiSY_Z, by
+[opening an issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues), or privately to GitHub with
+[its report form](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community moderators are obligated to respect the privacy and security of the

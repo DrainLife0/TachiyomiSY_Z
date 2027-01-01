@@ -2,14 +2,14 @@ Looking to report an issue/bug or make a feature request? Please refer to the [R
 
 ---
 
-Thanks for your interest in contributing to Tachiyomi!
+Thanks for your interest in TachiyomiSY_Z! It's a personal, unofficial version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), whose guide this one is adapted from. Please don't contact the TachiyomiSY or Mihon teams about it.
 
 
 # Code contributions
 
-Pull requests are welcome!
+Suggestions are welcome, but it's a personal project: not all of them will be taken up.
 
-If you're interested in taking on [an open issue](https://github.com/jobobby04/TachiyomiSY/issues), please comment on it so others are aware.
+If you're interested in taking on [an open issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues), please comment on it so others are aware.
 You do not need to ask for permission nor an assignment.
 
 ## Prerequisites
@@ -26,11 +26,11 @@ Before you start, please note that the ability to use following technologies is 
 
 ## Getting help
 
-- Join [the Discord server](https://discord.gg/mihon) for online help and to ask questions while developing.
+- [Open an issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues) in this repository.
 
 # Translations
 
-Translations are done externally via Weblate. See [our website](https://mihon.app/docs/contribute#translation) for more details.
+Translations come from TachiyomiSY and Mihon and are not edited here.
 
 
 # Forks

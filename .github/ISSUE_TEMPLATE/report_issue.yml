@@ -1,5 +1,5 @@
 name: 🐞 Issue report
-description: Report an issue in TachiyomiSY
+description: Report an issue in TachiyomiSY_Z
 labels: [Bug]
 body:
 
@@ -50,8 +50,8 @@ body:
   - type: input
     id: tachiyomisy-version
     attributes:
-      label: TachiyomiSY version
-      description: You can find your TachiyomiSY version in **More → About**.
+      label: TachiyomiSY_Z version
+      description: You can find your TachiyomiSY_Z version in **More → About**.
       placeholder: |
         Example: "1.13.2"
     validations:
@@ -88,17 +88,10 @@ body:
     id: acknowledgements
     attributes:
       label: Acknowledgements
-      description: Read this carefully, we will close and ignore your issue if you skimmed through this.
       options:
         - label: I have searched the existing issues and this is a new ticket, **NOT** a duplicate or related to another open or closed issue.
           required: true
-        - label: I have written a short but informative title.
+        - label: This issue happens in **TachiyomiSY_Z**, and I won't report it to the TachiyomiSY or Mihon teams, who don't support this version.
           required: true
-        - label: I have gone through the [FAQ](https://mihon.app/docs/faq/general) and [troubleshooting guide](https://mihon.app/docs/guides/troubleshooting/).
-          required: true
-        - label: I have updated the app to version **[1.13.2](https://github.com/jobobby04/tachiyomisy/releases/latest)**.
-          required: true
-        - label: I have filled out all of the requested information in this form, including specific version numbers.
-          required: true
-        - label: I understand that **TachiyomiSY does not have or fix any extensions**, and I **will not receive help** for any issues related to sources or extensions.
+        - label: I understand that **TachiyomiSY_Z does not make or fix any extensions**.
           required: true

@@ -6,6 +6,8 @@ Une version personnelle et non officielle de [TachiyomiSY](https://github.com/jo
 
 Je suis un simple amateur : j'y ajoute les quelques fonctions que je souhaitais, sans prétention ni garantie. Tout le mérite revient aux auteurs d'origine, que je remercie pour leur travail.
 
+Le code de cette version est écrit avec l'aide de [Claude](https://claude.com), l'IA d'Anthropic.
+
 > [!IMPORTANT]
 > Cette version n'est ni faite ni prise en charge par les équipes de TachiyomiSY et de Mihon. Merci de ne pas leur signaler ses problèmes.
 
@@ -37,9 +39,9 @@ Le téléchargement sera bientôt disponible. En attendant, pour obtenir l'appli
 
 ## Signalements et participation
 
-C'est un projet personnel, et les signalements n'y sont pas ouverts. Pour participer aux applications d'origine, voir [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY) ou [Mihon](https://github.com/mihonapp/mihon).
+Pour signaler un problème ou proposer une idée pour TachiyomiSY_Z, [écrivez ici](https://github.com/DrainLife0/TachiyomiSY_Z/issues), en français ou en anglais. C'est un projet personnel : je ne peux promettre ni réponse ni correction. Les extensions ne sont pas faites ici, leurs problèmes ne peuvent donc pas y être corrigés.
 
-Le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](CODE_OF_CONDUCT.md) de ce dépôt sont ceux de TachiyomiSY.
+Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](CODE_OF_CONDUCT.md), en anglais.
 
 ## Remerciements
 
