@@ -138,6 +138,7 @@ private fun SourceTestItem(
         )
         is SourceTestResult.Failed -> stringResource(SYMR.strings.source_test_failed, result.message)
         SourceTestResult.Incompatible -> stringResource(SYMR.strings.source_incompatible)
+        SourceTestResult.InsecureConnection -> stringResource(SYMR.strings.exception_tls)
         SourceTestResult.NoResults -> stringResource(SYMR.strings.source_test_no_results)
         SourceTestResult.TimedOut -> stringResource(SYMR.strings.source_test_timed_out)
         null if isRunning -> stringResource(SYMR.strings.source_test_waiting)
@@ -169,7 +170,7 @@ private fun SourceTestItem(
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
-                        maxLines = 2,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodySmall,
                     )

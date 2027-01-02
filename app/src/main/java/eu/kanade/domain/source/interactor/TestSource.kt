@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import tachiyomi.domain.source.service.SourceIncompatibleException
+import javax.net.ssl.SSLException
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
 
@@ -45,6 +46,8 @@ class TestSource {
         SourceTestResult.TimedOut
     } catch (_: SourceIncompatibleException) {
         SourceTestResult.Incompatible
+    } catch (_: SSLException) {
+        SourceTestResult.InsecureConnection
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()
         SourceTestResult.Failed(e.message ?: e.javaClass.simpleName)
@@ -61,5 +64,6 @@ sealed interface SourceTestResult {
     data object NoResults : SourceTestResult
     data object TimedOut : SourceTestResult
     data object Incompatible : SourceTestResult
+    data object InsecureConnection : SourceTestResult
     data class Failed(val message: String) : SourceTestResult
 }

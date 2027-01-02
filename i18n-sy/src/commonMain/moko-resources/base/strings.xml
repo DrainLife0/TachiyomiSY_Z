@@ -242,6 +242,9 @@
     <string name="auto_backup_error">Automatic backup failed</string>
     <string name="auto_backup_no_folder">The storage folder can\'t be opened.</string>
     <string name="auto_backup_error_action">Tap to open the backup settings.</string>
+    <string name="exception_tls">The secure connection to the site failed (TLS). Another DNS often fixes it, see Settings > Advanced > DNS over HTTPS.</string>
+    <string name="crash_screen_report">%s ran into an unexpected error. You can report it on the project\'s GitHub page. That page is public, so read the crash logs again before you share them.</string>
+    <string name="crash_screen_open_issues">Report on GitHub</string>
     <string name="login_not_requested">This login link wasn\'t opened from the app. Log in again from the settings.</string>
     <string name="google_drive_login_success">Logged in to Google Drive</string>
     <string name="google_drive_login_failed">Failed to log in to Google Drive: %s</string>

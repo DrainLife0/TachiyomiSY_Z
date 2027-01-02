@@ -11,6 +11,7 @@ import tachiyomi.domain.source.service.SourceIncompatibleException
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
 import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 
 context(context: Context)
 val Throwable.formattedMessage: String
@@ -29,6 +30,7 @@ val Throwable.formattedMessage: String
             is SourceNotInstalledException -> return context.stringResource(MR.strings.loader_not_implemented_error)
             // SY -->
             is SourceIncompatibleException -> return context.stringResource(SYMR.strings.source_incompatible)
+            is SSLException -> return context.stringResource(SYMR.strings.exception_tls)
             // SY <--
         }
         return when (val className = this::class.simpleName) {

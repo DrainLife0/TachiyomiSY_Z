@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Test
 import java.io.IOException
+import javax.net.ssl.SSLHandshakeException
 
 /**
  * SY-specific file
@@ -89,5 +90,8 @@ class TestSourceTest {
 
         coEvery { source.getSearchManga(1, any(), any()) } throws NoSuchMethodError("removed")
         assertEquals(SourceTestResult.Incompatible, testSource())
+
+        coEvery { source.getSearchManga(1, any(), any()) } throws SSLHandshakeException("closed by peer")
+        assertEquals(SourceTestResult.InsecureConnection, testSource())
     }
 }

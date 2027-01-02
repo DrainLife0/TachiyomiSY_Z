@@ -33,6 +33,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
+import javax.net.ssl.SSLException
 
 @Composable
 fun GlobalSearchResultItem(
@@ -131,6 +132,7 @@ fun GlobalSearchFailureResultItem(failure: Throwable, onRetry: () -> Unit) {
         is SourceIncompatibleException -> {
             GlobalSearchErrorResultItem(message = stringResource(SYMR.strings.source_incompatible))
         }
+        is SSLException -> GlobalSearchErrorResultItem(message = stringResource(SYMR.strings.exception_tls))
         else -> GlobalSearchErrorResultItem(message = failure.message)
     }
 }
