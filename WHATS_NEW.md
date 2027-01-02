@@ -13,6 +13,7 @@ What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https:
 * 🆕 The app has a new ID and a new signing key. Version 1.13.2.3 installs next to 1.13.2.1 and 1.13.2.2 instead of updating them: move your library with a backup, then uninstall the old app
 * 🆕 "Test sources" has its own icon in the Sources tab, no menu to open first
 * 🔧 "Test sources" is faster: it tests 10 sources at a time instead of 5
+* 🔧 "Test sources" and the global search ask an extension for 2 languages at a time at most, so that its site is less likely to block you
 * 🔧 The app no longer asks for the camera: the key of a personal sync server is typed or pasted, without the scan button
 * 🔧 The app no longer asks for the storage permission, and needs Android 10 or higher
 * 🔧 An entry that couldn't be migrated stays in the migration list, with a message, instead of disappearing as if it had worked

@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
+import eu.kanade.tachiyomi.source.ExtensionQueue
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceQueue
 import eu.kanade.tachiyomi.source.SourceTimeoutException
@@ -59,6 +60,7 @@ abstract class SearchViewModel(
 
     // SY -->
     private val sourceQueue = SourceQueue(PARALLEL_SEARCHES)
+    private val extensionQueue = ExtensionQueue(extensionManager)
     // SY <--
 
     private var searchJob: Job? = null
@@ -228,8 +230,11 @@ abstract class SearchViewModel(
     // SY -->
     private suspend fun searchSource(source: Source, query: String) {
         try {
-            val page = sourceQueue.ask {
-                source.getSearchManga(1, query, source.getFilterList())
+            // The extension's place comes first, so that waiting for it doesn't take one from the other extensions
+            val page = extensionQueue.withPlace(source.id) {
+                sourceQueue.ask {
+                    source.getSearchManga(1, query, source.getFilterList())
+                }
             }
 
             val titles = page.mangas

@@ -13,6 +13,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🆕 L'application a un nouvel identifiant et une nouvelle clé de signature. La version 1.13.2.3 s'installe à côté des versions 1.13.2.1 et 1.13.2.2 au lieu de les mettre à jour : transférez votre bibliothèque avec une sauvegarde, puis désinstallez l'ancienne application
 * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
 * 🔧 « Test sources » est plus rapide : 10 sources testées à la fois au lieu de 5
+* 🔧 « Test sources » et la recherche globale interrogent au plus 2 langues à la fois par extension, pour réduire le risque de blocage par le site
 * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
 * 🔧 L'application ne demande plus l'accès au stockage, et nécessite Android 10 ou plus récent
 * 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé

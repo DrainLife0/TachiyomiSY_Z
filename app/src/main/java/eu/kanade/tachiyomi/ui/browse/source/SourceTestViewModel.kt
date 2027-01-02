@@ -11,6 +11,8 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.domain.source.interactor.GetEnabledSources
 import eu.kanade.domain.source.interactor.SourceTestResult
 import eu.kanade.domain.source.interactor.TestSource
+import eu.kanade.tachiyomi.extension.ExtensionManager
+import eu.kanade.tachiyomi.source.ExtensionQueue
 import eu.kanade.tachiyomi.source.sourceDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,6 +38,7 @@ class SourceTestViewModel(
     private val getEnabledSources: GetEnabledSources,
     private val sourceManager: SourceManager,
     private val testSource: TestSource,
+    private val extensionManager: ExtensionManager,
 ) : ViewModel() {
 
     val state: StateFlow<State>
@@ -53,12 +56,16 @@ class SourceTestViewModel(
             val sources = getEnabledSources.subscribe().first().filterNot { it.isUsedLast || it.isLocal() }
             state.value = State(sources = sources, isRunning = true)
 
+            val extensionQueue = ExtensionQueue(extensionManager)
             val semaphore = Semaphore(CONCURRENT_TESTS)
             coroutineScope {
                 sources.forEach { source ->
                     launch {
-                        val result = semaphore.withPermit {
-                            testSource.await(sourceManager.getOrStub(source.id), sourceDispatcher)
+                        // The extension's place comes first, so that waiting for it doesn't take one from the others
+                        val result = extensionQueue.withPlace(source.id) {
+                            semaphore.withPermit {
+                                testSource.await(sourceManager.getOrStub(source.id), sourceDispatcher)
+                            }
                         }
                         state.update { it.copy(results = it.results + (source.id to result)) }
                     }

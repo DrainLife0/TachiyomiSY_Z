@@ -105,6 +105,35 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `two sources of an extension are searched at a time, without holding up the other extensions`() {
+        val searching = MutableStateFlow(emptyList<Long>())
+        val answer = CompletableDeferred<MangasPage>()
+        fun waitingSource(id: Long) = source(id, "en").also { source ->
+            coEvery { source.getSearchManga(any(), any(), any()) } coAnswers {
+                searching.update { it + id }
+                answer.await()
+            }
+        }
+        val sameExtension = List(12) { waitingSource(10L + it) }
+        val others = List(2) { waitingSource(30L + it) }
+        val viewModel = viewModel(
+            sources = sameExtension + others,
+            searchedExtensions = listOf(extension("languages", ContentWarning.SAFE, *sameExtension.toTypedArray())),
+        )
+
+        val searchedFirst = runBlocking {
+            withTimeout(5_000) { searching.first { it.size == 4 } }
+            delay(200)
+            searching.value
+        }
+        assertEquals(2, searchedFirst.count { it < 30L })
+        assertEquals(4, searchedFirst.size)
+
+        answer.complete(MangasPage(emptyList(), false))
+        viewModel.assertSearches(*(sameExtension + others).toTypedArray())
+    }
+
+    @Test
     fun `a language filter keeps the sources of the picked languages`() {
         val viewModel = viewModel()
 
@@ -317,13 +346,18 @@ class GlobalSearchViewModelTest {
         preferences: SourcePreferences = preferences(pinned, savedLanguages, savedExclusions),
         extensionFilter: String? = null,
         sources: List<Source> = listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local),
-        loadExtensions: () -> List<Extension.Loaded> = { extensions },
+        searchedExtensions: List<Extension.Loaded> = extensions,
+        loadExtensions: () -> List<Extension.Loaded> = { searchedExtensions },
     ): GlobalSearchViewModel {
         val sourceManager = mockk<SourceManager> {
             coEvery { getVisibleSources() } returns sources
         }
         val extensionManager = mockk<ExtensionManager> {
             coEvery { getLoadedExtensions() } answers { loadExtensions() }
+            coEvery { getExtensionPackage(any()) } answers {
+                val sourceId = firstArg<Long>()
+                searchedExtensions.find { extension -> extension.sources.any { it.id == sourceId } }?.pkgName
+            }
         }
         return GlobalSearchViewModel(
             initialQuery = "query",

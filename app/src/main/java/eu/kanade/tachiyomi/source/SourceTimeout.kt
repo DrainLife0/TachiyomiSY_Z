@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.source
 
+import eu.kanade.tachiyomi.extension.ExtensionManager
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -9,6 +10,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import tachiyomi.domain.source.service.requestFromSource
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -54,5 +56,24 @@ class SourceQueue(parallelSources: Int = PARALLEL_SOURCES) {
 
     companion object {
         const val PARALLEL_SOURCES = 5
+    }
+}
+
+/**
+ * Asks a couple of sources per extension at a time. The languages of an extension are separate sources that often share
+ * a site, which could block too many requests at once.
+ */
+class ExtensionQueue(private val extensionManager: ExtensionManager) {
+    private val placesByExtension = ConcurrentHashMap<String, Semaphore>()
+
+    suspend fun <T> withPlace(sourceId: Long, request: suspend () -> T): T {
+        // Built-in sources have no extension
+        val extensionPackage = extensionManager.getExtensionPackage(sourceId) ?: return request()
+        val places = placesByExtension.getOrPut(extensionPackage) { Semaphore(PARALLEL_SOURCES) }
+        return places.withPermit { request() }
+    }
+
+    private companion object {
+        const val PARALLEL_SOURCES = 2
     }
 }
