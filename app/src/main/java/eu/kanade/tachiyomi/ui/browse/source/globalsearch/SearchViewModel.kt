@@ -10,6 +10,7 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.SourceQueue
+import eu.kanade.tachiyomi.source.SourceTimeoutException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -374,6 +375,10 @@ sealed interface SearchItemResult {
     }
 
     fun isVisible(onlyShowHasResults: Boolean): Boolean {
-        return !onlyShowHasResults || (this is Success && !this.isEmpty)
+        return !onlyShowHasResults || (this is Success && !this.isEmpty) /* SY --> */ || canBeRetried /* SY <-- */
     }
+
+    // SY -->
+    private val canBeRetried get() = this is Error && throwable is SourceTimeoutException
+    // SY <--
 }

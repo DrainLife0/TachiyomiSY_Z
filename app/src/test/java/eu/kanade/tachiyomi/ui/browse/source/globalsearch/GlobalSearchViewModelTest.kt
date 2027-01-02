@@ -36,6 +36,7 @@ import tachiyomi.core.common.preference.InMemoryPreferenceStore.InMemoryPreferen
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicReference
 
@@ -275,6 +276,22 @@ class GlobalSearchViewModelTest {
 
         assertFalse(state.isEmptySearch)
         assertTrue(state.copy(onlyShowHasResults = true).isEmptySearch)
+    }
+
+    @Test
+    fun `sources that can be retried stay listed when showing those with results`() {
+        val state = SearchViewModel.State(
+            onlyShowHasResults = true,
+            items = mapOf(
+                frenchSafe to SearchItemResult.Error(SourceTimeoutException()),
+                frenchNsfw to SearchItemResult.Error(IOException("HTTP error 503")),
+                englishMixed to SearchItemResult.Success(emptyList()),
+            ),
+            itemsQuery = "query",
+        )
+
+        assertEquals(setOf(frenchSafe), state.filteredItems.keys)
+        assertFalse(state.isEmptySearch)
     }
 
     private fun GlobalSearchViewModel.assertSearches(vararg expected: Source) {
