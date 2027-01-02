@@ -2,6 +2,7 @@
 package eu.kanade.tachiyomi.ui.base.delegate
 
 import android.app.Activity
+import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.tachiyomi.R
 import mihon.app.di.appGraph
@@ -10,13 +11,12 @@ interface ThemingDelegate {
     fun applyAppTheme(activity: Activity)
 
     companion object {
-        fun getThemeResIds(
-            appTheme: AppTheme,
-            isAmoled: Boolean,
+        fun getThemeResIds(/* SY --> */ uiPreferences: UiPreferences /* SY <-- */): List<Int> {
             // SY -->
-            isTotalBlack: Boolean,
+            val appTheme = uiPreferences.appTheme.get()
+            val isAmoled = uiPreferences.themeDarkAmoled.get()
+            val isTotalBlack = uiPreferences.themeDarkTotalBlack.get()
             // SY <--
-        ): List<Int> {
             return buildList(/* SY --> */ 3 /* SY <-- */) {
                 add(themeResources.getOrDefault(appTheme, R.style.Theme_Tachiyomi))
                 if (isAmoled) add(R.style.ThemeOverlay_Tachiyomi_Amoled)
@@ -31,13 +31,7 @@ interface ThemingDelegate {
 class ThemingDelegateImpl : ThemingDelegate {
     override fun applyAppTheme(activity: Activity) {
         val uiPreferences = activity.appGraph.uiPreferences
-        ThemingDelegate.getThemeResIds(
-            uiPreferences.appTheme.get(),
-            uiPreferences.themeDarkAmoled.get(),
-            // SY -->
-            uiPreferences.themeDarkTotalBlack.get(),
-            // SY <--
-        )
+        ThemingDelegate.getThemeResIds(/* SY --> */ uiPreferences /* SY <-- */)
             .forEach(activity::setTheme)
     }
 }
