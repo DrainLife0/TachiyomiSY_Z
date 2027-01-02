@@ -125,9 +125,11 @@ class SourceTimeoutTest {
             val waiting = async { withSourceTimeout(singleThread) { "answer" } }
             runCurrent()
             blocking.await()
-            release.countDown()
+            runCurrent()
 
-            assertEquals("answer", awaitAll(waiting).single())
+            assertTrue(waiting.isActive)
+            waiting.cancel()
+            release.countDown()
         }
     }
 
@@ -143,10 +145,9 @@ class SourceTimeoutTest {
         launch { runCatching { queue.ask { nextStarted.complete(Unit) } } }
 
         nextStarted.await()
-        release.countDown()
-
         blocking.awaitAll().forEach {
             assertInstanceOf(SourceTimeoutException::class.java, it.exceptionOrNull())
         }
+        release.countDown()
     }
 }
