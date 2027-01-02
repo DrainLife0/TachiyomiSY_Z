@@ -37,6 +37,7 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * SY-specific file
@@ -180,6 +181,28 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `a filter changed before a new search shows its sources doesn't keep the old results`() {
+        val loading = AtomicReference<CountDownLatch?>(null)
+        val viewModel = viewModel(
+            savedExclusions = setOf(ContentWarning.NSFW),
+            loadExtensions = {
+                loading.get()?.await()
+                extensions
+            },
+        )
+        viewModel.assertSearches(frenchSafe, englishMixed, local)
+        val newQueryHeldUp = CountDownLatch(1).also(loading::set)
+
+        viewModel.updateSearchQuery("new query")
+        viewModel.search()
+        viewModel.setExcludedContentWarnings(emptySet())
+        viewModel.assertSearches(frenchSafe, frenchNsfw, englishMixed, ehentai, local)
+        newQueryHeldUp.countDown()
+
+        coVerify(exactly = 1) { frenchSafe.getSearchManga(any(), "new query", any()) }
+    }
+
+    @Test
     fun `a replaced search does not overwrite the new one`() {
         val searchStarted = CountDownLatch(1)
         val extensionsLoaded = CountDownLatch(1)
@@ -238,7 +261,7 @@ class GlobalSearchViewModelTest {
             SearchViewModel.State(
                 onlyShowHasResults = true,
                 items = mapOf(frenchSafe to SearchItemResult.Loading),
-                hasSearched = true,
+                itemsQuery = "query",
             ).isEmptySearch,
         )
     }
@@ -247,7 +270,7 @@ class GlobalSearchViewModelTest {
     fun `a search whose sources found nothing is empty only when showing those with results`() {
         val state = SearchViewModel.State(
             items = mapOf(frenchSafe to SearchItemResult.Success(emptyList())),
-            hasSearched = true,
+            itemsQuery = "query",
         )
 
         assertFalse(state.isEmptySearch)

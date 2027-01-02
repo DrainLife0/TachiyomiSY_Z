@@ -67,12 +67,9 @@ abstract class SearchViewModel(
     protected val pinnedSources = sourcePreferences.pinnedSources.get()
 
     private var lastQuery: String? = null
-    private var lastSourceFilter: SourceFilter? = null
 
     // SY -->
-    private var lastCategoryFilter: Long? = null
-    private var lastLanguageFilter: Set<String>? = null
-    private var lastExcludedContentWarnings: Set<ContentWarning>? = null
+    private var lastFilters: SearchFilters? = null
     // SY <--
 
     protected var extensionFilter: String? = null
@@ -179,30 +176,17 @@ abstract class SearchViewModel(
 
     fun search() {
         val query = state.value.searchQuery
-        val sourceFilter = state.value.sourceFilter
         // SY -->
-        val categoryFilter = state.value.categoryFilter
-        val languageFilter = state.value.languageFilter
-        val excludedContentWarnings = state.value.excludedContentWarnings
+        val filters = state.value.filters
         // SY <--
 
         if (query.isNullOrBlank()) return
 
-        val sameQuery = this.lastQuery == query
-        // SY -->
-        val sameFilters = this.lastSourceFilter == sourceFilter &&
-            this.lastCategoryFilter == categoryFilter &&
-            this.lastLanguageFilter == languageFilter &&
-            this.lastExcludedContentWarnings == excludedContentWarnings
-        if (sameQuery && sameFilters) return
-        // SY <--
+        if (this.lastQuery == query && /* SY --> */ this.lastFilters == filters /* SY <-- */) return
 
         this.lastQuery = query
-        this.lastSourceFilter = sourceFilter
         // SY -->
-        this.lastCategoryFilter = categoryFilter
-        this.lastLanguageFilter = languageFilter
-        this.lastExcludedContentWarnings = excludedContentWarnings
+        this.lastFilters = filters
         // SY <--
 
         searchJob?.cancel()
@@ -216,18 +200,14 @@ abstract class SearchViewModel(
             val sources = getSelectedSources()
 
             // Reuse previous results if possible
-            if (sameQuery) {
-                val existingResults = state.value.items
-                updateItems(
-                    sources
-                        .associateWith { existingResults[it] ?: SearchItemResult.Loading },
-                )
-            } else {
-                updateItems(
-                    sources
-                        .associateWith { SearchItemResult.Loading },
-                )
-            }
+            // SY -->
+            val previousState = state.value
+            val existingResults = if (previousState.itemsQuery == query) previousState.items else emptyMap()
+            updateItems(
+                query,
+                sources.associateWith { existingResults[it] ?: SearchItemResult.Loading },
+            )
+            // SY <--
 
             sources.map { source ->
                 async {
@@ -272,7 +252,12 @@ abstract class SearchViewModel(
     }
     // SY <--
 
-    private /* SY --> */suspend /* SY <-- */ fun updateItems(items: Map<Source, SearchItemResult>) {
+    private /* SY --> */suspend /* SY <-- */ fun updateItems(
+        // SY -->
+        query: String,
+        // SY <--
+        items: Map<Source, SearchItemResult>,
+    ) {
         // SY -->
         val job = currentCoroutineContext().job
         // SY <--
@@ -284,7 +269,7 @@ abstract class SearchViewModel(
             it.copy(
                 items = items.sorted(),
                 // SY -->
-                hasSearched = true,
+                itemsQuery = query,
                 // SY <--
             )
         }
@@ -338,8 +323,8 @@ abstract class SearchViewModel(
         /** Languages to search in, empty for all of them. */
         val languageFilter: Set<String> = emptySet(),
         val excludedContentWarnings: Set<ContentWarning> = emptySet(),
-        /** Tells a search that matched no source apart from one that hasn't started. */
-        val hasSearched: Boolean = false,
+        /** The query [items] were searched for, null before the first search. */
+        val itemsQuery: String? = null,
         // SY <--
     ) {
         val progress: Int = items.count { it.value !is SearchItemResult.Loading }
@@ -347,7 +332,8 @@ abstract class SearchViewModel(
         val filteredItems = items.filter { (_, result) -> result.isVisible(onlyShowHasResults) }
 
         // SY -->
-        val isEmptySearch = hasSearched && progress == total && filteredItems.isEmpty()
+        val filters = SearchFilters(sourceFilter, categoryFilter, languageFilter, excludedContentWarnings)
+        val isEmptySearch = itemsQuery != null && progress == total && filteredItems.isEmpty()
         // SY <--
     }
 
@@ -358,6 +344,14 @@ abstract class SearchViewModel(
 
 // SY -->
 private const val PARALLEL_SEARCHES = 10
+
+/** What picks the sources to search. */
+data class SearchFilters(
+    val sourceFilter: SourceFilter,
+    val categoryId: Long?,
+    val languages: Set<String>,
+    val excludedContentWarnings: Set<ContentWarning>,
+)
 // SY <--
 
 enum class SourceFilter {
