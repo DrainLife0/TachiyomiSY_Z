@@ -4,6 +4,8 @@ package mihon.feature.migration.list.search
 import com.aallam.similarity.NormalizedLevenshtein
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.supervisorScope
 import java.util.Locale
 
@@ -39,6 +41,9 @@ abstract class BaseSmartSearchEngine<T>(
         queries: List<String>,
         calculateDistance: (T) -> Double,
     ): T? {
+        // SY -->
+        var failure: Exception? = null
+        // SY <--
         val eligibleManga = supervisorScope {
             queries.map { query ->
                 async(Dispatchers.IO) {
@@ -61,9 +66,24 @@ abstract class BaseSmartSearchEngine<T>(
                         .filter { it.distance >= eligibleThreshold }
                 }
             }
-                .flatMap { it.await() }
+                // SY -->
+                .flatMapIndexed { index, search ->
+                    try {
+                        search.await()
+                    } catch (e: Exception) {
+                        currentCoroutineContext().ensureActive()
+                        // The first query has the full title, the others only look for more
+                        if (index == 0) throw e
+                        failure = e
+                        emptyList()
+                    }
+                }
+            // SY <--
         }
 
+        // SY -->
+        if (eligibleManga.isEmpty()) failure?.let { throw it }
+        // SY <--
         return eligibleManga.maxByOrNull { it.distance }?.entry
     }
 
