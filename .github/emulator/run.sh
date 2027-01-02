@@ -65,7 +65,7 @@ wait_text() {
 no_text() { dump && ! python3 "$here/ui.py" center "$out/ui.xml" "$1" > /dev/null; }
 tap_text() {
     local position
-    position=$(wait_text "$@")
+    position=$(wait_text "$@") || return 1
     # shellcheck disable=SC2086
     adb shell input tap $position
 }

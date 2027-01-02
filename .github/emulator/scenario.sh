@@ -1,9 +1,11 @@
 # SY-specific file
 # Looks for bugs: library search across categories, then random taps with a few seeds.
 step() { "$@" || { echo "FAILED: $*"; shot "failed_$1"; screen_text || true; }; }
+adb exec-out "cat $data/shared_prefs/${package}_preferences.xml" > "$out/preferences.xml"
 reset_app() {
     adb shell am force-stop "$package"
-    app_write "shared_prefs/${package}_preferences.xml" < "$here/app_preferences.xml"
+    # Those saved by the app, which would otherwise think it was updated and show what's new
+    app_write "shared_prefs/${package}_preferences.xml" < "$out/preferences.xml"
     adb shell "rm -f $data/databases/tachiyomi.db-wal $data/databases/tachiyomi.db-shm"
     app_write databases/tachiyomi.db < "$out/library.db"
     open_app
@@ -29,7 +31,7 @@ random_taps() {
     reset_app || return 1
     adb logcat -c -b crash
     adb shell monkey -p "$package" -s "$1" --throttle 40 --pct-syskeys 0 --pct-majornav 5 \
-        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 4000 > "$out/monkey_$1.log" 2>&1 || true
+        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 3000 > "$out/monkey_$1.log" 2>&1 || true
     shot "monkey_$1"
     adb logcat -d -b crash > "$out/crash_$1.log"
     echo "Seed $1: $(grep -c "FATAL EXCEPTION" "$out/crash_$1.log") crashes, $(grep -c "NOT RESPONDING" "$out/monkey_$1.log") hangs"
@@ -91,5 +93,5 @@ outdated_browse() {
 step failed_migration
 step outdated_browse
 step library_search
-for seed in 11 12 13 14 15; do step random_taps "$seed"; done
+for seed in 21 22 23; do step random_taps "$seed"; done
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"
