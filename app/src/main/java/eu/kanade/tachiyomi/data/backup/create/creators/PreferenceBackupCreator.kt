@@ -64,6 +64,8 @@ class PreferenceBackupCreator(
         if (include) {
             this
         } else {
-            this.filter { !Preference.isPrivate(it.key) /* SY --> */ && it.key != SyncPreferences.API_KEY /* SY <-- */ }
+            this.filter {
+                !Preference.isPrivate(it.key) /* SY --> */ && it.key != SyncPreferences.API_KEY /* SY <-- */
+            }
         }
 }

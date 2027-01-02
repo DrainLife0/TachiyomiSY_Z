@@ -139,6 +139,7 @@ class LibraryPreferences(
     val defaultCategory: Preference<Int> = preferenceStore.getInt(DEFAULT_CATEGORY_PREF_KEY, -1)
 
     // SY -->
+
     /** Id of the category the library starts on, or -1 for the last one used. */
     val openingCategory: Preference<Int> = preferenceStore.getInt(OPENING_CATEGORY_PREF_KEY, -1)
     // SY <--
@@ -275,6 +276,7 @@ class LibraryPreferences(
 
         // SY -->
         const val OPENING_CATEGORY_PREF_KEY = "opening_category"
+
         // SY <--
         private const val LIBRARY_UPDATE_CATEGORIES_PREF_KEY = "library_update_categories"
         private const val LIBRARY_UPDATE_CATEGORIES_EXCLUDE_PREF_KEY = "library_update_categories_exclude"

@@ -172,6 +172,7 @@ class LibraryViewModel(
     private val activeCategoryIndex = MutableStateFlow(libraryPreferences.lastUsedCategory.get())
 
     // SY -->
+
     /** Takes over from [activeCategoryIndex] until the library first shows a category. */
     private val openingCategoryId = MutableStateFlow<Int?>(libraryPreferences.openingCategory.get())
     // SY <--

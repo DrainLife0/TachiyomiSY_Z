@@ -225,7 +225,7 @@ class UpdatesViewModel(
         queuedDownloadStates.pausedWhileUnsubscribed(),
         dialog,
         hasActiveFilters,
-    ) { /* SY --> */ (items, isGrouped, expandedGroups) /* SY <-- */, selectedIds, downloads, dialog, hasActiveFilters ->
+    ) { /* SY --> */ (items, isGrouped, expandedGroups)/* SY <-- */, selectedIds, downloads, dialog, hasActiveFilters ->
         State(
             isLoading = items == null,
             hasActiveFilters = hasActiveFilters,

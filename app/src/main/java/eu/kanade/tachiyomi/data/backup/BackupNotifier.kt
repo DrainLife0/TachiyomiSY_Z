@@ -73,6 +73,7 @@ class BackupNotifier(
     }
 
     // SY -->
+
     /** Stays a single notification, which alerts once however many backups fail. */
     fun showAutoBackupError(error: String?) {
         val reason = error ?: context.stringResource(SYMR.strings.auto_backup_no_folder)

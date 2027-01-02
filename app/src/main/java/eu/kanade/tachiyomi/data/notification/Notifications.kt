@@ -66,6 +66,7 @@ object Notifications {
 
     // SY -->
     const val ID_AUTO_BACKUP_ERROR = -505
+
     // SY <--
     const val ID_RESTORE_COMPLETE = -504
 
