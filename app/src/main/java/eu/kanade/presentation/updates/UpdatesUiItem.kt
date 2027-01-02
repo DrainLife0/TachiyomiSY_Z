@@ -36,6 +36,7 @@ import eu.kanade.presentation.manga.components.DotSeparatorText
 import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.model.Download
+import eu.kanade.tachiyomi.ui.updates.UpdatesGroupKey
 import eu.kanade.tachiyomi.ui.updates.UpdatesItem
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.roundedfilled.Bookmark
@@ -82,6 +83,10 @@ internal fun LazyListScope.updatesUiItems(
     preserveReadingPosition: Boolean,
     // SY <--
     onUpdateSelected: (UpdatesItem, Boolean, Boolean) -> Unit,
+    // SY -->
+    onGroupSelected: (List<UpdatesItem>, Boolean) -> Unit,
+    onGroupExpanded: (UpdatesGroupKey) -> Unit,
+    // SY <--
     onClickCover: (UpdatesItem) -> Unit,
     onClickUpdate: (UpdatesItem) -> Unit,
     onDownloadChapter: (List<UpdatesItem>, ChapterDownloadAction) -> Unit,
@@ -92,12 +97,18 @@ internal fun LazyListScope.updatesUiItems(
             when (it) {
                 is UpdatesUiModel.Header -> "header"
                 is UpdatesUiModel.Item -> "item"
+                // SY -->
+                is UpdatesUiModel.Group -> "group"
+                // SY <--
             }
         },
         key = {
             when (it) {
                 is UpdatesUiModel.Header -> "updatesHeader-${it.hashCode()}"
                 is UpdatesUiModel.Item -> "updates-${it.item.update.mangaId}-${it.item.update.chapterId}"
+                // SY -->
+                is UpdatesUiModel.Group -> "updatesGroup-${it.key.mangaId}-${it.key.date}"
+                // SY <--
             }
         },
     ) { item ->
@@ -108,6 +119,22 @@ internal fun LazyListScope.updatesUiItems(
                     text = relativeDateText(item.date),
                 )
             }
+            // SY -->
+            is UpdatesUiModel.Group -> {
+                val isSelected = item.chapters.all { it.selected }
+                UpdatesGroupUiItem(
+                    modifier = Modifier.animateItem(),
+                    group = item,
+                    isSelected = isSelected,
+                    onClick = {
+                        if (selectionMode) onGroupSelected(item.chapters, !isSelected) else onGroupExpanded(item.key)
+                    },
+                    onLongClick = { onGroupSelected(item.chapters, !isSelected) },
+                    onClickExpand = { onGroupExpanded(item.key) },
+                    onClickCover = { onClickCover(item.chapters.first()) }.takeIf { !selectionMode },
+                )
+            }
+            // SY <--
             is UpdatesUiModel.Item -> {
                 val updatesItem = item.item
                 UpdatesUiItem(
@@ -143,6 +170,9 @@ internal fun LazyListScope.updatesUiItems(
                     }.takeIf { !selectionMode },
                     downloadStateProvider = updatesItem.downloadStateProvider,
                     downloadProgressProvider = updatesItem.downloadProgressProvider,
+                    // SY -->
+                    isInGroup = item.isInGroup,
+                    // SY <--
                 )
             }
         }
@@ -162,6 +192,9 @@ private fun UpdatesUiItem(
     downloadStateProvider: () -> Download.State,
     downloadProgressProvider: () -> Int,
     modifier: Modifier = Modifier,
+    // SY -->
+    isInGroup: Boolean = false,
+    // SY <--
 ) {
     val haptic = LocalHapticFeedback.current
     val textAlpha = if (update.read) DISABLED_ALPHA else 1f
@@ -176,30 +209,39 @@ private fun UpdatesUiItem(
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 },
             )
-            .height(56.dp)
+            .height(/* SY --> */ if (isInGroup) 44.dp else /* SY <-- */ 56.dp)
             .padding(horizontal = MaterialTheme.padding.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MangaCover.Square(
-            modifier = Modifier
-                .padding(vertical = 6.dp)
-                .fillMaxHeight(),
-            data = update.coverData,
-            onClick = onClickCover,
-        )
+        // SY -->
+        if (isInGroup) {
+            // As wide as the cover, which its group shows
+            Spacer(modifier = Modifier.width(UPDATES_COVER_SIZE))
+        } else {
+            // SY <--
+            MangaCover.Square(
+                modifier = Modifier
+                    .padding(vertical = 6.dp)
+                    .fillMaxHeight(),
+                data = update.coverData,
+                onClick = onClickCover,
+            )
+        }
 
         Column(
             modifier = Modifier
                 .padding(horizontal = MaterialTheme.padding.medium)
                 .weight(1f),
         ) {
-            Text(
-                text = update.mangaTitle,
-                maxLines = 1,
-                style = MaterialTheme.typography.bodyMedium,
-                color = LocalContentColor.current.copy(alpha = textAlpha),
-                overflow = TextOverflow.Ellipsis,
-            )
+            /* SY --> */ if (!isInGroup) /* SY <-- */ {
+                Text(
+                    text = update.mangaTitle,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = LocalContentColor.current.copy(alpha = textAlpha),
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 var textHeight by remember { mutableIntStateOf(0) }

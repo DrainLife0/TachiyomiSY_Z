@@ -24,7 +24,6 @@ import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
-import eu.kanade.tachiyomi.util.lang.toLocalDate
 import eu.kanade.tachiyomi.util.system.workManager
 import exh.source.EH_SOURCE_ID
 import exh.source.EXH_SOURCE_ID
@@ -44,6 +43,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.datetime.DateTimeUnit
@@ -106,6 +106,10 @@ class UpdatesViewModel(
     // First and last selected index in list
     private val selectedPositions: Array<Int> = arrayOf(-1, -1)
     private val selectedChapterIds = MutableStateFlow(emptySet<Long>())
+
+    // SY -->
+    private val expandedGroups = MutableStateFlow(emptySet<UpdatesGroupKey>())
+    // SY <--
 
     private val dialog = MutableStateFlow<Dialog?>(null)
 
@@ -200,13 +204,28 @@ class UpdatesViewModel(
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope + subscriberGate, SharingStarted.Eagerly, null)
 
-    val state: StateFlow<State> = combine(
+    // SY -->
+    private val arrangedUpdateItems = combine(
         updateItems,
+        updatesPreferences.groupByManga.changes(),
+        expandedGroups,
+    ) { items, isGrouped, expandedGroups ->
+        ArrangedItems(
+            // The selection of a range follows the order of the items, so it has to be the displayed one
+            items = if (isGrouped) items?.sortedByGroup() else items,
+            isGrouped = isGrouped,
+            expandedGroups = expandedGroups,
+        )
+    }
+    // SY <--
+
+    val state: StateFlow<State> = combine(
+        /* SY --> */ arrangedUpdateItems /* SY <-- */,
         selectedChapterIds,
         queuedDownloadStates.pausedWhileUnsubscribed(),
         dialog,
         hasActiveFilters,
-    ) { items, selectedIds, downloads, dialog, hasActiveFilters ->
+    ) { /* SY --> */ (items, isGrouped, expandedGroups) /* SY <-- */, selectedIds, downloads, dialog, hasActiveFilters ->
         State(
             isLoading = items == null,
             hasActiveFilters = hasActiveFilters,
@@ -222,6 +241,10 @@ class UpdatesViewModel(
                 )
             },
             dialog = dialog,
+            // SY -->
+            isGrouped = isGrouped,
+            expandedGroups = expandedGroups,
+            // SY <--
         )
     }
         .flowOn(Dispatchers.Default)
@@ -442,6 +465,21 @@ class UpdatesViewModel(
         selectedChapterIds.update { newSelection }
     }
 
+    // SY -->
+    fun toggleGroupExpansion(key: UpdatesGroupKey) {
+        expandedGroups.update { if (key in it) it - key else it + key }
+    }
+
+    fun toggleGroupSelection(group: List<UpdatesItem>, selected: Boolean) {
+        val groupIds = group.map { it.update.chapterId }.toSet()
+        val newSelection = selectedChapterIds.updateAndGet { if (selected) it + groupIds else it - groupIds }
+
+        val items = state.value.items
+        selectedPositions[0] = items.indexOfFirst { it.update.chapterId in newSelection }
+        selectedPositions[1] = items.indexOfLast { it.update.chapterId in newSelection }
+    }
+    // SY <--
+
     fun toggleAllSelection(selected: Boolean) {
         val ids = if (selected) state.value.items.map { it.update.chapterId }.toSet() else emptySet()
         selectedChapterIds.update { ids }
@@ -497,6 +535,14 @@ class UpdatesViewModel(
         dialog.update { Dialog.FilterSheet }
     }
 
+    // SY -->
+    private data class ArrangedItems(
+        val items: List<UpdatesItem>?,
+        val isGrouped: Boolean,
+        val expandedGroups: Set<UpdatesGroupKey>,
+    )
+    // SY <--
+
     @Immutable
     private data class ItemPreferences(
         val filterDownloaded: TriState,
@@ -514,16 +560,22 @@ class UpdatesViewModel(
         val hasActiveFilters: Boolean = false,
         val items: List<UpdatesItem> = listOf(),
         val dialog: Dialog? = null,
+        // SY -->
+        private val isGrouped: Boolean = false,
+        private val expandedGroups: Set<UpdatesGroupKey> = emptySet(),
+        // SY <--
     ) {
         val selected = items.filter { it.selected }
         val selectionMode = selected.isNotEmpty()
 
         fun getUiModel(): List<UpdatesUiModel> {
             return items
-                .map { UpdatesUiModel.Item(it) }
+                // SY -->
+                .let { if (isGrouped) it.toGroupedUiModels(expandedGroups) else it.map(UpdatesUiModel::Item) }
                 .insertSeparators { before, after ->
-                    val beforeDate = before?.item?.update?.dateFetch?.toLocalDate()
-                    val afterDate = after?.item?.update?.dateFetch?.toLocalDate()
+                    val beforeDate = before?.date
+                    val afterDate = after?.date
+                    // SY <--
                     when {
                         beforeDate != afterDate && afterDate != null -> UpdatesUiModel.Header(afterDate)
                         // Return null to avoid adding a separator between two items.

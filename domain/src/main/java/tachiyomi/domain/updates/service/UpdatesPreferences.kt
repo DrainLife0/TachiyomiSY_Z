@@ -49,4 +49,8 @@ class UpdatesPreferences(
         "pref_filter_updates_excluded_categories",
         emptyList(),
     )
+
+    // SY -->
+    val groupByManga: Preference<Boolean> = preferenceStore.getBoolean("pref_updates_group_by_manga", true)
+    // SY <--
 }

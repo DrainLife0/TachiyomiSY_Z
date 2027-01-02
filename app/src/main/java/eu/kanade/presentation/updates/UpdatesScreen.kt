@@ -24,6 +24,7 @@ import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
 import eu.kanade.tachiyomi.data.download.model.Download
+import eu.kanade.tachiyomi.ui.updates.UpdatesGroupKey
 import eu.kanade.tachiyomi.ui.updates.UpdatesItem
 import eu.kanade.tachiyomi.ui.updates.UpdatesViewModel
 import kotlinx.coroutines.delay
@@ -63,6 +64,10 @@ fun UpdateScreen(
     onMultiMarkAsReadClicked: (List<UpdatesItem>, read: Boolean) -> Unit,
     onMultiDeleteClicked: (List<UpdatesItem>) -> Unit,
     onUpdateSelected: (UpdatesItem, Boolean, Boolean) -> Unit,
+    // SY -->
+    onGroupSelected: (List<UpdatesItem>, Boolean) -> Unit,
+    onGroupExpanded: (UpdatesGroupKey) -> Unit,
+    // SY <--
     onOpenChapter: (UpdatesItem) -> Unit,
     onFilterClicked: () -> Unit,
     hasActiveFilters: Boolean,
@@ -146,6 +151,10 @@ fun UpdateScreen(
                                 preserveReadingPosition = preserveReadingPosition,
                                 // SY <--
                                 onUpdateSelected = onUpdateSelected,
+                                // SY -->
+                                onGroupSelected = onGroupSelected,
+                                onGroupExpanded = onGroupExpanded,
+                                // SY <--
                                 onClickCover = onClickCover,
                                 onClickUpdate = onOpenChapter,
                                 onDownloadChapter = onDownloadChapter,
@@ -255,5 +264,13 @@ private fun UpdatesBottomBar(
 
 sealed interface UpdatesUiModel {
     data class Header(val date: LocalDate) : UpdatesUiModel
-    data class Item(val item: UpdatesItem) : UpdatesUiModel
+    data class Item(val item: UpdatesItem, /* SY --> */ val isInGroup: Boolean = false /* SY <-- */) : UpdatesUiModel
+
+    // SY -->
+    data class Group(
+        val key: UpdatesGroupKey,
+        val chapters: List<UpdatesItem>,
+        val isExpanded: Boolean,
+    ) : UpdatesUiModel
+    // SY <--
 }

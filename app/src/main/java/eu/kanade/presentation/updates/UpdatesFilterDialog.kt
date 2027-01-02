@@ -30,6 +30,7 @@ import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.preference.getAndSet
 import tachiyomi.domain.updates.service.UpdatesPreferences
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.SettingsItemsPaddings
 import tachiyomi.presentation.core.components.TriStateItem
 import tachiyomi.presentation.core.components.material.padding
@@ -100,23 +101,45 @@ private fun ColumnScope.FilterSheet(
 
     fun toggleScanlatorFilter() = viewModel.updatesPreferences.filterExcludedScanlators.getAndSet { !it }
 
+    SwitchItem(
+        label = stringResource(MR.strings.action_filter_excluded_scanlators),
+        checked = filterExcludedScanlators,
+        onToggle = { toggleScanlatorFilter() },
+    )
+
+    // SY -->
+    val groupByManga by viewModel.updatesPreferences.groupByManga.collectAsState()
+    SwitchItem(
+        label = stringResource(SYMR.strings.updates_group_by_manga),
+        checked = groupByManga,
+        onToggle = { viewModel.updatesPreferences.groupByManga.getAndSet { !it } },
+    )
+    // SY <--
+}
+
+@Composable
+private fun SwitchItem(
+    label: String,
+    checked: Boolean,
+    onToggle: () -> Unit,
+) {
     Row(
         modifier = Modifier
-            .clickable { toggleScanlatorFilter() }
+            .clickable(onClick = onToggle)
             .fillMaxWidth()
             .padding(horizontal = SettingsItemsPaddings.Horizontal),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            text = stringResource(MR.strings.action_filter_excluded_scanlators),
+            text = label,
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.bodyMedium,
         )
 
         Switch(
-            checked = filterExcludedScanlators,
-            onCheckedChange = { toggleScanlatorFilter() },
+            checked = checked,
+            onCheckedChange = { onToggle() },
         )
     }
 }

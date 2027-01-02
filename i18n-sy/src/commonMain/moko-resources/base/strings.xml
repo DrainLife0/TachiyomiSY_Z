@@ -248,6 +248,7 @@
     <string name="pref_opening_category">Opening category</string>
     <string name="pref_opening_category_summary">Shown in the library when the app starts. \"%1$s\" is for the entries you add.</string>
     <string name="pref_opening_category_last">Last opened category</string>
+    <string name="updates_group_by_manga">Group chapters by manga</string>
     <string name="login_not_requested">This login link wasn\'t opened from the app. Log in again from the settings.</string>
     <string name="google_drive_login_success">Logged in to Google Drive</string>
     <string name="google_drive_login_failed">Failed to log in to Google Drive: %s</string>
