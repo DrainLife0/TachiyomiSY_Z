@@ -77,6 +77,7 @@ fun MigrateSourceScreen(
                 sortingDirection = state.sortingDirection,
                 onToggleSortingDirection = onToggleSortingDirection,
                 // SY -->
+                sourceTest = state.sourceTest,
                 onClickAll = onClickAll,
                 // SY <--
             )
@@ -94,6 +95,7 @@ private fun MigrateSourceList(
     sortingDirection: SetMigrateSorting.Direction,
     onToggleSortingDirection: () -> Unit,
     // SY -->
+    sourceTest: MigrateSourceViewModel.SourceTest,
     onClickAll: (Source) -> Unit,
     // SY <--
 ) {
@@ -151,6 +153,7 @@ private fun MigrateSourceList(
                 onClickItem = { onClickItem(source) },
                 onLongClickItem = { onLongClickItem(source) },
                 // SY -->
+                sourceTest = sourceTest,
                 onClickAll = { onClickAll(source) },
                 // SY <--
             )
@@ -165,6 +168,7 @@ private fun MigrateSourceItem(
     onClickItem: () -> Unit,
     onLongClickItem: () -> Unit,
     // SY -->
+    sourceTest: MigrateSourceViewModel.SourceTest,
     onClickAll: () -> Unit,
     // SY <--
     modifier: Modifier = Modifier,
@@ -227,6 +231,11 @@ private fun MigrateSourceItem(
                         )
                     }
                 }
+                // SY -->
+                if (source.id in sourceTest.testedIds) {
+                    SourceTestStatus(result = sourceTest.results[source.id], isRunning = sourceTest.isRunning)
+                }
+                // SY <--
             }
         },
     )

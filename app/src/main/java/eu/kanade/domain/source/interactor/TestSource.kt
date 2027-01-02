@@ -60,6 +60,8 @@ class TestSource {
 }
 
 sealed interface SourceTestResult {
+    val hasFailed get() = this !is Working
+
     data class Working(val responseTime: Duration) : SourceTestResult
     data object NoResults : SourceTestResult
     data object TimedOut : SourceTestResult

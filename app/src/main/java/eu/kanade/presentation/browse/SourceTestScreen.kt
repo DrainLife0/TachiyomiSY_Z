@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import eu.kanade.domain.source.interactor.SourceTestResult
 import eu.kanade.presentation.browse.components.BaseSourceItem
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.tachiyomi.source.SOURCE_TIMEOUT
 import eu.kanade.tachiyomi.ui.browse.source.SourceTestViewModel
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import tachiyomi.domain.source.model.Source
@@ -131,21 +132,6 @@ private fun SourceTestItem(
     isRunning: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val status = when (result) {
-        is SourceTestResult.Working -> stringResource(
-            SYMR.strings.source_test_working,
-            result.responseTime.toString(DurationUnit.SECONDS, 1).removeSuffix("s"),
-        )
-        is SourceTestResult.Failed -> stringResource(SYMR.strings.source_test_failed, result.message)
-        SourceTestResult.Incompatible -> stringResource(SYMR.strings.source_incompatible)
-        SourceTestResult.InsecureConnection -> stringResource(SYMR.strings.exception_tls)
-        SourceTestResult.NoResults -> stringResource(SYMR.strings.source_test_no_results)
-        SourceTestResult.TimedOut -> stringResource(SYMR.strings.source_test_timed_out)
-        null if isRunning -> stringResource(SYMR.strings.source_test_waiting)
-        null -> null
-    }
-    val hasFailed = result != null && result !is SourceTestResult.Working
-
     BaseSourceItem(
         modifier = modifier,
         source = source,
@@ -162,20 +148,44 @@ private fun SourceTestItem(
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                if (status != null) {
-                    Text(
-                        text = status,
-                        color = if (hasFailed) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
+                SourceTestStatus(result = result, isRunning = isRunning)
             }
         },
+    )
+}
+
+/** Shows nothing for a source that wasn't tested. */
+@Composable
+fun SourceTestStatus(
+    result: SourceTestResult?,
+    isRunning: Boolean,
+) {
+    val status = when (result) {
+        is SourceTestResult.Working -> stringResource(
+            SYMR.strings.source_test_working,
+            result.responseTime.toString(DurationUnit.SECONDS, 1).removeSuffix("s"),
+        )
+        is SourceTestResult.Failed -> stringResource(SYMR.strings.source_test_failed, result.message)
+        SourceTestResult.Incompatible -> stringResource(SYMR.strings.source_incompatible)
+        SourceTestResult.InsecureConnection -> stringResource(SYMR.strings.exception_tls)
+        SourceTestResult.NoResults -> stringResource(SYMR.strings.source_test_no_results)
+        SourceTestResult.TimedOut -> stringResource(
+            SYMR.strings.source_test_timed_out,
+            SOURCE_TIMEOUT.inWholeSeconds,
+        )
+        null if isRunning -> stringResource(SYMR.strings.source_test_waiting)
+        null -> return
+    }
+
+    Text(
+        text = status,
+        color = if (result?.hasFailed == true) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.bodySmall,
     )
 }

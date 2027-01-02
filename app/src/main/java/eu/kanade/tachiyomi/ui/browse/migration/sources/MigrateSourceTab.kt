@@ -19,7 +19,11 @@ import mihon.core.navigation.MigrateMangaRoute
 import mihon.core.navigation.MigrationConfigRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.Help
+import mihon.icons.materialsymbols.rounded.Close
+import mihon.icons.sy.materialsymbols.SYMaterialSymbols
+import mihon.icons.sy.materialsymbols.rounded.Troubleshoot
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -36,6 +40,22 @@ fun migrateSourceTab(): TabContent {
     return TabContent(
         titleRes = MR.strings.label_migration,
         actions = listOf(
+            // SY -->
+            if (state.sourceTest.isRunning) {
+                AppBar.Action(
+                    title = stringResource(MR.strings.action_cancel),
+                    icon = MaterialSymbols.Rounded.Close,
+                    onClick = viewModel::cancelTest,
+                )
+            } else {
+                AppBar.Action(
+                    title = stringResource(SYMR.strings.source_test),
+                    icon = SYMaterialSymbols.Rounded.Troubleshoot,
+                    onClick = viewModel::startTest,
+                    enabled = !state.isEmpty,
+                )
+            },
+            // SY <--
             AppBar.Action(
                 title = stringResource(MR.strings.migration_help_guide),
                 icon = MaterialSymbols.AutoMirroredRounded.Help,
