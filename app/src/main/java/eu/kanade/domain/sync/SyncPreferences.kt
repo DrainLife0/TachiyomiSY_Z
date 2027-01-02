@@ -36,7 +36,7 @@ class SyncPreferences(
     private val preferenceStore: PreferenceStore,
 ) {
     val clientHost: Preference<String> = preferenceStore.getString("sync_client_host", "https://sync.tachiyomi.org")
-    val clientAPIKey: Preference<String> = preferenceStore.getString("sync_client_api_key", "")
+    val clientAPIKey: Preference<String> = preferenceStore.getString(API_KEY, "")
 
     /** Extra headers for a proxy in front of the server; app state so they never land in a backup or a sync. */
     val clientExtraHeadersEnabled: Preference<Boolean> = preferenceStore.getBoolean(
@@ -336,6 +336,11 @@ class SyncPreferences(
             .set(syncTriggerOptions.syncOnAppStart)
         preferenceStore.getBoolean("sync_on_app_resume", false)
             .set(syncTriggerOptions.syncOnAppResume)
+    }
+
+    companion object {
+        /** Kept under its original name, which backups from TachiyomiSY use, instead of a private key. */
+        const val API_KEY = "sync_client_api_key"
     }
 }
 

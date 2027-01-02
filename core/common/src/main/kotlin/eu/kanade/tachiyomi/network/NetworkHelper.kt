@@ -53,6 +53,11 @@ open /* SY <-- */ class NetworkHelper(
                 if (preferences.redactSensitiveHeaders.get()) {
                     redactHeader("Authorization")
                     redactHeader("Auth")
+                    // SY -->
+                    redactHeader("Cookie")
+                    redactHeader("Set-Cookie")
+                    redactHeader("X-API-Token")
+                    // SY <--
                 }
             }
             builder.addNetworkInterceptor(httpLoggingInterceptor)
