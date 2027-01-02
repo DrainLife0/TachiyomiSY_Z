@@ -18,6 +18,8 @@ import mihon.feature.migration.dialog.migrationFailureMessage
 import mihon.feature.migration.list.components.MigrationExitDialog
 import mihon.feature.migration.list.components.MigrationMangaDialog
 import mihon.feature.migration.list.components.MigrationProgressDialog
+import tachiyomi.core.common.i18n.pluralStringResource
+import tachiyomi.i18n.sy.SYMR
 
 @Composable
 fun MigrationListScreen(
@@ -32,12 +34,19 @@ fun MigrationListScreen(
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
 
+    // SY -->
+    val onFailure: (Throwable) -> Unit = { e -> context.toast(context.migrationFailureMessage(e), Toast.LENGTH_LONG) }
+    val onFailures: (Int) -> Unit = { count ->
+        context.toast(context.pluralStringResource(SYMR.plurals.migration_entries_failed, count, count), Toast.LENGTH_LONG)
+    }
+    // SY <--
+
     ResultEffect<MatchOverrideEvent> {
         viewModel.useMangaForMigration(
             current = it.current,
             target = it.target,
             // SY -->
-            onFailure = { e -> context.toast(context.migrationFailureMessage(e), Toast.LENGTH_LONG) },
+            onFailure = onFailure,
             // SY <--
         )
     }
@@ -58,8 +67,8 @@ fun MigrationListScreen(
             navigator.push(MigrateSearchRoute(migrationItem.manga.id))
         },
         onSkip = { viewModel.removeManga(it) },
-        onMigrate = { viewModel.migrateNow(mangaId = it, replace = true) },
-        onCopy = { viewModel.migrateNow(mangaId = it, replace = false) },
+        onMigrate = { viewModel.migrateNow(mangaId = it, replace = true, /* SY --> */ onFailure /* SY <-- */) },
+        onCopy = { viewModel.migrateNow(mangaId = it, replace = false, /* SY --> */ onFailure /* SY <-- */) },
         openMigrationDialog = viewModel::showMigrateDialog,
     )
 
@@ -72,9 +81,9 @@ fun MigrationListScreen(
                 skippedCount = dialog.skippedCount,
                 onMigrate = {
                     if (dialog.copy) {
-                        viewModel.copyMangas()
+                        viewModel.copyMangas(/* SY --> */ onFailures /* SY <-- */)
                     } else {
-                        viewModel.migrateMangas()
+                        viewModel.migrateMangas(/* SY --> */ onFailures /* SY <-- */)
                     }
                 },
             )
