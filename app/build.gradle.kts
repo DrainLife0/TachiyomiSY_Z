@@ -333,9 +333,6 @@ dependencies {
     implementation(sylibs.google.api.services.drive)
     implementation(sylibs.google.api.client.oauth)
 
-    // ZXing Android Embedded
-    implementation(sylibs.zxing.android.embedded)
-
     // FlexibleAdapter
     implementation(sylibs.flexibleAdapter)
 }

@@ -20,6 +20,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > **2 janvier 2027**
 >
 > * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
+> * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
 > * 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé
 > * 🔧 La recherche approfondie d'une migration garde le titre trouvé quand la source est trop lente pour répondre à toutes ses demandes
 > * 🔧 Une extension périmée ne peut plus fermer l'application quand on la parcourt

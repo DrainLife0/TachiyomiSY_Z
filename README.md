@@ -21,6 +21,7 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 > **2 January 2027**
 >
 > * 🆕 "Test sources" has its own icon in the Sources tab, no menu to open first
+> * 🔧 The app no longer asks for the camera: the key of a personal sync server is typed or pasted, without the scan button
 > * 🔧 An entry that couldn't be migrated stays in the migration list, with a message, instead of disappearing as if it had worked
 > * 🔧 A deep search in a migration keeps the match found when the source is too slow to answer all of its queries
 > * 🔧 An outdated extension can no longer close the app while you browse it
