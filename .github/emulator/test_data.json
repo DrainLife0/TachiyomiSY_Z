@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {"id": 9001, "name": "Test Library", "manga": [
+      {"title": "Test Manga A", "chapters": 50},
+      {"title": "Test Manga B", "chapters": 20},
+      {"title": "Test Manga C", "chapters": 5}
+    ]},
+    {"id": 9002, "name": "Test Complete", "manga": [
+      {"title": "Test Manga A", "chapters": 50},
+      {"title": "Test Manga B", "chapters": 20},
+      {"title": "Test Manga C", "chapters": 5}
+    ]},
+    {"id": 9003, "name": "Test Behind", "manga": [
+      {"title": "Test Manga A", "chapters": 30},
+      {"title": "Test Manga B", "chapters": 10}
+    ]},
+    {"id": 9004, "name": "Test No Chapters", "manga": [
+      {"title": "Test Manga A", "chapters": 0},
+      {"title": "Test Manga B", "chapters": 0}
+    ]},
+    {"id": 9005, "name": "Test Slow", "delay": {"search": 30000}, "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]},
+    {"id": 9006, "name": "Test Stuck", "block": {"search": 30000}, "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]},
+    {"id": 9007, "name": "Test Broken", "error": {"search": "Test error", "chapters": "Test error"}, "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]},
+    {"id": 9008, "name": "Test Empty", "manga": []},
+    {"id": 9011, "name": "Test Outdated", "outdated": "chapters", "manga": [
+      {"title": "Test Manga A", "chapters": 60},
+      {"title": "Test Manga B", "chapters": 60}
+    ]},
+    {"id": 9009, "name": "Test French", "lang": "fr", "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]},
+    {"id": 9010, "name": "Test Adult", "adult": true, "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]}
+  ],
+  "categories": ["Cat One", "Cat Two", "Cat Three"],
+  "library": [
+    {"source": 9001, "manga": 0, "read": 10, "category": 1},
+    {"source": 9001, "manga": 1, "read": 20, "category": 2},
+    {"source": 9001, "manga": 2, "read": 0, "category": 3}
+  ]
+}

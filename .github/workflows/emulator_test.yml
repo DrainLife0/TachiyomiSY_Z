@@ -1,0 +1,63 @@
+# SY-specific file
+name: Emulator test
+on:
+  push:
+    branches:
+      - 'claude/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Build and open app in emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v7
+
+      # Mostly a download, so it costs the build next to nothing.
+      - name: Download emulator in the background
+        run: |
+          sudo chmod 666 /dev/kvm
+          nohup .github/emulator/run.sh prepare > /tmp/prepare.log 2>&1 &
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: temurin
+
+      - name: Set up gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          # Only the default branch writes the cache unless told otherwise.
+          cache-read-only: false
+
+      - name: Build app
+        run: |
+          ./gradlew :app:assembleFoss
+          # Leaves the memory to the emulator.
+          ./gradlew --stop
+          # A throwaway key: the publication key never comes here.
+          keytool -genkeypair -keystore /tmp/test.jks -storepass android -alias test -keyalg RSA -dname CN=test
+          "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner" sign --ks /tmp/test.jks --ks-pass pass:android \
+            --out /tmp/app.apk app/build/outputs/apk/foss/app-x86_64-foss-unsigned.apk
+
+      - name: Run app in emulator
+        run: .github/emulator/run.sh /tmp/app.apk on results
+
+      - name: Print results
+        if: always()
+        run: |
+          cat results/timings.md >> "$GITHUB_STEP_SUMMARY"
+          rm -f results/library.db*
+          echo RESULTS-BEGIN
+          tar cz -C results . | base64 -w 4000
+          echo RESULTS-END
