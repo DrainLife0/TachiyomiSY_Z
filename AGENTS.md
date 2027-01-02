@@ -5,6 +5,23 @@ TachiyomiSY is a fork of [Mihon](https://github.com/mihonapp/mihon) — an Andro
 
 IMPORTANT: When applicable, prefer using android-studio-index MCP tools for code navigation and refactoring.
 
+## TachiyomiSY_Z
+
+This repo is TachiyomiSY_Z, DrainLife's own version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY). The rest
+of this file comes from TachiyomiSY; where it differs, this section wins.
+
+- Work on a branch. `master` only takes what DrainLife has tried in an APK or explicitly agreed to.
+- Pull requests are turned off here, so there is no link to give and the CI workflow never runs: run the checks
+  yourself.
+- Updates come from TachiyomiSY's numbered releases, by merging their tag. Keep this fork's features. Cherry-pick
+  only for a single fix taken from elsewhere.
+- This fork's code uses the same SY markers. To tell it from TachiyomiSY's, compare with the commit named in
+  `CHANGES.md`.
+- Before a change to the app reaches `master`, add a line to the list of changes in English and French, thank
+  the people whose work it takes, then stage everything and run `.github/scripts/update-changes.sh`.
+- The repo is public: no signing key and no personal data, logs and test results included. Call the maintainer
+  DrainLife, nothing else.
+
 ## Code
 
 - Android app in Kotlin and Jetpack Compose, split into Gradle modules (`app`, `domain`, `data`,
@@ -43,7 +60,6 @@ touches, edge cases included. Report what you ran, what you saw and what you cou
 - CI on a PR runs `./gradlew spotlessCheck assembleDebug`.
 - Unit tests: `./gradlew testDebugUnitTest` (all), or a single test:
   `./gradlew :app:testDebugUnitTest --tests "eu.kanade.tachiyomi.data.sync.SyncDeltaTest"`
-- `Test.ps1` at the repo root is a git-tag cleanup script, **not** a test runner.
 - Java toolchain is 17; CI builds on JDK 25.
 
 ## Commits

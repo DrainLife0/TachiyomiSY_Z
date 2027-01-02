@@ -1,7 +1,7 @@
 # Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 name: ⭐ Feature request
 description: Suggest a feature to improve TachiyomiSY_Z
-labels: [Feature request]
+labels: [enhancement]
 body:
 
   - type: textarea

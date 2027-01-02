@@ -10,8 +10,7 @@ Thanks for your interest in TachiyomiSY_Z! It's a personal, unofficial version o
 
 Suggestions are welcome, but it's a personal project: not all of them will be taken up.
 
-If you're interested in taking on [an open issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues), please comment on it so others are aware.
-You do not need to ask for permission nor an assignment.
+Pull requests are turned off in this repository. To offer some code, [open an issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues), or comment on an existing one, with a link to your branch.
 
 ## Prerequisites
 
@@ -62,7 +61,7 @@ When creating a fork, remember to:
 9. Go to API & Services -> Credentials
 10. Click Create credentials -> Oauth client ID
 11. Select Android, give it a name, and set `eu.kanade.google.oauth` as the package name
-12. To get the SHA-1 key, run `keytool -printcert -jarfile app-standard-universal-release.apk` on your apk, and copy the listed SHA-1
+12. To get the SHA-1 key, run `keytool -printcert -jarfile TachiyomiSY_Z.apk` on your apk, and copy the listed SHA-1
 13. Expand advanced settings, and enable Custom URL scheme
 14. After that just download the json, name it to `client_secrets.json` and put it in `app/src/main/assets/`
 
