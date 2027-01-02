@@ -37,6 +37,59 @@ random_taps() {
     return 0
 }
 
+# Test Manga A is found in Test Stored, whose chapters are already known but can't be loaded to migrate to it.
+failed_migration() {
+    reset_app || return 1
+    tap_text "Browse" || return 1
+    tap_text "Migrate" || return 1
+    wait_text "Last read" 3 || true
+    tap_text "Test Library" || return 1
+    tap_text "Test Manga A" || return 1
+    tap_text "Test Manga B" || return 1
+    sleep 2; adb shell input tap 870 2217
+    wait_text "Test Stored" || return 1
+    sleep 1; adb shell input tap 870 2217
+    sleep 3; adb shell input tap 540 2250
+    wait_text "Migration (2/2)" 60 || return 1
+    wait_text "Test Stored" || return 1
+    shot migration_list
+    # The menu of the first entry has no description
+    local y
+    for y in 640 740 540 840; do
+        adb shell input tap 1030 "$y"
+        sleep 1
+        no_text "Migrate now" || break
+    done
+    tap_text "Migrate now" 5 || return 1
+    sleep 1
+    shot migrate_now_failed
+    sleep 3
+    wait_text "Test Stored" 5 || return 1
+    tap_text "Migrate" || return 1
+    shot migrate_all_dialog
+    tap_text "Migrate" || return 1
+    sleep 1.5
+    shot migrate_all_failed
+    wait_text "Migration (1/1)" || return 1
+    wait_text "Test Stored" || return 1
+    no_text "Test Manga B" || return 1
+    screen_text
+}
+outdated_browse() {
+    reset_app || return 1
+    tap_text "Browse" || return 1
+    for _ in 1 2 3; do no_text "Test Removed" || break; scroll down; done
+    tap_text "Test Removed" || return 1
+    sleep 3
+    shot outdated_source
+    screen_text
+    tap_text "Browse" || return 1
+    wait_text "compatible" || return 1
+    shot outdated_browse
+}
+
+step failed_migration
+step outdated_browse
 step library_search
 for seed in 1 2 3 4 5 6; do step random_taps "$seed"; done
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"

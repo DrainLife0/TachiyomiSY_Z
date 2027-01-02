@@ -41,7 +41,7 @@ for entry in data["library"]:
         remote_cover=f"https://{source['id']}.test.invalid{manga_url}/cover.png",
         remote_update_strategy=0,
         remote_memo=b"{}",
-        user_favorite_at=FIRST_UPLOAD,
+        user_favorite_at=FIRST_UPLOAD if entry.get("favorite", True) else None,
         user_notes="",
         user_reader_flags=0,
         user_chapter_flags=0,

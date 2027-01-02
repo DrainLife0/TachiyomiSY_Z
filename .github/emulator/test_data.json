@@ -32,6 +32,13 @@
       {"title": "Test Manga A", "chapters": 60},
       {"title": "Test Manga B", "chapters": 60}
     ]},
+    {"id": 9012, "name": "Test Stored", "error": {"chapters": "Test error"}, "manga": [
+      {"title": "Test Manga A", "chapters": 50},
+      {"title": "Test Manga B", "chapters": 20}
+    ]},
+    {"id": 9013, "name": "Test Removed", "outdated": "popular", "manga": [
+      {"title": "Test Manga A", "chapters": 50}
+    ]},
     {"id": 9009, "name": "Test French", "lang": "fr", "manga": [
       {"title": "Test Manga A", "chapters": 50}
     ]},
@@ -43,6 +50,7 @@
   "library": [
     {"source": 9001, "manga": 0, "read": 10, "category": 1},
     {"source": 9001, "manga": 1, "read": 20, "category": 2},
-    {"source": 9001, "manga": 2, "read": 0, "category": 3}
+    {"source": 9001, "manga": 2, "read": 0, "category": 3},
+    {"source": 9012, "manga": 0, "read": 0, "favorite": false}
   ]
 }

@@ -18,8 +18,8 @@
         <string>eu.kanade.tachiyomi.extension.all.test:1:8f6d49c4367dff7ad3245d74f03349e43e18993e8a4d360694e3b5b875c5191a</string>
         <string>eu.kanade.tachiyomi.extension.all.test.adult:1:8f6d49c4367dff7ad3245d74f03349e43e18993e8a4d360694e3b5b875c5191a</string>
     </set>
-    <!-- Outdated, No Chapters, Behind, Complete -->
-    <string name="migration_sources">9011,9004,9003,9002</string>
+    <!-- Stored, Outdated, No Chapters, Behind, Complete -->
+    <string name="migration_sources">9012,9011,9004,9003,9002</string>
     <set name="__APP_STATE_global_search_languages">
         <string>en</string>
     </set>
