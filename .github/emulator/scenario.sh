@@ -18,7 +18,7 @@ library_search() {
     wait_text "Test Manga C" || return 1
     shot library_search
     no_text "Cat One" || return 1
-    back; back
+    back
     sleep 1
     shot library_after_search
     screen_text
@@ -29,7 +29,7 @@ random_taps() {
     reset_app || return 1
     adb logcat -c -b crash
     adb shell monkey -p "$package" -s "$1" --throttle 40 --pct-syskeys 0 --pct-majornav 5 \
-        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 1200 > "$out/monkey_$1.log" 2>&1 || true
+        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 4000 > "$out/monkey_$1.log" 2>&1 || true
     shot "monkey_$1"
     adb logcat -d -b crash > "$out/crash_$1.log"
     echo "Seed $1: $(grep -c "FATAL EXCEPTION" "$out/crash_$1.log") crashes, $(grep -c "NOT RESPONDING" "$out/monkey_$1.log") hangs"
@@ -91,5 +91,5 @@ outdated_browse() {
 step failed_migration
 step outdated_browse
 step library_search
-for seed in 1 2 3 4 5 6; do step random_taps "$seed"; done
+for seed in 11 12 13 14 15; do step random_taps "$seed"; done
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"
