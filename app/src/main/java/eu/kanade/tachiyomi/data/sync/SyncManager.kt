@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.tachiyomi.data.sync
 
 import android.content.Context
@@ -79,7 +80,10 @@ class SyncManager(
         ;
 
         companion object {
-            fun fromInt(value: Int) = entries.firstOrNull { it.value == value } ?: NONE
+            // Google Drive is hidden, as the app has no credentials for it: drop the subtraction to offer it again
+            val available = entries - GOOGLE_DRIVE
+
+            fun fromInt(value: Int) = available.firstOrNull { it.value == value } ?: NONE
         }
     }
 
