@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.tachiyomi.data.updater
 
 import dev.zacsweers.metro.Inject
@@ -34,5 +34,5 @@ class AppUpdateChecker(
 }
 
 // SY -->
-const val GITHUB_REPO = "DrainLife0/TachiyomiSY_Z"
+const val GITHUB_REPO = "DrainLife0/Ikkiyomi"
 // SY <--

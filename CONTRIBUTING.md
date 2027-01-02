@@ -1,16 +1,16 @@
-<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 Looking to report an issue/bug or make a feature request? Please refer to the [README file](/README.md#issues-feature-requests-and-contributing).
 
 ---
 
-Thanks for your interest in TachiyomiSY_Z! It's a personal, unofficial version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), whose guide this one is adapted from. Please don't contact the TachiyomiSY or Mihon teams about it.
+Thanks for your interest in Ikkiyomi! It's a personal, unofficial version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), whose guide this one is adapted from. Please don't contact the TachiyomiSY or Mihon teams about it.
 
 
 # Code contributions
 
 Suggestions are welcome, but it's a personal project: not all of them will be taken up.
 
-Pull requests are turned off in this repository. To offer some code, [open an issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues), or comment on an existing one, with a link to your branch.
+Pull requests are turned off in this repository. To offer some code, [open an issue](https://github.com/DrainLife0/Ikkiyomi/issues), or comment on an existing one, with a link to your branch.
 
 ## Prerequisites
 
@@ -26,7 +26,7 @@ Before you start, please note that the ability to use following technologies is 
 
 ## Getting help
 
-- [Open an issue](https://github.com/DrainLife0/TachiyomiSY_Z/issues) in this repository.
+- [Open an issue](https://github.com/DrainLife0/Ikkiyomi/issues) in this repository.
 
 # Translations
 
@@ -61,7 +61,7 @@ When creating a fork, remember to:
 9. Go to API & Services -> Credentials
 10. Click Create credentials -> Oauth client ID
 11. Select Android, give it a name, and set `eu.kanade.google.oauth` as the package name
-12. To get the SHA-1 key, run `keytool -printcert -jarfile TachiyomiSY_Z.apk` on your apk, and copy the listed SHA-1
+12. To get the SHA-1 key, run `keytool -printcert -jarfile Ikkiyomi.apk` on your apk, and copy the listed SHA-1
 13. Expand advanced settings, and enable Custom URL scheme
 14. After that just download the json, name it to `client_secrets.json` and put it in `app/src/main/assets/`
 

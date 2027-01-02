@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package mihon.core.navigation
 
 import androidx.navigation3.runtime.NavKey

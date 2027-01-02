@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.tachiyomi.util.system
 
 import android.content.ActivityNotFoundException

@@ -1,6 +1,6 @@
 # Files changed from TachiyomiSY
 
-TachiyomiSY_Z is a modified version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY). DrainLife changed the files below, compared
+Ikkiyomi is a modified version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY). DrainLife changed the files below, compared
 with TachiyomiSY at commit [`0f979d5`](https://github.com/jobobby04/TachiyomiSY/commit/0f979d59a5a105a146cda250ae055adf346bdee7) of 2026-12-18.
 
 [What's new](WHATS_NEW.md) tells what the changes do.

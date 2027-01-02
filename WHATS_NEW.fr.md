@@ -1,14 +1,15 @@
 <!-- SY-specific file -->
 [English](WHATS_NEW.md) · **Français** · [Page d'accueil](README.fr.md)
 
-# Nouveautés de TachiyomiSY_Z
+# Nouveautés de Ikkiyomi
 
-Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), jour par jour. Pour savoir ce que contient chaque version publiée, voir la [page des versions](https://github.com/DrainLife0/TachiyomiSY_Z/releases).
+Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), jour par jour. Pour savoir ce que contient chaque version publiée, voir la [page des versions](https://github.com/DrainLife0/Ikkiyomi/releases).
 
 <!-- Une ligne courte par fonction (🆕) ou correction (🔧), sous sa date, la plus récente en haut. Garder WHATS_NEW.md identique. -->
 
 ## 2 janvier 2027
 
+* 🆕 L'application a un nouveau nom, Ikkiyomi, et un nouveau logo
 * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
 * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
 * 🔧 L'application ne demande plus l'accès au stockage, et nécessite Android 10 ou plus récent
@@ -32,8 +33,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🆕 Écran « Test sources », pour voir quelles sources répondent
 * 🆕 Le flux charge cinq sources à la fois au lieu d'une
 * 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
-* 🆕 L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
-* 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
+* 🆕 Un identifiant à elle, pour installer l'application à côté de l'originale
 * 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
 * 🆕 Une recherche dans la bibliothèque masque les catégories sans résultat, et la fermer laisse sur celle que vous regardiez
 * 🆕 L'application s'ouvre plus vite, surtout avec une grande bibliothèque

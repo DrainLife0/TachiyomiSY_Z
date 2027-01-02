@@ -1,6 +1,6 @@
-# Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+# Modified by DrainLife for Ikkiyomi, see CHANGES.md
 name: 🐞 Issue report
-description: Report an issue in TachiyomiSY_Z
+description: Report an issue in Ikkiyomi
 labels: [Bug]
 body:
 
@@ -51,8 +51,8 @@ body:
   - type: input
     id: tachiyomisy-version
     attributes:
-      label: TachiyomiSY_Z version
-      description: You can find your TachiyomiSY_Z version in **More → About**.
+      label: Ikkiyomi version
+      description: You can find your Ikkiyomi version in **More → About**.
       placeholder: |
         Example: "1.13.2.1"
     validations:
@@ -92,7 +92,7 @@ body:
       options:
         - label: I have searched the existing issues and this is a new ticket, **NOT** a duplicate or related to another open or closed issue.
           required: true
-        - label: This issue happens in **TachiyomiSY_Z**, and I won't report it to the TachiyomiSY or Mihon teams, who don't support this version.
+        - label: This issue happens in **Ikkiyomi**, and I won't report it to the TachiyomiSY or Mihon teams, who don't support this version.
           required: true
-        - label: I understand that **TachiyomiSY_Z does not make or fix any extensions**.
+        - label: I understand that **Ikkiyomi does not make or fix any extensions**.
           required: true

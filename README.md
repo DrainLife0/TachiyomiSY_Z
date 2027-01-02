@@ -1,7 +1,9 @@
-<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 **English** · [Français](README.fr.md)
 
-# TachiyomiSY_Z
+<img src=".github/readme-images/app-icon.png" alt="" width="96">
+
+# Ikkiyomi
 
 A personal, unofficial version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), a free and open source manga reader for Android that is itself based on [Mihon](https://github.com/mihonapp/mihon).
 
@@ -14,7 +16,7 @@ The code of this version is written with the help of [Claude](https://claude.com
 
 > **🟢 Please note: less access to your phone, for better security**
 >
-> From version 1.13.2.2, TachiyomiSY_Z no longer asks for access to:
+> From version 1.13.2.2, Ikkiyomi no longer asks for access to:
 > * **the camera**. It was only used to scan the key of a sync server, which you now type or paste.
 > * **external storage**. The app only uses the folder you choose. Android 10 or higher is required.
 >
@@ -37,10 +39,10 @@ Everything else comes from TachiyomiSY: see [its list of features](https://githu
 
 ## Download
 
-**[Download the latest version](https://github.com/DrainLife0/TachiyomiSY_Z/releases/latest)**, for Android 10 or higher. On Android 8 and 9, stay on [1.13.2.1](https://github.com/DrainLife0/TachiyomiSY_Z/releases/tag/1.13.2.1): the app will offer the next versions, but they won't install.
+**[Download the latest version](https://github.com/DrainLife0/Ikkiyomi/releases/latest)**, for Android 10 or higher. On Android 8 and 9, stay on [1.13.2.1](https://github.com/DrainLife0/Ikkiyomi/releases/tag/1.13.2.1): the app will offer the next versions, but they won't install.
 
-* Most recent phones: `TachiyomiSY_Z-arm64-v8a.apk`
-* If you're not sure: `TachiyomiSY_Z.apk`, bigger but made for every device
+* Most recent phones: `Ikkiyomi-arm64-v8a.apk`
+* If you're not sure: `Ikkiyomi.apk`, bigger but made for every device
 
 It installs next to the original app, then offers its own updates. To bring your library over, create a backup in the app you use now and restore it in this one.
 
@@ -48,7 +50,7 @@ To get the original app, go to the [TachiyomiSY page](https://github.com/jobobby
 
 ## Issues, Feature Requests and Contributing
 
-To report a problem or suggest an idea for TachiyomiSY_Z, [open an issue here](https://github.com/DrainLife0/TachiyomiSY_Z/issues), in English or French. It's a personal project: I can't promise an answer or a fix. Extensions are not made here, so their problems can't be fixed here.
+To report a problem or suggest an idea for Ikkiyomi, [open an issue here](https://github.com/DrainLife0/Ikkiyomi/issues), in English or French. It's a personal project: I can't promise an answer or a fix. Extensions are not made here, so their problems can't be fixed here.
 
 See also the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
@@ -65,7 +67,7 @@ See also the [contributing guide](CONTRIBUTING.md) and the [code of conduct](COD
 
 ## License
 
-TachiyomiSY_Z is under the [Apache License 2.0](LICENSE), like the projects it comes from. [CHANGES.md](CHANGES.md) lists the files changed from TachiyomiSY.
+Ikkiyomi is under the [Apache License 2.0](LICENSE), like the projects it comes from. [CHANGES.md](CHANGES.md) lists the files changed from TachiyomiSY.
 
 Mihon's copyright notice:
 

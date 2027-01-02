@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package tachiyomi.data
 
 import app.cash.sqldelight.ExecutableQuery

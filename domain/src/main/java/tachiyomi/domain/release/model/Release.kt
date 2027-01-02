@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package tachiyomi.domain.release.model
 
 import android.os.Build
@@ -29,7 +29,7 @@ data class Release(
             else -> ""
         }
 
-        return assets.find { it.endsWith("/TachiyomiSY_Z$apkVariant.apk") } ?: assets[0]
+        return assets.find { it.endsWith("/Ikkiyomi$apkVariant.apk") } ?: assets[0]
     }
 
     /**

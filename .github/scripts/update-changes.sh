@@ -18,7 +18,7 @@ if ! base=$(git rev-parse --verify --quiet "$base^{commit}"); then
     exit 1
 fi
 
-notice="Modified by DrainLife for TachiyomiSY_Z, see $list"
+notice="Modified by DrainLife for Ikkiyomi, see $list"
 git diff --cached --name-only --no-renames --diff-filter=MT "$base" | while read -r file; do
     case $file in
         *.kt | *.kts) comment="// $notice" ;;
@@ -47,7 +47,7 @@ section() {
     cat <<HEADER
 # Files changed from TachiyomiSY
 
-TachiyomiSY_Z is a modified version of [TachiyomiSY]($upstream). DrainLife changed the files below, compared
+Ikkiyomi is a modified version of [TachiyomiSY]($upstream). DrainLife changed the files below, compared
 with TachiyomiSY at commit [\`${base:0:7}\`]($upstream/commit/$base) of $(git show -s --format=%cs "$base").
 
 [What's new](WHATS_NEW.md) tells what the changes do.

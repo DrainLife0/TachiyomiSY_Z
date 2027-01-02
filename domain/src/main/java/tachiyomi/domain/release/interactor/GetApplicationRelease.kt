@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package tachiyomi.domain.release.interactor
 
 import dev.zacsweers.metro.Inject
@@ -28,7 +28,7 @@ class GetApplicationRelease(
         val newVersion = versionTag.replace("[^\\d.]".toRegex(), "")
         val oldVersion = versionName.replace("[^\\d.]".toRegex(), "")
 
-        // Based on releases in "DrainLife0/TachiyomiSY_Z" repo
+        // Based on releases in "DrainLife0/Ikkiyomi" repo
         // tagged as something like "0.1.2.3"
         val newSemVer = newVersion.split(".").map { it.toInt() }
         val oldSemVer = oldVersion.split(".").map { it.toInt() }

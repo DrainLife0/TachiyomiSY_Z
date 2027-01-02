@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 <resources>
     <!-- SY -->
-    <string name="app_name" translatable="false">TachiyomiSY_Z</string>
+    <string name="app_name" translatable="false">Ikkiyomi</string>
     <!-- SY <-->
 
     <!-- Generic strings -->

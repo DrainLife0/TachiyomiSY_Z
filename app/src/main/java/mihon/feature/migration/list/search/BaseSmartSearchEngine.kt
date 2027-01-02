@@ -1,4 +1,4 @@
-// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package mihon.feature.migration.list.search
 
 import com.aallam.similarity.NormalizedLevenshtein

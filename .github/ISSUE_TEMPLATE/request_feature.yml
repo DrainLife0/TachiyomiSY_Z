@@ -1,6 +1,6 @@
-# Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
+# Modified by DrainLife for Ikkiyomi, see CHANGES.md
 name: ⭐ Feature request
-description: Suggest a feature to improve TachiyomiSY_Z
+description: Suggest a feature to improve Ikkiyomi
 labels: [enhancement]
 body:
 
@@ -8,7 +8,7 @@ body:
     id: feature-description
     attributes:
       label: Describe your suggested feature
-      description: How can TachiyomiSY_Z be improved?
+      description: How can Ikkiyomi be improved?
       placeholder: |
         Example:
           "It should work like this..."
@@ -29,5 +29,5 @@ body:
       options:
         - label: I have searched the existing issues and this is a new ticket, **NOT** a duplicate or related to another open or closed issue.
           required: true
-        - label: This request is for **TachiyomiSY_Z**, and I won't send it to the TachiyomiSY or Mihon teams, who don't support this version.
+        - label: This request is for **Ikkiyomi**, and I won't send it to the TachiyomiSY or Mihon teams, who don't support this version.
           required: true

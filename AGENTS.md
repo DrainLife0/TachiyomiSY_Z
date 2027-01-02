@@ -1,13 +1,13 @@
-<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 # Mihon
 
 TachiyomiSY is a fork of [Mihon](https://github.com/mihonapp/mihon) — an Android manga reader (Kotlin, Jetpack Compose, Gradle Kotlin DSL). All development happens on `master`. New Mihon commits are brought in by **cherry-picking** from the `mihon` remote (upstream), not by merging.
 
 IMPORTANT: When applicable, prefer using android-studio-index MCP tools for code navigation and refactoring.
 
-## TachiyomiSY_Z
+## Ikkiyomi
 
-This repo is TachiyomiSY_Z, DrainLife's own version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY). The rest
+This repo is Ikkiyomi, DrainLife's own version of [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY). The rest
 of this file comes from TachiyomiSY; where it differs, this section wins.
 
 - Work on a branch. `master` only takes what DrainLife has tried in an APK or explicitly agreed to.

@@ -1,14 +1,15 @@
 <!-- SY-specific file -->
 **English** · [Français](WHATS_NEW.fr.md) · [Home page](README.md)
 
-# What's new in TachiyomiSY_Z
+# What's new in Ikkiyomi
 
-What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), day by day. To see what each published version contains, go to the [releases](https://github.com/DrainLife0/TachiyomiSY_Z/releases).
+What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), day by day. To see what each published version contains, go to the [releases](https://github.com/DrainLife0/Ikkiyomi/releases).
 
 <!-- One short line per feature (🆕) or fix (🔧), under its date, newest date first. Keep WHATS_NEW.fr.md in step. -->
 
 ## 2 January 2027
 
+* 🆕 The app has a new name, Ikkiyomi, and a new logo
 * 🆕 "Test sources" has its own icon in the Sources tab, no menu to open first
 * 🔧 The app no longer asks for the camera: the key of a personal sync server is typed or pasted, without the scan button
 * 🔧 The app no longer asks for the storage permission, and needs Android 10 or higher
@@ -32,8 +33,7 @@ What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https:
 * 🆕 "Test sources" screen, to see which sources answer
 * 🆕 The feed loads five sources at a time instead of one
 * 🆕 Bulk migration prefers a source that has reached your current chapter, and shows which sources failed
-* 🆕 The app is named TachiyomiSY_Z, to tell it apart from the original
-* 🆕 A green plus on the app icon, and an ID of its own to install it next to the original
+* 🆕 An ID of its own, to install the app next to the original
 * 🆕 The app looks for updates of this version, never of the original
 * 🆕 Searching the library hides the categories without results, and closing the search stays on the one you were looking at
 * 🆕 The app opens faster, above all with a large library
