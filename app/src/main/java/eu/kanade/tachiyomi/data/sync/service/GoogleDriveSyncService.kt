@@ -36,6 +36,7 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
+import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.PipedInputStream
 import java.io.PipedOutputStream
@@ -245,6 +246,16 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
         initGoogleDriveService()
     }
 
+    private fun loadClientSecrets(): GoogleClientSecrets {
+        val file = try {
+            context.assets.open("client_secrets.json")
+        } catch (e: FileNotFoundException) {
+            // Kept out of the repository, so some builds don't have it
+            throw IOException(context.stringResource(SYMR.strings.google_drive_unavailable), e)
+        }
+        return file.reader().use { GoogleClientSecrets.load(JacksonFactory.getDefaultInstance(), it) }
+    }
+
     /**
      * Initializes the Google Drive service by obtaining the access token and refresh token from the SyncPreferences
      * and setting up the service using the obtained tokens.
@@ -285,10 +296,7 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
      */
     private fun generateAuthorizationUrl(): String {
         val jsonFactory: JsonFactory = JacksonFactory.getDefaultInstance()
-        val secrets = GoogleClientSecrets.load(
-            jsonFactory,
-            context.assets.open("client_secrets.json").reader(),
-        )
+        val secrets = loadClientSecrets()
 
         val flow = GoogleAuthorizationCodeFlow.Builder(
             NetHttpTransport(),
@@ -306,10 +314,7 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
         val refreshToken = syncPreferences.googleDriveRefreshToken.get()
 
         val jsonFactory: JsonFactory = JacksonFactory.getDefaultInstance()
-        val secrets = GoogleClientSecrets.load(
-            jsonFactory,
-            context.assets.open("client_secrets.json").reader(),
-        )
+        val secrets = loadClientSecrets()
 
         val credential = GoogleCredential.Builder()
             .setJsonFactory(jsonFactory)
@@ -357,10 +362,7 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
      */
     private fun setupGoogleDriveService(accessToken: String, refreshToken: String) {
         val jsonFactory: JsonFactory = JacksonFactory.getDefaultInstance()
-        val secrets = GoogleClientSecrets.load(
-            jsonFactory,
-            context.assets.open("client_secrets.json").reader(),
-        )
+        val secrets = loadClientSecrets()
 
         val credential = GoogleCredential.Builder()
             .setJsonFactory(jsonFactory)
@@ -396,10 +398,7 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
         onFailure: (String) -> Unit,
     ) {
         val jsonFactory: JsonFactory = JacksonFactory.getDefaultInstance()
-        val secrets = GoogleClientSecrets.load(
-            jsonFactory,
-            context.assets.open("client_secrets.json").reader(),
-        )
+        val secrets = loadClientSecrets()
 
         val tokenResponse: GoogleTokenResponse = GoogleAuthorizationCodeTokenRequest(
             NetHttpTransport(),

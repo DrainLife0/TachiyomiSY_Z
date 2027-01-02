@@ -15,6 +15,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé
 * 🔧 La recherche approfondie d'une migration garde le titre trouvé quand la source est trop lente pour répondre à toutes ses demandes
 * 🔧 Une extension périmée ne peut plus fermer l'application quand on la parcourt
+* 🔧 La connexion à Google Drive affiche un message au lieu de fermer l'application : cette version ne peut pas s'y connecter
 * 🔧 Une source qui abandonne sa propre demande affiche une erreur au lieu de charger sans fin, et n'arrête plus toute une migration
 * 🔧 Une extension périmée ne peut plus fermer l'application pendant le chargement de ses chapitres, par exemple en migration
 * 🔧 « A des résultats » continue d'afficher les sources trop lentes, pour pouvoir réessayer
