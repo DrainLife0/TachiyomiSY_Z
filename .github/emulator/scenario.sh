@@ -33,6 +33,8 @@ google_drive() {
     no_text "Google Drive" || return 1
     tap_text "SyncYomi" || return 1
     sleep 1
+    scroll down
+    sleep 1
     wait_text "API key" || return 1
     shot sync_syncyomi
 }
