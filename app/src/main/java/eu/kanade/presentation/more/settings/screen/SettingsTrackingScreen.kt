@@ -1,6 +1,7 @@
 package eu.kanade.presentation.more.settings.screen
 
 import android.content.Context
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,6 +52,7 @@ import eu.kanade.tachiyomi.data.track.hikka.HikkaApi
 import eu.kanade.tachiyomi.data.track.mangabaka.MangaBakaApi
 import eu.kanade.tachiyomi.data.track.myanimelist.MyAnimeListApi
 import eu.kanade.tachiyomi.data.track.shikimori.ShikimoriApi
+import eu.kanade.tachiyomi.ui.setting.track.PendingLogin
 import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.Dispatchers
@@ -151,17 +153,17 @@ data object SettingsTrackingScreen : SearchableSettings {
                 preferenceItems = listOf(
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.mangaBaka,
-                        login = { context.openInBrowser(MangaBakaApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.MANGABAKA, /* SY <-- */MangaBakaApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.mangaBaka) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.myAnimeList,
-                        login = { context.openInBrowser(MyAnimeListApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.MY_ANIME_LIST, /* SY <-- */MyAnimeListApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.myAnimeList) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.aniList,
-                        login = { context.openInBrowser(AnilistApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.ANILIST, /* SY <-- */AnilistApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.aniList) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
@@ -176,22 +178,22 @@ data object SettingsTrackingScreen : SearchableSettings {
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.shikimori,
-                        login = { context.openInBrowser(ShikimoriApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.SHIKIMORI, /* SY <-- */ShikimoriApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.shikimori) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.bangumi,
-                        login = { context.openInBrowser(BangumiApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.BANGUMI, /* SY <-- */BangumiApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.bangumi) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.hikka,
-                        login = { context.openInBrowser(HikkaApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.HIKKA, /* SY <-- */HikkaApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.hikka) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.comick,
-                        login = { context.openInBrowser(ComickApi.authUrl(), forceDefaultBrowser = true) },
+                        login = { context./* SY --> */openLogin(PendingLogin.COMICK, /* SY <-- */ComickApi.authUrl()) },
                         logout = { dialog = LogoutDialog(trackerManager.comick) },
                     ),
                     Preference.PreferenceItem.InfoPreference(stringResource(MR.strings.tracking_info)),
@@ -212,6 +214,13 @@ data object SettingsTrackingScreen : SearchableSettings {
             ),
         )
     }
+
+    // SY -->
+    private fun Context.openLogin(target: String, url: Uri) {
+        appGraph.pendingLogin.start(target)
+        openInBrowser(url, forceDefaultBrowser = true)
+    }
+    // SY <--
 
     @Composable
     private fun TrackingLoginDialog(

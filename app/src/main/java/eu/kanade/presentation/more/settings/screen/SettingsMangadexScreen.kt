@@ -34,6 +34,7 @@ import eu.kanade.presentation.more.settings.widget.PrefsHorizontalPadding
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
 import eu.kanade.tachiyomi.source.online.all.MangaDex
+import eu.kanade.tachiyomi.ui.setting.track.PendingLogin
 import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.system.workManager
@@ -177,6 +178,7 @@ data object SettingsMangadexScreen : SearchableSettings {
                         }
                     } else {
                         {
+                            context.appGraph.pendingLogin.start(PendingLogin.MANGADEX)
                             context.openInBrowser(
                                 MdConstants.Login.authUrl(MdUtil.getPkceChallengeCode()),
                                 forceDefaultBrowser = true,

@@ -42,6 +42,7 @@ import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.setting.track.BaseOAuthLoginActivity
 import eu.kanade.tachiyomi.ui.setting.track.GoogleDriveLoginActivity
+import eu.kanade.tachiyomi.ui.setting.track.PendingLogin
 import eu.kanade.tachiyomi.util.CrashLogUtil
 import eu.kanade.tachiyomi.util.storage.CbzCrypto
 import exh.debug.DebugFunctions
@@ -146,6 +147,7 @@ interface AppGraph : ViewModelGraph {
     val preferenceStore: PreferenceStore
     val getManga: GetManga
     val cbzCrypto: CbzCrypto
+    val pendingLogin: PendingLogin
     // SY <--
 
     val crashLogUtil: CrashLogUtil

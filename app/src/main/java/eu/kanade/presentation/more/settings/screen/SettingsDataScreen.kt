@@ -53,6 +53,7 @@ import eu.kanade.tachiyomi.data.export.LibraryExporter.ExportOptions
 import eu.kanade.tachiyomi.data.sync.SyncDataJob
 import eu.kanade.tachiyomi.data.sync.SyncManager
 import eu.kanade.tachiyomi.data.sync.service.GoogleDriveSyncService
+import eu.kanade.tachiyomi.ui.setting.track.PendingLogin
 import eu.kanade.tachiyomi.util.system.DeviceUtil
 import eu.kanade.tachiyomi.util.system.launchOrToast
 import eu.kanade.tachiyomi.util.system.startActivityOrToast
@@ -582,7 +583,9 @@ data object SettingsDataScreen : SearchableSettings {
                 title = stringResource(SYMR.strings.pref_google_drive_sign_in),
                 onClick = {
                     try {
-                        context.startActivityOrToast(googleDriveSync.getSignInIntent())
+                        val signInIntent = googleDriveSync.getSignInIntent()
+                        context.appGraph.pendingLogin.start(PendingLogin.GOOGLE_DRIVE)
+                        context.startActivityOrToast(signInIntent)
                     } catch (e: IOException) {
                         context.toast(e.message)
                     }
