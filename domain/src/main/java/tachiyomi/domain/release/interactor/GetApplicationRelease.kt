@@ -14,8 +14,7 @@ class GetApplicationRelease(
 
         // Check if latest version is different from current version
         // SY -->
-        val isNewVersion =
-            isNewVersion(arguments.isPreview, arguments.syDebugVersion, arguments.versionName, release.version)
+        val isNewVersion = isNewVersion(arguments.versionName, release.version)
         // SY <--
         return when {
             isNewVersion -> Result.NewUpdate(release)
@@ -24,43 +23,25 @@ class GetApplicationRelease(
     }
 
     // SY -->
-    private fun isNewVersion(
-        isPreview: Boolean,
-        syDebugVersion: String,
-        versionName: String,
-        versionTag: String,
-    ): Boolean {
+    private fun isNewVersion(versionName: String, versionTag: String): Boolean {
         // Removes prefixes like "r" or "v"
         val newVersion = versionTag.replace("[^\\d.]".toRegex(), "")
-        return if (isPreview) {
-            // Preview builds: based on releases in "jobobby04/TachiyomiSYPreview" repo
-            // tagged as something like "508"
-            val currentInt = syDebugVersion.toIntOrNull()
-            currentInt != null && newVersion.toInt() > currentInt
-        } else {
-            // Release builds: based on releases in "DrainLife0/TachiyomiSY_Z" repo
-            // tagged as something like "0.1.2.3"
-            val oldVersion = versionName.replace("[^\\d.]".toRegex(), "")
+        val oldVersion = versionName.replace("[^\\d.]".toRegex(), "")
 
-            val newSemVer = newVersion.split(".").map { it.toInt() }
-            val oldSemVer = oldVersion.split(".").map { it.toInt() }
+        // Based on releases in "DrainLife0/TachiyomiSY_Z" repo
+        // tagged as something like "0.1.2.3"
+        val newSemVer = newVersion.split(".").map { it.toInt() }
+        val oldSemVer = oldVersion.split(".").map { it.toInt() }
 
-            val firstDifference = newSemVer.zip(oldSemVer).firstOrNull { (new, old) -> new != old }
-            firstDifference != null && firstDifference.first > firstDifference.second
-        }
+        val firstDifference = newSemVer.zip(oldSemVer).firstOrNull { (new, old) -> new != old }
+        return firstDifference != null && firstDifference.first > firstDifference.second
     }
     // SY <--
 
     data class Arguments(
-        // SY -->
-        val isPreview: Boolean,
-        // SY <--
         val commitCount: Int,
         val versionName: String,
         val repository: String,
-        // SY -->
-        val syDebugVersion: String,
-        // SY <--
         val forceCheck: Boolean = false,
     )
 

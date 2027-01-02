@@ -3,8 +3,6 @@ package eu.kanade.tachiyomi.data.updater
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.BuildConfig
-import eu.kanade.tachiyomi.util.system.isPreviewBuildType
-import exh.syDebugVersion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import tachiyomi.domain.release.interactor.GetApplicationRelease
@@ -23,15 +21,9 @@ class AppUpdateChecker(
         return withContext(Dispatchers.IO) {
             val result = getApplicationRelease.await(
                 GetApplicationRelease.Arguments(
-                    // SY -->
-                    isPreviewBuildType,
-                    // SY <--
                     BuildConfig.COMMIT_COUNT.toInt(),
                     BuildConfig.VERSION_NAME,
                     GITHUB_REPO,
-                    // SY -->
-                    syDebugVersion,
-                    // SY <--
                     forceCheck,
                 ),
             )
