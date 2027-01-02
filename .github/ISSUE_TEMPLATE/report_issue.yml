@@ -54,7 +54,7 @@ body:
       label: TachiyomiSY_Z version
       description: You can find your TachiyomiSY_Z version in **More → About**.
       placeholder: |
-        Example: "1.13.2"
+        Example: "1.13.2.1"
     validations:
       required: true
 
