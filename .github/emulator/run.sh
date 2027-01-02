@@ -9,7 +9,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 package=eu.kanade.tachiyomi.sy.z
 data=/data/data/$package
-image="system-images;android-30;aosp_atd;x86_64"
+# Android 10, with the file picker that ATD images lack
+image="system-images;android-29;default;x86_64"
 sdk=${ANDROID_HOME:-/opt/android-sdk}
 bin="$sdk/cmdline-tools/latest/bin"
 
