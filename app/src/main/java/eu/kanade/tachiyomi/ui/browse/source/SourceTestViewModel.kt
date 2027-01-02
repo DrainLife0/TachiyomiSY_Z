@@ -100,6 +100,6 @@ class SourceTestViewModel(
     }
 
     companion object {
-        private const val CONCURRENT_TESTS = 5
+        private const val CONCURRENT_TESTS = 10
     }
 }
