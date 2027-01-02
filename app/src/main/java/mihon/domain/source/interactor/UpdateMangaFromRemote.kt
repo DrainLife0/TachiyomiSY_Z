@@ -9,11 +9,13 @@ import eu.kanade.domain.manga.model.toSManga
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.SourceIncompatibleException
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.online.all.EHentai
 import eu.kanade.tachiyomi.source.online.all.MergedSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import mihon.domain.source.models.RemoteMangaUpdate
@@ -24,8 +26,10 @@ import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaRemoteUpdate
 import tachiyomi.domain.manga.repository.MangaRepository
+import tachiyomi.domain.source.service.SourceIncompatibleException
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.isLocal
+import java.io.IOException
 import kotlin.time.Clock
 import kotlin.time.Instant
 
@@ -111,6 +115,13 @@ class UpdateMangaFromRemote(
             val updatedManga = mangaRepository.getMangaById(manga.id)
 
             Result.success(RemoteMangaUpdate(manga = updatedManga, newChapters = newChapters))
+            // SY -->
+        } catch (e: CancellationException) {
+            currentCoroutineContext().ensureActive()
+            // The source cancelled its own request. Callers would take it for their own cancellation and stop silently
+            logcat(LogPriority.ERROR, e)
+            Result.failure(IOException(e.message, e))
+            // SY <--
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
             Result.failure(e)

@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import tachiyomi.domain.source.service.SourceIncompatibleException
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import kotlin.time.Duration.Companion.seconds

@@ -347,18 +347,21 @@ class MigrationListViewModel(
         }
     }
 
-    fun migrateMangas() {
-        migrateMangas(replace = true)
+    fun migrateMangas(/* SY --> */ onFailures: (count: Int) -> Unit /* SY <-- */) {
+        migrateMangas(replace = true, /* SY --> */ onFailures /* SY <-- */)
     }
 
-    fun copyMangas() {
-        migrateMangas(replace = false)
+    fun copyMangas(/* SY --> */ onFailures: (count: Int) -> Unit /* SY <-- */) {
+        migrateMangas(replace = false, /* SY --> */ onFailures /* SY <-- */)
     }
 
-    private fun migrateMangas(replace: Boolean) {
+    private fun migrateMangas(replace: Boolean, /* SY --> */ onFailures: (count: Int) -> Unit /* SY <-- */) {
         migrateJob = viewModelScope.launch(Dispatchers.IO) {
             state.update { it.copy(dialog = Dialog.Progress(0f)) }
             val items = items
+            // SY -->
+            val failedItems = mutableListOf<MigratingManga>()
+            // SY <--
             try {
                 items.forEachIndexed { index, manga ->
                     try {
@@ -379,6 +382,12 @@ class MigrationListViewModel(
                                 throttleFunc = throttleManager::throttle,
                                 // SY <--
                             )
+                                // SY -->
+                                .onFailure {
+                                    logcat(LogPriority.WARN, throwable = it)
+                                    failedItems += manga
+                                }
+                            // SY <--
                         }
                     } catch (e: Exception) {
                         if (e is CancellationException) throw e
@@ -389,6 +398,14 @@ class MigrationListViewModel(
                     }
                 }
 
+                // SY -->
+                if (failedItems.isNotEmpty()) {
+                    state.update { it.copy(items = failedItems) }
+                    updateMigrationProgress()
+                    withContext(Dispatchers.Main) { onFailures(failedItems.size) }
+                    return@launch
+                }
+                // SY <--
                 navigateBack()
             } finally {
                 state.update { it.copy(dialog = null) }
@@ -406,11 +423,17 @@ class MigrationListViewModel(
         navigateBackChannel.send(Unit)
     }
 
-    fun migrateNow(mangaId: Long, replace: Boolean) {
+    fun migrateNow(mangaId: Long, replace: Boolean, /* SY --> */ onFailure: (Throwable) -> Unit /* SY <-- */) {
         viewModelScope.launch(Dispatchers.IO) {
             val manga = items.find { it.manga.id == mangaId } ?: return@launch
             val target = (manga.searchResult.value as? SearchResult.Success)?.manga ?: return@launch
             migrateManga(current = manga.manga, target = target, replace = replace)
+                // SY -->
+                .onFailure {
+                    withContext(Dispatchers.Main) { onFailure(it) }
+                    return@launch
+                }
+            // SY <--
 
             removeManga(mangaId)
         }

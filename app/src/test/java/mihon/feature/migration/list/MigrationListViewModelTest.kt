@@ -18,6 +18,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import mihon.domain.source.models.RemoteMangaUpdate
 import mihon.feature.migration.list.models.MigratingManga
 import mihon.feature.migration.list.models.MigratingManga.SearchResult
@@ -228,6 +229,65 @@ class MigrationListViewModelTest {
         assertEquals(1, result.manga.source)
     }
 
+    @Test
+    fun `an entry that couldn't be migrated stays in the list`() {
+        val viewModel = viewModel(
+            listOf(source(1, TITLE)),
+            mangaIds = listOf(CURRENT_ID, OTHER_ID),
+            migrationFailures = mapOf(CURRENT_ID to IOException("HTTP error 503")),
+        )
+
+        runBlocking {
+            withTimeout(5_000) {
+                viewModel.state.first { it.migrationComplete }
+                val failure = CompletableDeferred<Throwable>()
+                viewModel.migrateNow(CURRENT_ID, replace = true, onFailure = failure::complete)
+
+                assertInstanceOf(IOException::class.java, failure.await())
+                assertEquals(listOf(CURRENT_ID, OTHER_ID), viewModel.state.value.mangaIds)
+
+                viewModel.migrateNow(OTHER_ID, replace = true, onFailure = {})
+                viewModel.state.first { it.mangaIds == listOf(CURRENT_ID) }
+            }
+        }
+    }
+
+    @Test
+    fun `migrating the list keeps the entries that failed`() {
+        val viewModel = viewModel(
+            listOf(source(1, TITLE)),
+            mangaIds = listOf(CURRENT_ID, OTHER_ID),
+            migrationFailures = mapOf(CURRENT_ID to IOException("HTTP error 503")),
+        )
+
+        runBlocking {
+            withTimeout(5_000) {
+                viewModel.state.first { it.migrationComplete }
+                val failedCount = CompletableDeferred<Int>()
+                viewModel.migrateMangas(onFailures = failedCount::complete)
+
+                assertEquals(1, failedCount.await())
+                val state = viewModel.state.first { it.dialog == null }
+                assertEquals(listOf(CURRENT_ID), state.mangaIds)
+                assertNull(withTimeoutOrNull(200) { viewModel.navigateBackEvent.first() })
+            }
+        }
+    }
+
+    @Test
+    fun `the list closes once every entry is migrated`() {
+        val viewModel = viewModel(listOf(source(1, TITLE)), mangaIds = listOf(CURRENT_ID, OTHER_ID))
+
+        runBlocking {
+            withTimeout(5_000) {
+                viewModel.state.first { it.migrationComplete }
+                viewModel.migrateMangas(onFailures = { error("$it failed") })
+
+                viewModel.navigateBackEvent.first()
+            }
+        }
+    }
+
     private fun migrateFrom150(vararg latestChapters: Pair<Long, Double>) = migrate(
         *latestChapters.map { (sourceId, _) -> source(sourceId, TITLE) }.toTypedArray(),
         latestChapters = mapOf(CURRENT_ID to 150.0, *latestChapters),
@@ -282,14 +342,16 @@ class MigrationListViewModelTest {
     /** The entry a source has for the manga gets the id of that source. */
     private fun viewModel(
         sources: List<Source>,
-        prioritizeByChapters: Boolean,
-        withoutChapters: Set<Long>,
-        updateFailures: Map<Long, Exception>,
+        prioritizeByChapters: Boolean = false,
+        withoutChapters: Set<Long> = emptySet(),
+        updateFailures: Map<Long, Exception> = emptyMap(),
         latestChapters: Map<Long, Double> = emptyMap(),
         withoutCover: Set<Long> = emptySet(),
+        mangaIds: List<Long> = listOf(CURRENT_ID),
+        migrationFailures: Map<Long, Exception> = emptyMap(),
     ): MigrationListViewModel {
         return MigrationListViewModel(
-            mangaIds = listOf(CURRENT_ID),
+            mangaIds = mangaIds,
             extraSearchQuery = null,
             preferences = SourcePreferences(
                 InMemoryPreferenceStore(
@@ -318,7 +380,11 @@ class MigrationListViewModelTest {
                     if (id in withoutChapters) ChapterSummary(0, null) else ChapterSummary(3, latestChapters[id] ?: 3.0)
                 }
             },
-            migrateManga = mockk(),
+            migrateManga = mockk {
+                coEvery { this@mockk.invoke(any(), any(), any(), any()) } answers {
+                    migrationFailures[firstArg<Manga>().id]?.let { Result.failure(it) } ?: Result.success(Unit)
+                }
+            },
             updateMangaFromRemote = mockk {
                 val update = { manga: Manga ->
                     updateFailures[manga.source]?.let { Result.failure(it) }
@@ -336,7 +402,7 @@ class MigrationListViewModelTest {
 
     private fun entry(id: Long) = Manga.create().copy(
         id = id,
-        source = if (id == CURRENT_ID) 0 else id,
+        source = if (id == CURRENT_ID || id == OTHER_ID) 0 else id,
         ogTitle = TITLE,
         ogThumbnailUrl = "cover",
     )
@@ -365,6 +431,7 @@ class MigrationListViewModelTest {
     companion object {
         private const val TITLE = "One Piece"
         private const val CURRENT_ID = 100L
+        private const val OTHER_ID = 101L
         private const val UNKNOWN = -1.0
     }
 }

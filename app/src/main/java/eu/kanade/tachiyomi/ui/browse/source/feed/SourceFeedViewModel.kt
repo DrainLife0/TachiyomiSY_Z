@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.tachiyomi.ui.browse.source.feed
 
 import androidx.compose.runtime.Composable
@@ -59,6 +60,7 @@ import tachiyomi.domain.source.interactor.UpsertSavedSearch
 import tachiyomi.domain.source.model.EXHSavedSearch
 import tachiyomi.domain.source.model.FeedSavedSearch
 import tachiyomi.domain.source.service.SourceManager
+import tachiyomi.domain.source.service.requestFromSource
 import tachiyomi.i18n.sy.SYMR
 import java.util.concurrent.Executors
 import kotlin.time.Duration.Companion.seconds
@@ -199,15 +201,17 @@ open class SourceFeedViewModel(
                 async {
                     val page = try {
                         withContext(coroutineDispatcher) {
-                            when (sourceFeed) {
-                                is SourceFeedUI.Browse -> source.getPopularManga(1)
-                                is SourceFeedUI.Latest -> source.getLatestUpdates(1)
-                                is SourceFeedUI.SourceSavedSearch -> source.getSearchManga(
-                                    page = 1,
-                                    query = sourceFeed.savedSearch.query.orEmpty(),
-                                    filters = SavedSearchFilters.deserialize(sourceFeed.savedSearch) { source.getFilterList() }
-                                        ?: FilterList(),
-                                )
+                            requestFromSource {
+                                when (sourceFeed) {
+                                    is SourceFeedUI.Browse -> source.getPopularManga(1)
+                                    is SourceFeedUI.Latest -> source.getLatestUpdates(1)
+                                    is SourceFeedUI.SourceSavedSearch -> source.getSearchManga(
+                                        page = 1,
+                                        query = sourceFeed.savedSearch.query.orEmpty(),
+                                        filters = SavedSearchFilters.deserialize(sourceFeed.savedSearch) { source.getFilterList() }
+                                            ?: FilterList(),
+                                    )
+                                }
                             }
                         }.mangas
                     } catch (_: Exception) {

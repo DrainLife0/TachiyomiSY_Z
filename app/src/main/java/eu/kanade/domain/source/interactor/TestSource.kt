@@ -2,12 +2,12 @@ package eu.kanade.domain.source.interactor
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.SourceIncompatibleException
 import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.source.withSourceTimeout
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import tachiyomi.domain.source.service.SourceIncompatibleException
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
 
