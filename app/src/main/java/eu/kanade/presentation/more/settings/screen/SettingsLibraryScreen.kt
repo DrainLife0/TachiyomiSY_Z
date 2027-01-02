@@ -97,6 +97,20 @@ data object SettingsLibraryScreen : SearchableSettings {
                     entries = ids.zip(labels).toMap(),
                     title = stringResource(MR.strings.default_category),
                 ),
+                // SY -->
+                Preference.PreferenceItem.ListPreference(
+                    preference = libraryPreferences.openingCategory,
+                    entries = mapOf(
+                        libraryPreferences.openingCategory.defaultValue() to
+                            stringResource(SYMR.strings.pref_opening_category_last),
+                    ) + allCategories.associate { it.id.toInt() to it.visualName },
+                    title = stringResource(SYMR.strings.pref_opening_category),
+                    subtitle = "%s\n" + stringResource(
+                        SYMR.strings.pref_opening_category_summary,
+                        stringResource(MR.strings.default_category),
+                    ),
+                ),
+                // SY <--
                 Preference.PreferenceItem.SwitchPreference(
                     preference = libraryPreferences.categorizedDisplaySettings,
                     title = stringResource(MR.strings.categorized_display_settings),

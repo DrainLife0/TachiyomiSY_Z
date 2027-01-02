@@ -41,6 +41,11 @@ class DeleteCategory(
         if (defaultCategory == categoryId.toInt()) {
             libraryPreferences.defaultCategory.delete()
         }
+        // SY -->
+        if (libraryPreferences.openingCategory.get() == categoryId.toInt()) {
+            libraryPreferences.openingCategory.delete()
+        }
+        // SY <--
 
         val categoryPreferences = listOf(
             libraryPreferences.updateCategories,

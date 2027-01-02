@@ -245,6 +245,9 @@
     <string name="exception_tls">The secure connection to the site failed (TLS). Another DNS often fixes it, see Settings > Advanced > DNS over HTTPS.</string>
     <string name="crash_screen_report">%s ran into an unexpected error. You can report it on the project\'s GitHub page. That page is public, so read the crash logs again before you share them.</string>
     <string name="crash_screen_open_issues">Report on GitHub</string>
+    <string name="pref_opening_category">Opening category</string>
+    <string name="pref_opening_category_summary">Shown in the library when the app starts. \"%1$s\" is for the entries you add.</string>
+    <string name="pref_opening_category_last">Last opened category</string>
     <string name="login_not_requested">This login link wasn\'t opened from the app. Log in again from the settings.</string>
     <string name="google_drive_login_success">Logged in to Google Drive</string>
     <string name="google_drive_login_failed">Failed to log in to Google Drive: %s</string>

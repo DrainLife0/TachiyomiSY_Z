@@ -171,6 +171,11 @@ class LibraryViewModel(
 
     private val activeCategoryIndex = MutableStateFlow(libraryPreferences.lastUsedCategory.get())
 
+    // SY -->
+    /** Takes over from [activeCategoryIndex] until the library first shows a category. */
+    private val openingCategoryId = MutableStateFlow<Int?>(libraryPreferences.openingCategory.get())
+    // SY <--
+
     private val displayPreferences = combine(
         libraryPreferences.categoryTabs.changes(),
         libraryPreferences.categoryNumberOfItems.changes(),
@@ -311,9 +316,9 @@ class LibraryViewModel(
         combine(searchQuery, selection, dialog, ::Triple),
         combine(activeCategoryIndex, displayPreferences, hasActiveFilters, ::Triple),
         // SY -->
-        combine(isHentaiEnabled, syncService, ::Pair),
+        combine(isHentaiEnabled, syncService, openingCategoryId, ::Triple),
         // SY <--
-    ) { library, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters), (isHentaiEnabled, isSyncEnabled) ->
+    ) { library, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters), (isHentaiEnabled, isSyncEnabled, openingCategoryId) ->
         State(
             isLoading = library == null,
             searchQuery = searchQuery,
@@ -330,6 +335,7 @@ class LibraryViewModel(
             groupType = library?.data?.groupType ?: LibraryGroup.BY_DEFAULT,
             showSyncExh = isHentaiEnabled,
             isSyncEnabled = isSyncEnabled,
+            openingCategoryId = openingCategoryId,
             // SY <--
         )
     }
@@ -1158,6 +1164,9 @@ class LibraryViewModel(
 
     fun updateActiveCategoryIndex(index: Int) {
         activeCategoryIndex.update { index }
+        // SY -->
+        openingCategoryId.update { null }
+        // SY <--
         // Coerce here rather than reading it back off [state], which is derived asynchronously
         // and would still hold the previous index at this point.
         // SY -->
@@ -1399,6 +1408,7 @@ class LibraryViewModel(
         val showSyncExh: Boolean = false,
         val isSyncEnabled: Boolean = false,
         val groupType: Int = LibraryGroup.BY_DEFAULT,
+        private val openingCategoryId: Int? = null,
         // SY <--
     ) {
         // SY -->
@@ -1410,7 +1420,13 @@ class LibraryViewModel(
 
         val displayedCategories: List<Category> = /* SY --> */ displayedFavorites /* SY <-- */.keys.toList()
 
-        val coercedActiveCategoryIndex = activeCategoryIndex.coerceIn(
+        // SY -->
+        private val openingCategoryIndex = displayedCategories
+            .indexOfFirst { it.id.toInt() == openingCategoryId }
+            .takeIf { it >= 0 && groupType == LibraryGroup.BY_DEFAULT }
+        // SY <--
+
+        val coercedActiveCategoryIndex = /* SY --> */ (openingCategoryIndex ?: activeCategoryIndex) /* SY <-- */.coerceIn(
             minimumValue = 0,
             maximumValue = displayedCategories.lastIndex.coerceAtLeast(0),
         )
