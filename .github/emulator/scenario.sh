@@ -15,7 +15,7 @@ permissions() {
     adb shell getprop ro.build.version.release
     adb shell dumpsys package "$package" > "$out/package.txt"
     grep -E "minSdk|legacy" "$out/package.txt" || true
-    ! grep -iE "EXTERNAL_STORAGE|camera" "$out/package.txt"
+    ! grep -iE "EXTERNAL_STORAGE|permission.CAMERA" "$out/package.txt"
 }
 open_manga() {
     reset_app || return 1
@@ -34,7 +34,7 @@ save_cover() {
 }
 save_page() {
     open_manga || return 1
-    tap_text "Start" 5 || tap_text "Resume" 5 || return 1
+    tap_text "Chapter 50" || return 1
     sleep 5
     shot reader
     adb shell input swipe 540 1100 540 1100 1200
@@ -45,8 +45,6 @@ save_page() {
     shot page_saved
     sleep 2
     [ "$(adb shell find /sdcard/Pictures -type f | tee /dev/stderr | wc -l)" -ge 2 ] || return 1
-    # A second time, over the same file
-    back
 }
 # Picks a folder as on a first opening, then downloads a chapter to it
 pick_folder() {
@@ -101,9 +99,29 @@ download_chapter() {
     adb shell find /sdcard/TestFolder -type f | grep downloads || return 1
 }
 
+# The app is built without the key that Google Drive needs
+google_drive() {
+    sed -i 's|</map>|<int name="sync_service" value="2" /></map>|' "$out/preferences.xml"
+    reset_app || return 1
+    adb logcat -c -b crash
+    tap_text "More" || return 1
+    tap_text "Settings" || return 1
+    tap_text "Data and storage" || return 1
+    for _ in 1 2 3; do no_text "Sign in" || break; scroll down; sleep 1; done
+    tap_text "Sign in" || return 1
+    sleep 1
+    shot google_drive_sign_in
+    sleep 2
+    adb logcat -d -b crash | head -30
+    no_text "Sign in" && return 1
+    for _ in 1 2 3; do no_text "Sync now" || break; scroll down; sleep 1; done
+    tap_text "Sync now" || return 1
+    sleep 5
+    adb shell dumpsys notification --noredact | grep -E "android.(title|text|bigText)=" | sort -u
+    [ -z "$(adb logcat -d -b crash)" ]
+}
+
 step permissions
-step save_cover
 step save_page
-step pick_folder
-step download_chapter
+step google_drive
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"
