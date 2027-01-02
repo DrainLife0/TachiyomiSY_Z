@@ -51,7 +51,6 @@
     {"source": 9001, "manga": 0, "read": 10, "category": 1},
     {"source": 9001, "manga": 1, "read": 20, "category": 2},
     {"source": 9001, "manga": 2, "read": 0, "category": 3},
-    {"source": 9002, "manga": 0, "read": 0},
     {"source": 9012, "manga": 0, "read": 0, "favorite": false}
   ]
 }
