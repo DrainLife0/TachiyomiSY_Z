@@ -22,8 +22,7 @@ class SourceTimeoutException : Exception("No answer after $SOURCE_TIMEOUT")
 private val sourceDispatcher = Dispatchers.IO.limitedParallelism(64)
 
 /** An extension built for another version of the app, calling code that is no longer there. */
-class SourceIncompatibleException(cause: LinkageError) :
-    Exception("This extension isn't compatible with this version of the app", cause)
+class SourceIncompatibleException(cause: LinkageError) : Exception(cause)
 
 /**
  * Runs [request] on [dispatcher], throwing [SourceTimeoutException] once it ran for [SOURCE_TIMEOUT]. Time spent waiting
