@@ -1,3 +1,4 @@
+<!-- Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md -->
 # Mihon
 
 TachiyomiSY is a fork of [Mihon](https://github.com/mihonapp/mihon) — an Android manga reader (Kotlin, Jetpack Compose, Gradle Kotlin DSL). All development happens on `master`. New Mihon commits are brought in by **cherry-picking** from the `mihon` remote (upstream), not by merging.
@@ -171,7 +172,7 @@ class Baz { ... }
 
 ## Release builds (local gotcha)
 
-`assembleRelease` applies the Google Services + Crashlytics plugins and **fails without `app/google-services.json`**, which is gitignored and not in the repo. `app/src/main/assets/client_secrets.json` (Google Drive OAuth) is also gitignored. Debug builds (`assembleDebug`) work without these files. Signed releases are built in CI from the `release` branch using secrets.
+`assembleRelease` applies the Google Services + Crashlytics plugins and **fails without `app/google-services.json`**, which is gitignored and not in the repo. `app/src/main/assets/client_secrets.json` (Google Drive OAuth) is also gitignored. Debug builds (`assembleDebug`) work without these files. This fork has no release workflow: its APKs are built with `assembleFoss` and signed by hand, with a key that never goes in the repo.
 
 ## Dependency injection (Metro)
 

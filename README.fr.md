@@ -17,9 +17,19 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 
 <!-- Une ligne courte par fonction (🆕) ou correction (🔧), sous sa date, la plus récente en haut. Garder README.md identique. -->
 
+> **2 janvier 2027**
+>
+> * 🔧 Une extension périmée ne peut plus fermer l'application pendant le chargement de ses chapitres, par exemple en migration
+> * 🔧 « A des résultats » continue d'afficher les sources trop lentes, pour pouvoir réessayer
+> * 🔧 En migration, le refus d'une source choisie à la main garde celle déjà trouvée
+> * 🔧 Une migration ne reste plus bloquée sur une source qui abandonne sa propre requête
+> * 🔧 Les filtres changés en cherchant dans une seule extension ne remplacent plus vos filtres mémorisés
+> * 🔧 Annuler « Test sources » n'accuse plus votre connexion
+>
 > **1er janvier 2027**
 >
 > * 🆕 Filtres par langue et 18+ dans la recherche globale
+> * 🆕 Une recherche globale vide dit pourquoi, avec un bouton pour chercher dans toutes vos sources
 > * 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
 > * 🆕 Écran « Test sources », pour voir quelles sources répondent
 > * 🆕 Le flux charge cinq sources à la fois au lieu d'une
@@ -40,7 +50,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 > * 🔧 Deux sources de même nom et de même langue ne se cachent plus l'une l'autre dans la recherche globale
 > * 🔧 La migration ignore les majuscules en comparant les titres
 > * 🔧 Le clavier ne revient plus après une recherche
-> * 🔧 La flèche de retour du lecteur mène au manga quand une notification a ouvert le chapitre
+> * 🔧 La flèche de retour du lecteur mène au manga quand une notification a ouvert le chapitre alors que l'application était fermée
 > * 🔧 Le thème d'une sauvegarde restaurée s'applique aussitôt
 
 Tout le reste vient de TachiyomiSY : voir [sa liste de fonctions](https://github.com/jobobby04/TachiyomiSY#features) (en anglais).

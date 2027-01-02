@@ -18,9 +18,19 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 
 <!-- One short line per feature (🆕) or fix (🔧), under its date, newest date first. Keep README.fr.md in step. -->
 
+> **2 January 2027**
+>
+> * 🔧 An outdated extension can no longer close the app while its chapters load, in a migration for example
+> * 🔧 "Has results" keeps showing the sources that took too long, so you can try them again
+> * 🔧 Turning down a source picked by hand in a migration keeps the one already found
+> * 🔧 A migration no longer gets stuck on a source that drops its own request
+> * 🔧 Filters changed while searching a single extension no longer replace your saved ones
+> * 🔧 Cancelling "Test sources" no longer blames your connection
+>
 > **1 January 2027**
 >
 > * 🆕 Language and 18+ filters in global search
+> * 🆕 An empty global search says why, with a button to search all your sources
 > * 🆕 Search, feed and migration give up on a source after 10 seconds; search and feed let you try it again
 > * 🆕 "Test sources" screen, to see which sources answer
 > * 🆕 The feed loads five sources at a time instead of one
@@ -41,7 +51,7 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 > * 🔧 Two sources with the same name and language no longer hide each other in global search
 > * 🔧 Migration ignores capital letters when comparing titles
 > * 🔧 The keyboard no longer comes back after a search
-> * 🔧 The reader's back arrow leads to the manga when a notification opened the chapter
+> * 🔧 The reader's back arrow leads to the manga when a notification opened the chapter while the app was closed
 > * 🔧 The theme of a restored backup applies at once
 
 Everything else comes from TachiyomiSY: see [its list of features](https://github.com/jobobby04/TachiyomiSY#features).
