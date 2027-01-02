@@ -1,5 +1,5 @@
 # SY-specific file
-# Saves pictures, picks a folder and downloads a chapter on Android 10, without the storage permission.
+# Searches the library in several ways and prints the categories that stay displayed.
 step() { "$@" || { echo "FAILED: $*"; shot "failed_$1"; screen_text || true; }; }
 adb exec-out "cat $data/shared_prefs/${package}_preferences.xml" > "$out/preferences.xml"
 reset_app() {
@@ -11,131 +11,45 @@ reset_app() {
     open_app
     wait_text "Library" 60 > /dev/null
 }
-permissions() {
-    adb shell getprop ro.build.version.release
-    adb shell dumpsys package "$package" > "$out/package.txt"
-    grep -E "minSdk|legacy" "$out/package.txt" || true
-    ! grep -iE "EXTERNAL_STORAGE|permission.CAMERA" "$out/package.txt"
-}
-open_manga() {
-    reset_app || return 1
-    tap_text "Test Manga A" || return 1
-    wait_text "50 chapters" 20 || true
-}
-save_cover() {
-    open_manga || return 1
-    tap_text "Cover" || return 1
-    sleep 2
-    tap_text "Save" || return 1
-    sleep 1
-    shot cover_saved
-    sleep 2
-    adb shell find /sdcard/Pictures -type f | grep . || return 1
-}
-save_page() {
-    open_manga || return 1
-    tap_text "Chapter 50" || return 1
-    sleep 5
-    shot reader
-    adb shell input swipe 540 1100 540 1100 1200
-    sleep 1
-    shot page_menu
-    tap_text "Save" || return 1
-    sleep 1
-    shot page_saved
-    sleep 2
-    [ "$(adb shell find /sdcard/Pictures -type f | tee /dev/stderr | wc -l)" -ge 1 ] || return 1
-}
-# Picks a folder as on a first opening, then downloads a chapter to it
-pick_folder() {
-    reset_app || return 1
-    adb shell mkdir -p /sdcard/TestFolder
-    tap_text "More" || return 1
-    tap_text "Settings" || return 1
-    tap_text "Data and storage" || return 1
-    shot storage_before
-    tap_text "Storage location" || return 1
-    sleep 3
-    shot picker
-    screen_text
-    if no_text "TestFolder"; then
-        tap_text "More options" 5 || return 1
-        sleep 1
-        screen_text
-        tap_text "Show internal storage" 3 || back
-        sleep 1
-        tap_text "Show roots" 5 || return 1
-        sleep 1
-        shot picker_roots
-        screen_text
-        tap_text "Android SDK" 5 || tap_text "AOSP" 5 || return 1
-        sleep 2
-    fi
-    for _ in 1 2 3; do no_text "TestFolder" || break; scroll down; done
-    tap_text "TestFolder" 5 || return 1
-    sleep 2
-    shot picker_folder
-    tap_text "ALLOW ACCESS" 5 || tap_text "Allow access" 5 || tap_text "USE THIS FOLDER" 5 || return 1
-    sleep 2
-    screen_text
-    tap_text "ALLOW" 3 || tap_text "Allow" 3 || true
-    sleep 3
-    shot storage_after
-    adb shell ls -R /sdcard/TestFolder
-}
-download_chapter() {
-    adb shell am force-stop "$package"
-    open_app
-    tap_text "Test Manga A" 60 || return 1
-    sleep 2
-    shot manga
-    tap_text "Download" || return 1
-    sleep 1
-    shot download_menu
-    screen_text
-    tap_text "Next chapter" 3 || true
-    sleep 15
-    shot downloaded
-    adb shell find /sdcard/TestFolder -type f | grep downloads || return 1
-}
 
-# The app is built without the key that Google Drive needs
-google_drive() {
-    sed -i 's|</map>|<int name="sync_service" value="2" /></map>|' "$out/preferences.xml"
-    reset_app || return 1
-    adb logcat -c -b crash
-    tap_text "More" || return 1
-    tap_text "Settings" || return 1
-    tap_text "Data and storage" || return 1
-    for _ in 1 2 3; do no_text "Sign in" || break; scroll down; sleep 1; done
-    tap_text "Sign in" || return 1
-    sleep 1
-    shot google_drive_sign_in
-    sleep 2
-    adb logcat -d -b crash | head -30
-    no_text "Sign in" && return 1
-    for _ in 1 2 3; do no_text "Sync now" || break; scroll down; sleep 1; done
-    tap_text "Sync now" || return 1
-    sleep 5
-    adb shell dumpsys notification --noredact | grep -E "android.(title|text|bigText)=" | sort -u
-    [ -z "$(adb logcat -d -b crash)" ]
+# tabs <case>: prints the tabs, with the number of results of each
+tabs() {
+    sleep 1.5
+    shot "$1"
+    echo "CASE $1: $(screen_text | sed '/^More$/,$d' | grep -A1 -E "^(Default|Cat .*|Test .*\(EN\)|Ongoing|Ungrouped|Unknown|No results found|No match.*)$" | grep -v "^--$" | tr '\n' '|')"
 }
-
-random_taps() {
-    reset_app || return 1
-    adb logcat -c -b crash
-    adb shell monkey -p "$package" -s "$1" --throttle 40 --pct-syskeys 0 --pct-majornav 5 \
-        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 3000 > "$out/monkey_$1.log" 2>&1 || true
-    shot "monkey_$1"
-    adb logcat -d -b crash > "$out/crash_$1.log"
-    echo "Seed $1: $(grep -c "FATAL EXCEPTION" "$out/crash_$1.log") crashes, $(grep -c "NOT RESPONDING" "$out/monkey_$1.log") hangs"
-    grep -A12 "FATAL EXCEPTION" "$out/crash_$1.log" | head -60
-    return 0
+search() {
+    tap_text "Search" || return 1
+    sleep 0.5
+    type_text "$1"
 }
-
-step permissions
-step save_page
-step google_drive
-sed -i 's|<int name="sync_service" value="2" />||' "$out/preferences.xml"
-for seed in 31 32; do step random_taps "$seed"; done
+with_setting() {
+    cp "$out/preferences.xml" "$out/preferences.saved"
+    sed -i "s|</map>|$1</map>|" "$out/preferences.xml"
+    reset_app
+    cp "$out/preferences.saved" "$out/preferences.xml"
+}
+library_search() {
+    reset_app; tabs no_search
+    search "Manga C"; tabs one_category
+    adb shell input keyevent ENTER; tabs one_category_submitted
+    tap_text "Test Manga C"; sleep 2; back; sleep 1; tabs after_opening_manga
+    tap_text "Updates"; sleep 1; tap_text "Library"; tabs after_other_tab
+    reset_app; search "manga c"; tabs lowercase
+    reset_app; search "Manga A"; tabs two_categories
+    reset_app; search "zzz"; tabs nothing
+    reset_app; search "Manga Cx"; tabs typo
+    adb shell input keyevent DEL; tabs typo_fixed
+    reset_app; search "Author"; tabs author
+    reset_app; tap_text "Cat Two"; sleep 1; search "Manga C"; tabs from_another_category
+    with_setting '<string name="pref_filter_library_unread_v2">ENABLED_IS</string>'; tabs unread_no_search
+    search "Manga C"; tabs unread_one_category
+    with_setting '<string name="pref_filter_library_unread_v2">ENABLED_IS</string>'; search "Manga B"; tabs unread_nothing
+    with_setting '<int name="group_library_by" value="1" />'; tabs by_source_no_search
+    search "Manga C"; tabs by_source
+    with_setting '<int name="group_library_by" value="2" />'; search "Manga C"; tabs by_status
+    with_setting '<int name="group_library_by" value="4" />'; search "Manga C"; tabs ungrouped
+    with_setting '<boolean name="display_category_tabs" value="false" />'; search "Manga C"; tabs hidden_tabs
+}
+step library_search
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"
