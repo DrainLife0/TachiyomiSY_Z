@@ -20,6 +20,7 @@ What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https:
 * 🔧 The crash screen sends you to this project's page instead of the original's Discord
 * 🔧 Google's measurement tools are removed, with their two switches
 * 🔧 Better protection of the keys and logins kept by the app
+* 🆕 The texts added by Ikkiyomi are translated into French
 * 🔧 "Test sources" is faster: it tests 10 sources at a time instead of 5
 * 🔧 "Test sources" and the global search ask an extension for 2 languages at a time at most, so that its site is less likely to block you
 * 🔧 The app no longer asks for the camera: the key of a personal sync server is typed or pasted, without the scan button

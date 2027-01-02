@@ -209,3 +209,4 @@ Metro generates a members injector **per class**: `AppGraph.inject(BaseClass)` o
 ## Translations
 
 - Base English strings live in `i18n/src/commonMain/moko-resources/base/`. Translations are managed externally on Weblate (see the `weblate` remote); don't hand-edit translated locale files.
+- Exception: the strings Ikkiyomi adds to `i18n-sy` are also written by hand in French, in the same change, at the end of `i18n-sy/src/commonMain/moko-resources/fr/`. Leave its other languages, and the French missing from TachiyomiSY's and Mihon's own strings, as they are.

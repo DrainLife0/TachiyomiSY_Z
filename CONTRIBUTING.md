@@ -30,7 +30,7 @@ Before you start, please note that the ability to use following technologies is 
 
 # Translations
 
-Translations come from TachiyomiSY and Mihon and are not edited here.
+Translations come from TachiyomiSY and Mihon and are not edited here, except in French for the texts that Ikkiyomi adds.
 
 
 # Forks

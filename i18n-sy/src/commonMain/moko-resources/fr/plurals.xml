@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 <resources>
     <plurals name="cleanup_done">
         <item quantity="one">Nettoyage terminé. Dossier %d supprimé</item>
@@ -72,5 +73,11 @@
         <item quantity="one">%d ligne</item>
         <item quantity="many">%d lignes</item>
         <item quantity="other">%d lignes</item>
+    </plurals>
+    <!-- Ikkiyomi -->
+    <plurals name="migration_entries_failed">
+        <item quantity="one">%1$d série n\'a pas pu être migrée et reste dans la liste</item>
+        <item quantity="many">%1$d séries n\'ont pas pu être migrées et restent dans la liste</item>
+        <item quantity="other">%1$d séries n\'ont pas pu être migrées et restent dans la liste</item>
     </plurals>
 </resources>

@@ -11,17 +11,18 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 
 * 🆕 L'application a un nouveau nom, Ikkiyomi, et un nouveau logo
 * 🆕 L'application a un nouvel identifiant et une nouvelle clé de signature. La version 1.13.2.3 s'installe à côté des versions 1.13.2.1 et 1.13.2.2 au lieu de les mettre à jour : transférez votre bibliothèque avec une sauvegarde, puis désinstallez l'ancienne application
-* 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
+* 🆕 « Tester les sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
 * 🆕 L'onglet Mises à jour regroupe les chapitres sortis le même jour pour un manga, touchez la ligne pour les voir. Un interrupteur dans les filtres de l'onglet rétablit la liste complète
 * 🆕 Choix de la catégorie sur laquelle la bibliothèque s'ouvre, dans les réglages de la bibliothèque
-* 🆕 « Test sources » est aussi dans l'onglet Migration. Les sources qui ne répondent pas passent en haut, avec la raison en rouge
+* 🆕 « Tester les sources » est aussi dans l'onglet Migration. Les sources qui ne répondent pas passent en haut, avec la raison en rouge
 * 🆕 Une notification prévient quand une sauvegarde automatique échoue
 * 🔧 Une erreur de connexion sécurisée conseille maintenant d'essayer un autre DNS
 * 🔧 L'écran de plantage renvoie vers la page de ce projet au lieu du Discord de l'originale
 * 🔧 Les outils de mesure de Google sont retirés, avec leurs deux interrupteurs
 * 🔧 Les clés et les connexions gardées par l'application sont mieux protégées
-* 🔧 « Test sources » est plus rapide : 10 sources testées à la fois au lieu de 5
-* 🔧 « Test sources » et la recherche globale interrogent au plus 2 langues à la fois par extension, pour réduire le risque de blocage par le site
+* 🆕 Les textes ajoutés par Ikkiyomi sont traduits en français
+* 🔧 « Tester les sources » est plus rapide : 10 sources testées à la fois au lieu de 5
+* 🔧 « Tester les sources » et la recherche globale interrogent au plus 2 langues à la fois par extension, pour réduire le risque de blocage par le site
 * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
 * 🔧 L'application ne demande plus l'accès au stockage, et nécessite Android 10 ou plus récent
 * 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé
@@ -34,14 +35,14 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🔧 En migration, le refus d'une source choisie à la main garde celle déjà trouvée
 * 🔧 Une migration ne reste plus bloquée sur une source qui abandonne sa propre requête
 * 🔧 Les filtres changés en cherchant dans une seule extension ne remplacent plus vos filtres mémorisés
-* 🔧 Annuler « Test sources » n'accuse plus votre connexion
+* 🔧 Annuler « Tester les sources » n'accuse plus votre connexion
 
 ## 1er janvier 2027
 
 * 🆕 Filtres par langue et 18+ dans la recherche globale
 * 🆕 Une recherche globale vide dit pourquoi, avec un bouton pour chercher dans toutes vos sources
 * 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes. La recherche et le flux permettent de réessayer
-* 🆕 Écran « Test sources », pour voir quelles sources répondent
+* 🆕 Écran « Tester les sources », pour voir quelles sources répondent
 * 🆕 Le flux charge cinq sources à la fois au lieu d'une
 * 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
 * 🆕 Un identifiant à elle, pour installer l'application à côté de l'originale

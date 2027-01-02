@@ -26,7 +26,7 @@ Le code de cette version est écrit avec l'aide de [Claude](https://claude.com),
 Les principaux changements par rapport à TachiyomiSY :
 
 * **Recherche :** filtres par langue et 18+, et dix sources interrogées à la fois. Une source qui met plus de 10 secondes est abandonnée, avec un bouton pour réessayer
-* **« Test sources » :** un bouton dans l'onglet Sources pour voir lesquelles répondent
+* **« Tester les sources » :** un bouton dans l'onglet Sources pour voir lesquelles répondent
 * **Migration :** préfère une source qui a atteint votre chapitre actuel, n'en choisit jamais une sans chapitre, et garde dans la liste ce qui n'a pas pu migrer
 * **Bibliothèque et flux :** l'application s'ouvre plus vite, une recherche masque les catégories sans résultat, et le flux charge cinq sources à la fois
 * **Extensions périmées :** un message au lieu d'une application qui se ferme
@@ -63,7 +63,7 @@ Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](
 * YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), proposées à TachiyomiSY
 * Smol Ame, pour les idées du [thème noir total](https://github.com/Smol-Ame/Chai/commit/6925e623078b0bfef3d442beb65166008853fba5) et de la [couverture plus visible](https://github.com/Smol-Ame/Chai/commit/87608ff9e4e4bb0657fb566630df8a04381bcf1c), venues de Chai
 * [Komikku](https://github.com/komikku-app/komikku), pour l'idée de regrouper les chapitres d'un manga dans l'onglet Mises à jour, elle-même inspirée de J2K
-* Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Test sources »
+* Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Tester les sources »
 
 ## Licence
 

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 <resources>
     <string name="action_clean_titles">Nettoyer les titres</string>
     <string name="action_edit_info">Modifier les informations</string>
@@ -580,4 +581,36 @@
     <string name="file_extension">Extension du fichier</string>
     <string name="base_url">URL de base</string>
     <string name="final_chapter">Chapitre final</string>
+    <!-- Ikkiyomi -->
+    <string name="pref_dark_theme_total_black">Noir total</string>
+    <string name="pref_dark_theme_total_black_summary">Utiliser aussi le noir pur pour la barre de navigation, les panneaux et les boîtes de dialogue</string>
+    <string name="pref_more_visible_backdrop">Couverture plus visible en arrière-plan</string>
+    <string name="pref_more_visible_backdrop_summary">Montrer plus nettement la couverture derrière le titre, ce qui peut rendre le texte plus difficile à lire</string>
+    <string name="pref_backdrop_opacity">Visibilité de la couverture en arrière-plan</string>
+    <string name="auto_backup_error">Échec de la sauvegarde automatique</string>
+    <string name="auto_backup_no_folder">Impossible d\'ouvrir le dossier de stockage.</string>
+    <string name="auto_backup_error_action">Touchez pour ouvrir les paramètres de sauvegarde.</string>
+    <string name="exception_tls">La connexion sécurisée au site a échoué (TLS). Changer de DNS règle souvent le problème, voir Paramètres > Avancé > DNS sur HTTPS.</string>
+    <string name="crash_screen_report">%s a rencontré une erreur inattendue. Vous pouvez la signaler sur la page GitHub du projet. Cette page est publique, relisez donc les rapports de plantage avant de les partager.</string>
+    <string name="crash_screen_open_issues">Signaler sur GitHub</string>
+    <string name="pref_opening_category">Catégorie à l\'ouverture</string>
+    <string name="pref_opening_category_summary">Affichée dans la bibliothèque au lancement de l\'application. « %1$s » concerne les séries que vous ajoutez.</string>
+    <string name="pref_opening_category_last">Dernière catégorie ouverte</string>
+    <string name="updates_group_by_manga">Regrouper les chapitres par manga</string>
+    <string name="login_not_requested">Ce lien de connexion n\'a pas été ouvert depuis l\'application. Reconnectez-vous depuis les paramètres.</string>
+    <string name="google_drive_unavailable">Cette version de l\'application ne peut pas se connecter à Google Drive</string>
+    <string name="source_timed_out">Pas de réponse après %1$d secondes, la recherche sur cette source est arrêtée.</string>
+    <string name="source_incompatible">Cette extension n\'est pas compatible avec cette version de l\'application</string>
+    <string name="migration_failed_sources">Recherche impossible sur %1$s</string>
+    <string name="migration_match_behind">%1$s au lieu de %2$s</string>
+    <string name="migration_target_failed">Migration impossible vers cette série : %1$s</string>
+    <string name="source_test">Tester les sources</string>
+    <string name="source_test_start">Lancer le test</string>
+    <string name="source_test_info">Vérifie que chaque source activée répond à une recherche. Rien n\'est désactivé, et les sources en panne passent en haut de la liste.</string>
+    <string name="source_test_inconclusive">Aucune source n\'a répondu. Vérifiez votre connexion.</string>
+    <string name="source_test_waiting">En attente…</string>
+    <string name="source_test_working">Fonctionne, réponse en %1$s s</string>
+    <string name="source_test_no_results">Aucun résultat</string>
+    <string name="source_test_timed_out">Pas de réponse après %1$d s</string>
+    <string name="source_test_failed">Erreur : %1$s</string>
 </resources>
