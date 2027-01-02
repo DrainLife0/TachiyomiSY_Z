@@ -22,6 +22,7 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 >
 > * 🆕 "Test sources" has its own icon in the Sources tab, no menu to open first
 > * 🔧 The app no longer asks for the camera: the key of a personal sync server is typed or pasted, without the scan button
+> * 🔧 The app no longer asks for the storage permission, and needs Android 10 or higher
 > * 🔧 An entry that couldn't be migrated stays in the migration list, with a message, instead of disappearing as if it had worked
 > * 🔧 A deep search in a migration keeps the match found when the source is too slow to answer all of its queries
 > * 🔧 An outdated extension can no longer close the app while you browse it
@@ -64,7 +65,7 @@ Everything else comes from TachiyomiSY: see [its list of features](https://githu
 
 ## Download
 
-**[Download the latest version](https://github.com/DrainLife0/TachiyomiSY_Z/releases/latest)**, for Android 8.0 or higher.
+**[Download the latest version](https://github.com/DrainLife0/TachiyomiSY_Z/releases/latest)**, for Android 10 or higher. On Android 8 and 9, stay on [1.13.2.1](https://github.com/DrainLife0/TachiyomiSY_Z/releases/tag/1.13.2.1): the app will offer the next versions, but they won't install.
 
 * Most recent phones: `TachiyomiSY_Z-arm64-v8a.apk`
 * If you're not sure: `TachiyomiSY_Z.apk`, bigger but made for every device
