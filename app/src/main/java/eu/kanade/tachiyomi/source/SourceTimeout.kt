@@ -22,8 +22,8 @@ val SOURCE_TIMEOUT = 10.seconds
 
 class SourceTimeoutException : Exception("No answer after $SOURCE_TIMEOUT")
 
-// Sources that were given up on can block their thread for minutes, so they don't get to use up Dispatchers.IO
-private val sourceDispatcher = Dispatchers.IO.limitedParallelism(64)
+/** Sources that were given up on can block their thread for minutes, so they don't get to use up [Dispatchers.IO]. */
+val sourceDispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(64)
 
 /** An extension built for another version of the app, calling code that is no longer there. */
 class SourceIncompatibleException(cause: LinkageError) : Exception(cause)

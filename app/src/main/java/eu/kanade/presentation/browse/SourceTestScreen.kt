@@ -110,7 +110,7 @@ private fun SourceTestHeader(
         if (state.isRunning) {
             val total = state.sources.orEmpty().size
             LinearProgressIndicator(
-                progress = { state.results.size / total.coerceAtLeast(1).toFloat() },
+                progress = { state.results.size / total.toFloat() },
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedButton(onClick = onCancelTest, modifier = Modifier.fillMaxWidth()) {

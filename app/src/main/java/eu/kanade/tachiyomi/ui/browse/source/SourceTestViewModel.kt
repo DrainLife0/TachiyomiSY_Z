@@ -11,6 +11,7 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.domain.source.interactor.GetEnabledSources
 import eu.kanade.domain.source.interactor.SourceTestResult
 import eu.kanade.domain.source.interactor.TestSource
+import eu.kanade.tachiyomi.source.sourceDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -57,25 +58,20 @@ class SourceTestViewModel(
                 sources.forEach { source ->
                     launch {
                         val result = semaphore.withPermit {
-                            testSource.await(sourceManager.getOrStub(source.id), Dispatchers.IO)
+                            testSource.await(sourceManager.getOrStub(source.id), sourceDispatcher)
                         }
                         state.update { it.copy(results = it.results + (source.id to result)) }
                     }
                 }
             }
 
-            state.update { state ->
-                state.copy(
-                    sources = sources.sortedBy { state.results[it.id] is SourceTestResult.Working },
-                    isRunning = false,
-                )
-            }
+            state.update { it.stopped() }
         }
     }
 
     fun cancelTest() {
         testJob?.cancel()
-        state.update { it.copy(isRunning = false) }
+        state.update { it.stopped() }
     }
 
     @Immutable
@@ -85,7 +81,22 @@ class SourceTestViewModel(
         val isRunning: Boolean = false,
     ) {
         /** Every source failing at once points to the connection rather than to the sources. */
-        val isInconclusive = !isRunning && results.isNotEmpty() && results.values.none { it is SourceTestResult.Working }
+        val isInconclusive = !isRunning &&
+            results.isNotEmpty() &&
+            results.size == sources?.size &&
+            results.values.none { it is SourceTestResult.Working }
+
+        /** Lists the sources with a problem first, then the ones a cancelled test didn't get to. */
+        fun stopped() = copy(
+            sources = sources?.sortedBy { source ->
+                when (results[source.id]) {
+                    is SourceTestResult.Working -> 2
+                    null -> 1
+                    else -> 0
+                }
+            },
+            isRunning = false,
+        )
     }
 
     companion object {
