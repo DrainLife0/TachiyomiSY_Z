@@ -105,6 +105,12 @@ android {
     }
 
     packaging {
+        // SY -->
+        dex {
+            // Off by default when the app requires Android 9 or newer, which makes the download 40% bigger
+            useLegacyPackaging = true
+        }
+        // SY <--
         jniLibs {
             keepDebugSymbols += listOf(
                 "libandroidx.graphics.path",
