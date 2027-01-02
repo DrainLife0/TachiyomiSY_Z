@@ -173,6 +173,29 @@ class MigrationListViewModelTest {
     }
 
     @Test
+    fun `refusing an entry picked by hand keeps the match already found`() {
+        val viewModel = viewModel(
+            listOf(source(1, TITLE), source(2)),
+            prioritizeByChapters = false,
+            withoutChapters = setOf(2),
+            updateFailures = emptyMap(),
+        )
+
+        runBlocking {
+            withTimeout(5_000) {
+                val manga = viewModel.awaitManga()
+                val match = manga.awaitResult()
+                val failure = CompletableDeferred<Exception>()
+                viewModel.useMangaForMigration(current = CURRENT_ID, target = 2, onFailure = failure::complete)
+
+                assertInstanceOf(NoChaptersException::class.java, failure.await())
+                assertEquals(1, (match as SearchResult.Success).manga.source)
+                assertEquals(match, manga.awaitResult())
+            }
+        }
+    }
+
+    @Test
     fun `a source behind the current one is passed over for one that isn't`() {
         val result = migrateFrom150(1L to 100.0, 2L to 150.0, 3L to 200.0)
 

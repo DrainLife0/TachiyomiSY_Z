@@ -299,6 +299,9 @@ class MigrationListViewModel(
 
     fun useMangaForMigration(current: Long, target: Long, /* SY --> */ onFailure: (Exception) -> Unit /* SY <-- */) {
         val migratingManga = items.find { it.manga.id == current } ?: return
+        // SY -->
+        val previousResult = migratingManga.searchResult.value
+        // SY <--
         migratingManga.searchResult.value = SearchResult.Searching
         viewModelScope.launch(Dispatchers.IO) {
             // SY -->
@@ -329,7 +332,10 @@ class MigrationListViewModel(
                 .await()
 
             if (result == null) {
-                migratingManga.searchResult.value = SearchResult.NotFound
+                // SY -->
+                migratingManga.searchResult.value = previousResult
+                updateMigrationProgress()
+                // SY <--
                 withContext(Dispatchers.Main) {
                     /* SY --> */ onFailure(failure) /* SY <-- */
                 }
