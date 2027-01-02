@@ -34,7 +34,7 @@ class EnhancedFilePrinter internal constructor(
     private val backupStrategy: BackupStrategy,
     private val flattener: Flattener,
 ) : Printer {
-    private val folder by lazy(openFolder)
+    private val logFolder by lazy(openFolder)
 
     /**
      * Log writer.
@@ -61,7 +61,7 @@ class EnhancedFilePrinter internal constructor(
      * Do the real job of writing log to file.
      */
     private fun doPrintln(timeMillis: Long, logLevel: Int, tag: String, msg: String) {
-        val folder = folder ?: return
+        val folder = logFolder ?: return
         val lastFileName = writer.lastFileName
         if (fileNameGenerator.isFileNameChangeable) {
             val newFileName = fileNameGenerator.generateFileName(logLevel, System.currentTimeMillis())

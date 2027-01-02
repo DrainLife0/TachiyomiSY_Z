@@ -41,9 +41,9 @@ fun GlobalSearchScreen(
     // SY -->
     onRetry: (Source) -> Unit,
     onCategoryFilterChange: (Long?) -> Unit = {},
-    onLanguageFilterChange: (Set<String>) -> Unit = {},
-    onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit = {},
-    onClickTestSources: () -> Unit = {},
+    onLanguageFilterChange: (Set<String>) -> Unit,
+    onExcludedContentWarningsChange: (Set<ContentWarning>) -> Unit,
+    onClickTestSources: () -> Unit,
     // SY <--
 ) {
     Scaffold(

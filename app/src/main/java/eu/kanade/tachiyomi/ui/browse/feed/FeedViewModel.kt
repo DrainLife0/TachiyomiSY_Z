@@ -294,8 +294,8 @@ open class FeedViewModel(
 
     fun retry(item: FeedItemUI) {
         val loadingItem = item.copy(results = null, error = null)
-        mutableState.update { state ->
-            state.copy(items = state.items?.map { if (it.feed.id == item.feed.id) loadingItem else it })
+        mutableState.update { currentState ->
+            currentState.copy(items = currentState.items?.map { if (it.feed.id == item.feed.id) loadingItem else it })
         }
         getFeed(listOf(loadingItem))
     }

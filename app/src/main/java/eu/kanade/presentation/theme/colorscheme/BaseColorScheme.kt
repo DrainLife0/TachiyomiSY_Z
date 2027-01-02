@@ -20,7 +20,7 @@ internal abstract class BaseColorScheme {
         isAmoled: Boolean,
         overrideDarkSurfaceContainers: Boolean,
         // SY -->
-        isTotalBlack: Boolean = false,
+        isTotalBlack: Boolean,
         // SY <--
     ): ColorScheme {
         if (!isDark) return lightScheme
