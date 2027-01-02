@@ -8,14 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import eu.kanade.presentation.browse.components.GlobalSearchCardRow
-import eu.kanade.presentation.browse.components.GlobalSearchErrorResultItem
+import eu.kanade.presentation.browse.components.GlobalSearchFailureResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchLoadingResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchResultItem
-import eu.kanade.presentation.browse.components.GlobalSearchTimeoutResultItem
 import eu.kanade.presentation.browse.components.GlobalSearchToolbar
-import eu.kanade.presentation.browse.components.sourceFailureMessage
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.SourceTimeoutException
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
@@ -156,14 +153,8 @@ internal fun GlobalSearchContent(
                         }
                         is SearchItemResult.Error -> {
                             // SY -->
-                            if (result.throwable is SourceTimeoutException) {
-                                GlobalSearchTimeoutResultItem(onRetry = { onRetry(source) })
-                                return@GlobalSearchResultItem
-                            }
+                            GlobalSearchFailureResultItem(result.throwable, onRetry = { onRetry(source) })
                             // SY <--
-                            GlobalSearchErrorResultItem(
-                                message = /* SY --> */ sourceFailureMessage(result.throwable), /* SY <-- */
-                            )
                         }
                     }
                 }
