@@ -82,6 +82,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
+import java.io.IOException
 
 @Serializable
 data object SettingsDataScreen : SearchableSettings {
@@ -577,7 +578,11 @@ data object SettingsDataScreen : SearchableSettings {
             Preference.PreferenceItem.TextPreference(
                 title = stringResource(SYMR.strings.pref_google_drive_sign_in),
                 onClick = {
-                    context.startActivityOrToast(googleDriveSync.getSignInIntent())
+                    try {
+                        context.startActivityOrToast(googleDriveSync.getSignInIntent())
+                    } catch (e: IOException) {
+                        context.toast(e.message)
+                    }
                 },
             ),
             getGoogleDrivePurge(),
