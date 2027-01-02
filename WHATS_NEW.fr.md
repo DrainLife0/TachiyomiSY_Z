@@ -10,6 +10,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 ## 2 janvier 2027
 
 * 🆕 L'application a un nouveau nom, Ikkiyomi, et un nouveau logo
+* 🆕 L'application a un nouvel identifiant et une nouvelle clé de signature. La version 1.13.2.3 s'installe à côté des versions 1.13.2.1 et 1.13.2.2 au lieu de les mettre à jour : transférez votre bibliothèque avec une sauvegarde, puis désinstallez l'ancienne application
 * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
 * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
 * 🔧 L'application ne demande plus l'accès au stockage, et nécessite Android 10 ou plus récent

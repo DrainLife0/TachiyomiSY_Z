@@ -34,7 +34,10 @@ android {
     namespace = "eu.kanade.tachiyomi"
 
     defaultConfig {
-        applicationId = "eu.kanade.tachiyomi.sy"
+        // SY -->
+        // Never change it: installed apps would stop getting updates
+        applicationId = "io.github.drainlife0.ikkiyomi"
+        // SY <--
 
         versionCode = 86
         versionName = "1.13.2"
@@ -58,16 +61,12 @@ android {
             setProguardFiles(listOf(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"))
 
             // SY -->
-            // Only the foss build is published, under an ID of its own
+            // Only the foss build is published
             buildConfigField("boolean", "INCLUDE_UPDATER", "false")
             // SY <--
         }
         create("foss") {
             initWith(getByName("release"))
-
-            // SY -->
-            applicationIdSuffix = ".z"
-            // SY <--
 
             matchingFallbacks.add("release")
 
@@ -420,7 +419,7 @@ val currentTime = getCurrentTime()
 
 // SY -->
 // Raise for every published APK: the updater compares it once the original version is the same
-val forkRevision = 2
+val forkRevision = 3
 // SY <--
 
 fun ApplicationVariant.buildConfigField(type: String, name: String, value: Provider<String>) {
