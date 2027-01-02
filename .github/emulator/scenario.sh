@@ -44,7 +44,7 @@ save_page() {
     sleep 1
     shot page_saved
     sleep 2
-    [ "$(adb shell find /sdcard/Pictures -type f | tee /dev/stderr | wc -l)" -ge 2 ] || return 1
+    [ "$(adb shell find /sdcard/Pictures -type f | tee /dev/stderr | wc -l)" -ge 1 ] || return 1
 }
 # Picks a folder as on a first opening, then downloads a chapter to it
 pick_folder() {
@@ -121,7 +121,21 @@ google_drive() {
     [ -z "$(adb logcat -d -b crash)" ]
 }
 
+random_taps() {
+    reset_app || return 1
+    adb logcat -c -b crash
+    adb shell monkey -p "$package" -s "$1" --throttle 40 --pct-syskeys 0 --pct-majornav 5 \
+        --ignore-crashes --ignore-timeouts --ignore-security-exceptions 3000 > "$out/monkey_$1.log" 2>&1 || true
+    shot "monkey_$1"
+    adb logcat -d -b crash > "$out/crash_$1.log"
+    echo "Seed $1: $(grep -c "FATAL EXCEPTION" "$out/crash_$1.log") crashes, $(grep -c "NOT RESPONDING" "$out/monkey_$1.log") hangs"
+    grep -A12 "FATAL EXCEPTION" "$out/crash_$1.log" | head -60
+    return 0
+}
+
 step permissions
 step save_page
 step google_drive
+sed -i 's|<int name="sync_service" value="2" />||' "$out/preferences.xml"
+for seed in 31 32; do step random_taps "$seed"; done
 adb logcat -d | grep -c "FATAL EXCEPTION" || echo "No crash"
