@@ -17,4 +17,8 @@ object Constants {
     const val SHORTCUT_SOURCES = "eu.kanade.tachiyomi.SHOW_CATALOGUES"
     const val SHORTCUT_EXTENSIONS = "eu.kanade.tachiyomi.EXTENSIONS"
     const val SHORTCUT_DOWNLOADS = "eu.kanade.tachiyomi.SHOW_DOWNLOADS"
+
+    // SY -->
+    const val SHORTCUT_BACKUP_SETTINGS = "eu.kanade.tachiyomi.SHOW_BACKUP_SETTINGS"
+    // SY <--
 }

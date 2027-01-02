@@ -543,6 +543,14 @@ class NotificationReceiver : BroadcastReceiver() {
             )
         }
 
+        // SY -->
+        internal fun openBackupSettingsPendingActivity(context: Context): PendingIntent {
+            val intent = Intent(context, MainActivity::class.java).setAction(Constants.SHORTCUT_BACKUP_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+        }
+        // SY <--
+
         /**
          * Returns [PendingIntent] that opens the error log file in an external viewer
          *

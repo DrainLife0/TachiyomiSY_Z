@@ -63,6 +63,10 @@ object Notifications {
     const val ID_RESTORE_PROGRESS = -503
     const val CHANNEL_BACKUP_RESTORE_COMPLETE = "backup_restore_complete_channel_v2"
     const val ID_BACKUP_COMPLETE = -502
+
+    // SY -->
+    const val ID_AUTO_BACKUP_ERROR = -505
+    // SY <--
     const val ID_RESTORE_COMPLETE = -504
 
     /**

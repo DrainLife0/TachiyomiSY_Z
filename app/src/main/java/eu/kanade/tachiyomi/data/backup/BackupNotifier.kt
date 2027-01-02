@@ -17,6 +17,7 @@ import tachiyomi.core.common.i18n.pluralStringResource
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.storage.displayablePath
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import mihon.icons.materialsymbols.R as MaterialSymbolsR
@@ -70,6 +71,25 @@ class BackupNotifier(
             show(Notifications.ID_BACKUP_COMPLETE)
         }
     }
+
+    // SY -->
+    /** Stays a single notification, which alerts once however many backups fail. */
+    fun showAutoBackupError(error: String?) {
+        val reason = error ?: context.stringResource(SYMR.strings.auto_backup_no_folder)
+        val text = "$reason\n${context.stringResource(SYMR.strings.auto_backup_error_action)}"
+
+        context.notificationBuilder(Notifications.CHANNEL_BACKUP_RESTORE_COMPLETE) {
+            setSmallIcon(R.drawable.ic_mihon)
+            setContentTitle(context.stringResource(SYMR.strings.auto_backup_error))
+            setContentText(text)
+            setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            setContentIntent(NotificationReceiver.openBackupSettingsPendingActivity(context))
+            setAutoCancel(true)
+            setOnlyAlertOnce(true)
+        }
+            .show(Notifications.ID_AUTO_BACKUP_ERROR)
+    }
+    // SY <--
 
     fun showBackupComplete(file: UniFile) {
         context.cancelNotification(Notifications.ID_BACKUP_PROGRESS)

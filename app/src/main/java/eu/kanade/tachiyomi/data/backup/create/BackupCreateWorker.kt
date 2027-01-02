@@ -56,6 +56,10 @@ class BackupCreateWorker(private val context: Context, workerParams: WorkerParam
 
         val uri = inputData.getString(LOCATION_URI_KEY)?.toUri()
             ?: withContext(Dispatchers.IO) { getAutomaticBackupLocation() }
+            /* SY --> */ ?: run {
+                if (isAutoBackup) notifier.showAutoBackupError(null)
+                null
+            } /* SY <-- */
             ?: return Result.failure()
 
         setForegroundSafely()
@@ -71,10 +75,13 @@ class BackupCreateWorker(private val context: Context, workerParams: WorkerParam
             if (!isAutoBackup) {
                 notifier.showBackupComplete(UniFile.fromUri(context, location.toUri())!!)
             }
+            // SY -->
+            if (isAutoBackup) context.cancelNotification(Notifications.ID_AUTO_BACKUP_ERROR)
+            // SY <--
             Result.success()
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e)
-            if (!isAutoBackup) notifier.showBackupError(e.message)
+            if (!isAutoBackup) notifier.showBackupError(e.message) /* SY --> */ else notifier.showAutoBackupError(e.message) /* SY <-- */
             Result.failure()
         } finally {
             context.cancelNotification(Notifications.ID_BACKUP_PROGRESS)
