@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.tachiyomi.data.backup.restore.restorers
 
 import android.content.Context

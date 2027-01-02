@@ -62,6 +62,7 @@ Voir aussi le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](
 * AntsyLich et cuong-tran, pour des corrections reprises du code de Mihon en développement : [sources de même nom](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titres en migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [clavier](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [flèche du lecteur](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) et [thème](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
 * YozenPixel, pour les [catégories masquées pendant une recherche](https://github.com/jobobby04/TachiyomiSY/pull/1700), proposées à TachiyomiSY
 * Smol Ame, pour les idées du [thème noir total](https://github.com/Smol-Ame/Chai/commit/6925e623078b0bfef3d442beb65166008853fba5) et de la [couverture plus visible](https://github.com/Smol-Ame/Chai/commit/87608ff9e4e4bb0657fb566630df8a04381bcf1c), venues de Chai
+* [Komikku](https://github.com/komikku-app/komikku), pour l'idée de regrouper les chapitres d'un manga dans l'onglet Mises à jour, elle-même inspirée de J2K
 * Google, pour l'icône [Material Symbols](https://github.com/google/material-design-icons) du bouton « Test sources »
 
 ## Licence

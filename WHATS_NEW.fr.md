@@ -12,6 +12,14 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🆕 L'application a un nouveau nom, Ikkiyomi, et un nouveau logo
 * 🆕 L'application a un nouvel identifiant et une nouvelle clé de signature. La version 1.13.2.3 s'installe à côté des versions 1.13.2.1 et 1.13.2.2 au lieu de les mettre à jour : transférez votre bibliothèque avec une sauvegarde, puis désinstallez l'ancienne application
 * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
+* 🆕 L'onglet Mises à jour regroupe les chapitres sortis le même jour pour un manga, touchez la ligne pour les voir. Un interrupteur dans les filtres de l'onglet rétablit la liste complète
+* 🆕 Choix de la catégorie sur laquelle la bibliothèque s'ouvre, dans les réglages de la bibliothèque
+* 🆕 « Test sources » est aussi dans l'onglet Migration. Les sources qui ne répondent pas passent en haut, avec la raison en rouge
+* 🆕 Une notification prévient quand une sauvegarde automatique échoue
+* 🔧 Une erreur de connexion sécurisée conseille maintenant d'essayer un autre DNS
+* 🔧 L'écran de plantage renvoie vers la page de ce projet au lieu du Discord de l'originale
+* 🔧 Les outils de mesure de Google sont retirés, avec leurs deux interrupteurs
+* 🔧 Les clés et les connexions gardées par l'application sont mieux protégées
 * 🔧 « Test sources » est plus rapide : 10 sources testées à la fois au lieu de 5
 * 🔧 « Test sources » et la recherche globale interrogent au plus 2 langues à la fois par extension, pour réduire le risque de blocage par le site
 * 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan

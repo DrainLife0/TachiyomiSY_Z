@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.presentation.browse
 
 import androidx.compose.foundation.background

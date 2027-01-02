@@ -63,6 +63,7 @@ See also the [contributing guide](CONTRIBUTING.md) and the [code of conduct](COD
 * AntsyLich and cuong-tran, for fixes taken from Mihon's code in development: [sources of the same name](https://github.com/mihonapp/mihon/commit/2d8f0075d1ccca6eac8e8bf2b186990182085d8b), [titles in migration](https://github.com/mihonapp/mihon/commit/762f71d4db313f3cf461ce14d59b2bf4d3f93252), [keyboard](https://github.com/mihonapp/mihon/commit/31290404705828be6de0a91dfcf8ceccf5d002eb), [reader arrow](https://github.com/mihonapp/mihon/commit/42edc14e37a1b87794ffe1d893d9b1106dd58901) and [theme](https://github.com/mihonapp/mihon/commit/dc9428d8d4dacb6b0a4f166dee849d0a6ab3dfef)
 * YozenPixel, for the [categories hidden while searching](https://github.com/jobobby04/TachiyomiSY/pull/1700), proposed to TachiyomiSY
 * Smol Ame, for the ideas of the [total black theme](https://github.com/Smol-Ame/Chai/commit/6925e623078b0bfef3d442beb65166008853fba5) and the [more visible cover](https://github.com/Smol-Ame/Chai/commit/87608ff9e4e4bb0657fb566630df8a04381bcf1c), from Chai
+* [Komikku](https://github.com/komikku-app/komikku), for the idea of grouping the chapters of a manga in the Updates tab, itself inspired by J2K
 * Google, for the [Material Symbols](https://github.com/google/material-design-icons) icon used by the "Test sources" button
 
 ## License

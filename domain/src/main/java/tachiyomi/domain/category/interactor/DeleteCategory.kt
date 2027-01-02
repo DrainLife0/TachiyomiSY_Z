@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package tachiyomi.domain.category.interactor
 
 import dev.zacsweers.metro.Inject

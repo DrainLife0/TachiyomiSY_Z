@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package tachiyomi.domain.updates.service
 
 import dev.zacsweers.metro.AppScope

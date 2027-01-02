@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.presentation.updates
 
 import androidx.activity.compose.BackHandler
