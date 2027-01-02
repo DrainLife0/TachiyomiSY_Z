@@ -19,6 +19,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à TachiyomiSY.
 
 > **2 janvier 2027**
 >
+> * 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
 > * 🔧 Une extension périmée ne peut plus fermer l'application pendant le chargement de ses chapitres, par exemple en migration
 > * 🔧 « A des résultats » continue d'afficher les sources trop lentes, pour pouvoir réessayer
 > * 🔧 En migration, le refus d'une source choisie à la main garde celle déjà trouvée

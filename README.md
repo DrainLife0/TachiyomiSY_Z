@@ -20,6 +20,7 @@ What this version adds (🆕) or fixes (🔧) compared with TachiyomiSY.
 
 > **2 January 2027**
 >
+> * 🆕 "Test sources" has its own icon in the Sources tab, no menu to open first
 > * 🔧 An outdated extension can no longer close the app while its chapters load, in a migration for example
 > * 🔧 "Has results" keeps showing the sources that took too long, so you can try them again
 > * 🔧 Turning down a source picked by hand in a migration keeps the one already found

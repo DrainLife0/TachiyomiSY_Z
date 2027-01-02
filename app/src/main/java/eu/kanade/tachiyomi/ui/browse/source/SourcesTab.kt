@@ -25,6 +25,8 @@ import mihon.core.navigation.SourcesFilterRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.icons.materialsymbols.rounded.TravelExplore
+import mihon.icons.sy.materialsymbols.SYMaterialSymbols
+import mihon.icons.sy.materialsymbols.rounded.Troubleshoot
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.i18n.stringResource
@@ -66,8 +68,9 @@ fun sourcesTab(
                             onClick = { navigator.push(SourcesFilterRoute) },
                         ),
                     ).plus(
-                        AppBar.OverflowAction(
+                        AppBar.Action(
                             title = stringResource(SYMR.strings.source_test),
+                            icon = SYMaterialSymbols.Rounded.Troubleshoot,
                             onClick = { navigator.push(SourceTestRoute) },
                         ),
                     )
