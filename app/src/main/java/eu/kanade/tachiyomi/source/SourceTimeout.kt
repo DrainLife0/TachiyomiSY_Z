@@ -1,13 +1,17 @@
 package eu.kanade.tachiyomi.source
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -27,7 +31,7 @@ class SourceIncompatibleException(cause: LinkageError) : Exception(cause)
 /**
  * Runs [request] on [dispatcher], throwing [SourceTimeoutException] once it ran for [SOURCE_TIMEOUT]. Time spent waiting
  * for the dispatcher doesn't count. A [LinkageError], which would get past callers and crash the app, is thrown as
- * [SourceIncompatibleException].
+ * [SourceIncompatibleException], and a source cancelling its own request fails like any other.
  */
 suspend fun <T : Any> withSourceTimeout(
     dispatcher: CoroutineDispatcher = sourceDispatcher,
@@ -41,6 +45,10 @@ suspend fun <T : Any> withSourceTimeout(
             request()
         } catch (e: LinkageError) {
             throw SourceIncompatibleException(e)
+        } catch (e: CancellationException) {
+            currentCoroutineContext().ensureActive()
+            // Callers would take it for their own cancellation and wait forever
+            throw IOException(e.message, e)
         }
     }
     try {

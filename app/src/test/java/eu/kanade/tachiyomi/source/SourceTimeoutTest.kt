@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -82,6 +83,17 @@ class SourceTimeoutTest {
         }
 
         assertInstanceOf(SourceIncompatibleException::class.java, result.exceptionOrNull())
+    }
+
+    @Test
+    fun `a source cancelling its own request fails like any other source`() = runTest {
+        val result = runCatching {
+            withSourceTimeout<String>(StandardTestDispatcher(testScheduler)) {
+                withTimeout(5.seconds) { awaitCancellation() }
+            }
+        }
+
+        assertInstanceOf(IOException::class.java, result.exceptionOrNull())
     }
 
     @Test

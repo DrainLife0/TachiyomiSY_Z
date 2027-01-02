@@ -193,9 +193,11 @@ class MigrationListViewModel(
             if (result != null && result.first.thumbnailUrl == null) {
                 try {
                     updateMangaFromRemote(result.first, fetchDetails = true, manualFetch = true).getOrThrow().manga
-                } catch (e: CancellationException) {
-                    throw e
                 } catch (_: Exception) {
+                    // SY -->
+                    // A source cancelling its own request must not end the whole migration
+                    currentCoroutineContext().ensureActive()
+                    // SY <--
                 }
             }
 

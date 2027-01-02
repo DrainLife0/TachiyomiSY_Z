@@ -8,9 +8,11 @@ import eu.kanade.tachiyomi.source.model.SManga
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
@@ -64,6 +66,28 @@ class MigrationListViewModelTest {
 
         assertEquals(1, result.manga.source)
         assertEquals(listOf("Source 2", "Source 3"), result.failedSources)
+    }
+
+    @Test
+    fun `a source cancelling its own request is passed over and named`() {
+        val cancelling = source(1).also {
+            coEvery { it.getSearchManga(any(), any(), any()) } coAnswers { withTimeout(1) { awaitCancellation() } }
+        }
+        val result = migrate(cancelling, source(2, TITLE)) as SearchResult.Success
+
+        assertEquals(2, result.manga.source)
+        assertEquals(listOf("Source 1"), result.failedSources)
+    }
+
+    @Test
+    fun `a source cancelling the request for a missing cover doesn't end the migration`() {
+        val result = migrate(
+            source(1, TITLE),
+            withoutCover = setOf(1),
+            updateFailures = mapOf(1L to CancellationException()),
+        )
+
+        assertEquals(1, (result as SearchResult.Success).manga.source)
     }
 
     @Test
@@ -192,6 +216,7 @@ class MigrationListViewModelTest {
         withoutChapters: Set<Long> = emptySet(),
         updateFailures: Map<Long, Exception> = emptyMap(),
         latestChapters: Map<Long, Double> = emptyMap(),
+        withoutCover: Set<Long> = emptySet(),
     ): SearchResult {
         val viewModel = viewModel(
             sources.toList(),
@@ -199,6 +224,7 @@ class MigrationListViewModelTest {
             withoutChapters,
             updateFailures,
             latestChapters,
+            withoutCover,
         )
         return runBlocking {
             withTimeout(5_000) { viewModel.awaitManga().awaitResult() }
@@ -237,6 +263,7 @@ class MigrationListViewModelTest {
         withoutChapters: Set<Long>,
         updateFailures: Map<Long, Exception>,
         latestChapters: Map<Long, Double> = emptyMap(),
+        withoutCover: Set<Long> = emptySet(),
     ): MigrationListViewModel {
         return MigrationListViewModel(
             mangaIds = listOf(CURRENT_ID),
@@ -257,7 +284,10 @@ class MigrationListViewModelTest {
                 coEvery { await(any<Long>()) } answers { entry(firstArg()) }
             },
             networkToLocalManga = mockk {
-                coEvery { this@mockk.invoke(any<Manga>()) } answers { entry(firstArg<Manga>().source) }
+                coEvery { this@mockk.invoke(any<Manga>()) } answers {
+                    val sourceId = firstArg<Manga>().source
+                    if (sourceId in withoutCover) entry(sourceId).copy(ogThumbnailUrl = null) else entry(sourceId)
+                }
             },
             getChapterSummaryByMangaId = mockk {
                 coEvery { await(any()) } answers {
