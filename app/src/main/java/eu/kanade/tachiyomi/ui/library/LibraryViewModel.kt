@@ -28,6 +28,7 @@ import eu.kanade.presentation.manga.DownloadAction
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.data.download.DownloadCache
 import eu.kanade.tachiyomi.data.download.DownloadManager
+import eu.kanade.tachiyomi.data.sync.SyncManager
 import eu.kanade.tachiyomi.data.track.TrackStatus
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.source.model.SManga
@@ -301,7 +302,7 @@ class LibraryViewModel(
         isHentaiEnabled && (EH_SOURCE_ID.toString() !in disabledSources || enableExhentai)
     }.distinctUntilChanged()
     val syncService = syncPreferences.syncService.changes()
-        .map { it != 0 }
+        .map { SyncManager.SyncService.fromInt(it) != SyncManager.SyncService.NONE }
         .distinctUntilChanged()
     // SY <--
 

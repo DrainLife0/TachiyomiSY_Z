@@ -520,7 +520,10 @@ data object SettingsDataScreen : SearchableSettings {
                             SyncManager.SyncService.NONE.value to stringResource(MR.strings.off),
                             SyncManager.SyncService.SYNCYOMI.value to stringResource(SYMR.strings.syncyomi),
                             SyncManager.SyncService.GOOGLE_DRIVE.value to stringResource(SYMR.strings.google_drive),
-                        ),
+                        )
+                            .filterKeys { value -> SyncManager.SyncService.available.any { it.value == value } },
+                        // The stored service may be one that isn't available
+                        subtitleProvider = { value, entries -> entries[SyncManager.SyncService.fromInt(value).value] },
                         onValueChanged = { true },
                     ),
                 ),

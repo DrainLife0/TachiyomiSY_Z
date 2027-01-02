@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package eu.kanade.domain.sync
 
 import dev.zacsweers.metro.AppScope
@@ -141,7 +142,7 @@ class SyncPreferences(
     }
 
     fun isSyncEnabled(): Boolean {
-        return syncService.get() != 0
+        return SyncManager.SyncService.fromInt(syncService.get()) != SyncManager.SyncService.NONE
     }
 
     private fun isSyncYomiEnabled() = syncService.get() == SyncManager.SyncService.SYNCYOMI.value

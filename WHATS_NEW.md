@@ -15,7 +15,7 @@ What this version adds (🆕) or fixes (🔧) compared with [TachiyomiSY](https:
 * 🔧 An entry that couldn't be migrated stays in the migration list, with a message, instead of disappearing as if it had worked
 * 🔧 A deep search in a migration keeps the match found when the source is too slow to answer all of its queries
 * 🔧 An outdated extension can no longer close the app while you browse it
-* 🔧 Signing in to Google Drive shows a message instead of closing the app: this version can't connect to it
+* 🔧 Google Drive is no longer offered for sync: this version can't connect to it, and signing in closed the app
 * 🔧 A source that drops its own request shows an error instead of loading forever, and no longer stops a whole migration
 * 🔧 An outdated extension can no longer close the app while its chapters load, in a migration for example
 * 🔧 "Has results" keeps showing the sources that took too long, so you can try them again
