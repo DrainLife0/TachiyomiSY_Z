@@ -1,6 +1,10 @@
+# Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 [versions]
 # Used in [/gradle/build-config/src/main/kotlin/PluginKotlinMultiplatform.kt]
-android-sdk-min = "26"
+# SY -->
+# Android 10, the first one where saving pictures needs no storage permission
+android-sdk-min = "29"
+# SY <--
 android-sdk-compile = "37.2"
 android-sdk-target = "36"
 android-ndk = "29.0.14206865"
