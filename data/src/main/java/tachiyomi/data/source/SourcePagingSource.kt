@@ -1,3 +1,4 @@
+// Modified by DrainLife for TachiyomiSY_Z, see CHANGES.md
 package tachiyomi.data.source
 
 import androidx.paging.PagingState
@@ -13,6 +14,7 @@ import mihon.domain.manga.model.toDomainManga
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.repository.SourcePagingSource
+import tachiyomi.domain.source.service.requestFromSource
 
 class SourceSearchPagingSource(
     source: suspend () -> Source,
@@ -72,7 +74,9 @@ abstract class BaseSourcePagingSource(
             val source = source?.invoke()
             // SY <--
             val mangasPage = withContext(Dispatchers.IO) {
-                requestNextPage(source, page.toInt())
+                /* SY --> */ requestFromSource {
+                    /* SY <-- */ requestNextPage(source, page.toInt()) /* SY --> */
+                } /* SY <-- */
                     .takeIf { it.mangas.isNotEmpty() }
                     ?: throw NoResultsException()
             }
