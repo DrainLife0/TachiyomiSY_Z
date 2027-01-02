@@ -12,6 +12,14 @@ The code of this version is written with the help of [Claude](https://claude.com
 > [!IMPORTANT]
 > This version is neither made nor supported by the TachiyomiSY and Mihon teams. Please don't report its problems to them.
 
+> **🟢 Please note: less access to your phone, for better security**
+>
+> From version 1.13.2.2, TachiyomiSY_Z no longer asks for access to:
+> * **the camera**. It was only used to scan the key of a sync server, which you now type or paste.
+> * **external storage**. The app only uses the folder you choose. Android 10 or higher is required.
+>
+> **Google Drive** sync is also removed. The aim is to do without the services of Google, and of Big Tech in general, to sync your library. Backups and sync through a personal server are still available.
+
 ## What's new
 
 The main changes compared with TachiyomiSY:
@@ -22,7 +30,6 @@ The main changes compared with TachiyomiSY:
 * **Library and feed:** the app opens faster, a search hides the categories without results, and the feed loads five sources at a time
 * **Outdated extensions:** a message instead of an app that closes
 * **Look, optional:** a total black dark theme and a more visible cover behind the title
-* **Privacy:** no camera or storage permission
 
 **[See all the features and fixes, by date](WHATS_NEW.md)**
 

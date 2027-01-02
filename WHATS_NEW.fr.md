@@ -15,7 +15,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 * 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé
 * 🔧 La recherche approfondie d'une migration garde le titre trouvé quand la source est trop lente pour répondre à toutes ses demandes
 * 🔧 Une extension périmée ne peut plus fermer l'application quand on la parcourt
-* 🔧 Google Drive n'est plus proposé pour la synchronisation : cette version ne peut pas s'y connecter, et essayer fermait l'application
+* 🔧 La synchronisation Google Drive est retirée, pour se passer des services de Google. Elle ne marchait pas dans cette version, et s'y connecter fermait l'application
 * 🔧 Une source qui abandonne sa propre demande affiche une erreur au lieu de charger sans fin, et n'arrête plus toute une migration
 * 🔧 Une extension périmée ne peut plus fermer l'application pendant le chargement de ses chapitres, par exemple en migration
 * 🔧 « A des résultats » continue d'afficher les sources trop lentes, pour pouvoir réessayer
@@ -28,7 +28,7 @@ Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY
 
 * 🆕 Filtres par langue et 18+ dans la recherche globale
 * 🆕 Une recherche globale vide dit pourquoi, avec un bouton pour chercher dans toutes vos sources
-* 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
+* 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes. La recherche et le flux permettent de réessayer
 * 🆕 Écran « Test sources », pour voir quelles sources répondent
 * 🆕 Le flux charge cinq sources à la fois au lieu d'une
 * 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec

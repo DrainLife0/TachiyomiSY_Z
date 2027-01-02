@@ -11,6 +11,14 @@ Le code de cette version est écrit avec l'aide de [Claude](https://claude.com),
 > [!IMPORTANT]
 > Cette version n'est ni faite ni prise en charge par les équipes de TachiyomiSY et de Mihon. Merci de ne pas leur signaler ses problèmes.
 
+> **🟢 Attention : moins d'accès à votre téléphone, pour plus de sécurité**
+>
+> À partir de la version 1.13.2.2, TachiyomiSY_Z ne demande plus l'accès :
+> * **à la caméra**. Elle servait seulement à scanner la clé d'un serveur de synchronisation, qui se tape ou se colle désormais.
+> * **au stockage externe**. L'application utilise seulement le dossier que vous choisissez. Android 10 ou plus récent est nécessaire.
+>
+> La synchronisation **Google Drive** est aussi retirée. C'est une volonté de se passer des services de Google, et des GAFAM en général, pour synchroniser votre bibliothèque. Les sauvegardes et la synchronisation par serveur personnel restent disponibles.
+
 ## Nouveautés
 
 Les principaux changements par rapport à TachiyomiSY :
@@ -21,7 +29,6 @@ Les principaux changements par rapport à TachiyomiSY :
 * **Bibliothèque et flux :** l'application s'ouvre plus vite, une recherche masque les catégories sans résultat, et le flux charge cinq sources à la fois
 * **Extensions périmées :** un message au lieu d'une application qui se ferme
 * **Apparence, en option :** un thème noir total et une couverture plus visible derrière le titre
-* **Vie privée :** pas d'accès demandé à la caméra ni au stockage
 
 **[Voir toutes les fonctions et corrections, par date](WHATS_NEW.fr.md)**
 
