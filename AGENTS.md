@@ -17,8 +17,9 @@ of this file comes from TachiyomiSY; where it differs, this section wins.
   only for a single fix taken from elsewhere.
 - This fork's code uses the same SY markers. To tell it from TachiyomiSY's, compare with the commit named in
   `CHANGES.md`.
-- Before a change to the app reaches `master`, add a line to the list of changes in English and French, thank
-  the people whose work it takes, then stage everything and run `.github/scripts/update-changes.sh`.
+- Before a change to the app reaches `master`, add a line to `WHATS_NEW.md` (English) and the same one to
+  `WHATS_NEW.fr.md` (French), thank the people whose work it takes in both READMEs, then stage everything and run
+  `.github/scripts/update-changes.sh`. Otherwise `README.md` and `README.fr.md` only change when their summary does.
 - The repo is public: no signing key and no personal data, logs and test results included. Call the maintainer
   DrainLife, nothing else.
 
