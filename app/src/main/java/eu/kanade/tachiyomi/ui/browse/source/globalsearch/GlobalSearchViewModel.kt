@@ -62,11 +62,15 @@ class GlobalSearchViewModel(
         // SY <--
     }
 
+    // SY -->
+    // A search aimed at one extension must not come up empty because of saved filters, nor replace them
+    private val usesSavedFilters = initialExtensionFilter.isNullOrEmpty()
+    // SY <--
+
     init {
         extensionFilter = initialExtensionFilter
         // SY -->
-        // A search aimed at one extension must not come up empty because of filters saved earlier
-        if (initialExtensionFilter.isNullOrEmpty()) {
+        if (usesSavedFilters) {
             updateState {
                 it.copy(
                     languageFilter = preferences.globalSearchLanguages.get(),
@@ -126,13 +130,13 @@ class GlobalSearchViewModel(
     }
 
     fun setLanguageFilter(languages: Set<String>) {
-        preferences.globalSearchLanguages.set(languages)
+        if (usesSavedFilters) preferences.globalSearchLanguages.set(languages)
         updateState { it.copy(languageFilter = languages) }
         search()
     }
 
     fun setExcludedContentWarnings(contentWarnings: Set<ContentWarning>) {
-        preferences.globalSearchExcludedContentWarnings.set(contentWarnings)
+        if (usesSavedFilters) preferences.globalSearchExcludedContentWarnings.set(contentWarnings)
         updateState { it.copy(excludedContentWarnings = contentWarnings) }
         search()
     }

@@ -164,6 +164,22 @@ class GlobalSearchViewModelTest {
     }
 
     @Test
+    fun `filters picked when searching a single extension aren't saved`() {
+        val preferences = preferences(
+            savedLanguages = setOf("en", "fr"),
+            savedExclusions = setOf(ContentWarning.NSFW),
+        )
+        val viewModel = viewModel(preferences = preferences, extensionFilter = "safe")
+
+        viewModel.setLanguageFilter(setOf("fr"))
+        viewModel.setExcludedContentWarnings(emptySet())
+
+        viewModel.assertSearches(frenchSafe)
+        assertEquals(setOf("en", "fr"), preferences.globalSearchLanguages.get())
+        assertEquals(setOf(ContentWarning.NSFW), preferences.globalSearchExcludedContentWarnings.get())
+    }
+
+    @Test
     fun `a replaced search does not overwrite the new one`() {
         val searchStarted = CountDownLatch(1)
         val extensionsLoaded = CountDownLatch(1)
@@ -258,24 +274,11 @@ class GlobalSearchViewModelTest {
         pinned: Set<String> = emptySet(),
         savedLanguages: Set<String> = emptySet(),
         savedExclusions: Set<ContentWarning> = emptySet(),
+        preferences: SourcePreferences = preferences(pinned, savedLanguages, savedExclusions),
         extensionFilter: String? = null,
         sources: List<Source> = listOf(frenchSafe, frenchNsfw, englishMixed, disabledLanguage, ehentai, local),
         loadExtensions: () -> List<Extension.Loaded> = { extensions },
     ): GlobalSearchViewModel {
-        val preferences = SourcePreferences(
-            InMemoryPreferenceStore(
-                sequenceOf<InMemoryPreference<*>>(
-                    InMemoryPreference("source_languages", setOf("all", "en", "fr"), emptySet()),
-                    InMemoryPreference("pinned_catalogues", pinned, emptySet()),
-                    InMemoryPreference("__APP_STATE_global_search_languages", savedLanguages, emptySet()),
-                    InMemoryPreference(
-                        "__APP_STATE_global_search_excluded_content_warnings",
-                        savedExclusions,
-                        emptySet(),
-                    ),
-                ),
-            ),
-        )
         val sourceManager = mockk<SourceManager> {
             coEvery { getVisibleSources() } returns sources
         }
@@ -295,6 +298,25 @@ class GlobalSearchViewModelTest {
             sourceCategoryRepository = mockk(relaxed = true),
         ).apply { setSourceFilter(SourceFilter.All) }
     }
+
+    private fun preferences(
+        pinned: Set<String> = emptySet(),
+        savedLanguages: Set<String>,
+        savedExclusions: Set<ContentWarning>,
+    ) = SourcePreferences(
+        InMemoryPreferenceStore(
+            sequenceOf<InMemoryPreference<*>>(
+                InMemoryPreference("source_languages", setOf("all", "en", "fr"), emptySet()),
+                InMemoryPreference("pinned_catalogues", pinned, emptySet()),
+                InMemoryPreference("__APP_STATE_global_search_languages", savedLanguages, emptySet()),
+                InMemoryPreference(
+                    "__APP_STATE_global_search_excluded_content_warnings",
+                    savedExclusions,
+                    emptySet(),
+                ),
+            ),
+        ),
+    )
 
     private fun source(sourceId: Long, language: String, sourceName: String = "Source $sourceId") = mockk<Source> {
         every { id } returns sourceId
