@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by DrainLife for Ikkiyomi, see CHANGES.md -->
 <resources>
-    <color name="splash">@color/accent_blue</color>
+    <!-- SY -->
+    <color name="splash">@color/ic_launcher_background</color>
+    <!-- SY <-->
 
     <color name="cover_placeholder">#1F888888</color>
 
@@ -11,7 +14,9 @@
     <color name="accent_blue">#54759E</color>
 
     <color name="icon_background">@color/ic_launcher_background</color>
-    <color name="icon_foreground">#2E84BF</color>
+    <!-- SY -->
+    <color name="icon_foreground">#F7EDD8</color>
+    <!-- SY <-->
 
     <!-- AMOLED Mode -->
     <color name="amoled_background">#000000</color>
@@ -26,6 +31,8 @@
     <color name="md_black_1000_12">#1F000000</color>
     <color name="md_white_1000_12">#1FFFFFFF</color>
 
-    <color name="ic_launcher_background">#232B30</color>
+    <!-- SY -->
+    <color name="ic_launcher_background">#1D4273</color>
+    <!-- SY <-->
 
 </resources>

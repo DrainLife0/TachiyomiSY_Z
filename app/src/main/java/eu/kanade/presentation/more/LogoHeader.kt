@@ -1,3 +1,4 @@
+// Modified by DrainLife for Ikkiyomi, see CHANGES.md
 package eu.kanade.presentation.more
 
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,7 @@ fun LogoHeader(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_mihon),
+            painter = painterResource(/* SY --> */ R.drawable.ic_ikkiyomi /* SY <-- */),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
