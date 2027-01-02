@@ -1,0 +1,53 @@
+<!-- SY-specific file -->
+[English](WHATS_NEW.md) · **Français** · [Page d'accueil](README.fr.md)
+
+# Nouveautés de TachiyomiSY_Z
+
+Ce que cette version ajoute (🆕) ou corrige (🔧) par rapport à [TachiyomiSY](https://github.com/jobobby04/TachiyomiSY), jour par jour. Pour savoir ce que contient chaque version publiée, voir la [page des versions](https://github.com/DrainLife0/TachiyomiSY_Z/releases).
+
+<!-- Une ligne courte par fonction (🆕) ou correction (🔧), sous sa date, la plus récente en haut. Garder WHATS_NEW.md identique. -->
+
+## 2 janvier 2027
+
+* 🆕 « Test sources » a son icône dans l'onglet Sources, sans menu à ouvrir avant
+* 🔧 L'application ne demande plus l'accès à la caméra : la clé d'un serveur de synchronisation personnel se tape ou se colle, sans bouton de scan
+* 🔧 L'application ne demande plus l'accès au stockage, et nécessite Android 10 ou plus récent
+* 🔧 Un titre dont la migration échoue reste dans la liste, avec un message, au lieu de disparaître comme si tout s'était bien passé
+* 🔧 La recherche approfondie d'une migration garde le titre trouvé quand la source est trop lente pour répondre à toutes ses demandes
+* 🔧 Une extension périmée ne peut plus fermer l'application quand on la parcourt
+* 🔧 Une source qui abandonne sa propre demande affiche une erreur au lieu de charger sans fin, et n'arrête plus toute une migration
+* 🔧 Une extension périmée ne peut plus fermer l'application pendant le chargement de ses chapitres, par exemple en migration
+* 🔧 « A des résultats » continue d'afficher les sources trop lentes, pour pouvoir réessayer
+* 🔧 En migration, le refus d'une source choisie à la main garde celle déjà trouvée
+* 🔧 Une migration ne reste plus bloquée sur une source qui abandonne sa propre requête
+* 🔧 Les filtres changés en cherchant dans une seule extension ne remplacent plus vos filtres mémorisés
+* 🔧 Annuler « Test sources » n'accuse plus votre connexion
+
+## 1er janvier 2027
+
+* 🆕 Filtres par langue et 18+ dans la recherche globale
+* 🆕 Une recherche globale vide dit pourquoi, avec un bouton pour chercher dans toutes vos sources
+* 🆕 La recherche, le flux et la migration abandonnent une source après 10 secondes ; la recherche et le flux permettent de réessayer
+* 🆕 Écran « Test sources », pour voir quelles sources répondent
+* 🆕 Le flux charge cinq sources à la fois au lieu d'une
+* 🆕 La migration en lot préfère une source qui a atteint votre chapitre actuel, et indique les sources en échec
+* 🆕 L'application s'appelle TachiyomiSY_Z, pour la distinguer de l'originale
+* 🆕 Un + vert sur l'icône, et un identifiant à elle pour l'installer à côté de l'originale
+* 🆕 L'application cherche les mises à jour de cette version, jamais de l'originale
+* 🆕 Une recherche dans la bibliothèque masque les catégories sans résultat, et la fermer laisse sur celle que vous regardiez
+* 🆕 L'application s'ouvre plus vite, surtout avec une grande bibliothèque
+* 🆕 La recherche globale interroge dix sources à la fois au lieu de cinq
+* 🆕 En option : un thème noir total, barre du bas, panneaux et fenêtres compris
+* 🆕 En option : une couverture plus visible derrière le titre d'un manga, de 25 à 75 %
+* 🔧 La migration ne choisit plus une source sans chapitre
+* 🔧 Les sources qui ne répondent pas ne bloquent plus les autres
+* 🔧 Le flux affiche la vraie erreur au lieu de « Aucun résultat »
+* 🔧 Une extension périmée affiche un message au lieu de risquer un plantage
+* 🔧 Changer un filtre juste après le lancement d'une recherche ne mélange plus les résultats
+* 🔧 Deux sources de même nom et de même langue ne se cachent plus l'une l'autre dans la recherche globale
+* 🔧 La migration ignore les majuscules en comparant les titres
+* 🔧 Le clavier ne revient plus après une recherche
+* 🔧 La flèche de retour du lecteur mène au manga quand une notification a ouvert le chapitre alors que l'application était fermée
+* 🔧 Le thème d'une sauvegarde restaurée s'applique aussitôt
+
+Les fichiers concernés sont listés dans [CHANGES.md](CHANGES.md).
